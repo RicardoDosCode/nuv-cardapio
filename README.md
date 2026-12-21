@@ -16,4 +16,4 @@ Site estático: os arquivos ficam em `public/` (o `index.html` é o site inteiro
 ## Cloudflare
 - Comando de build: vazio. Comando de deploy: `npx wrangler deploy`. Caminho: `/`.
 - `_headers` faz o `index.html` sempre buscar a versão nova e guarda as fotos em cache por 7 dias.
-- Se o endereço do site mudar (domínio próprio), troque o `og:image` no `index.html`.
+- Endereço: https://nuv-cardapio.riclol321.workers.dev. Se mudar (domínio próprio), troque o `og:image` no `public/index.html`.
