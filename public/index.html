@@ -205,13 +205,13 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .week .wrap>p{margin:2px 0 16px;color:var(--ink);opacity:.8}
 .days{display:grid;grid-template-columns:1fr;gap:2px 28px;background:var(--paper);border-radius:18px;padding:8px 16px;border:3px solid var(--navy)}
 @media (min-width:820px){.days{grid-template-columns:1fr 1fr}}
-.day{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid #E6E0F3}
-.day b{font:700 15px var(--fd);color:var(--purple)}
-.day span{font:500 15px/1.4 var(--fb);color:var(--soft)}
-.day span strong{font:700 16px var(--fd);color:var(--navy);margin-right:6px}
-.day.on{background:var(--gold);margin:0 -10px;padding:10px;border-radius:12px;border-bottom-color:transparent}
-.day.on b,.day.on span{color:var(--navy)}
-.day:last-child{border-bottom:0}
+.days .day{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid #E6E0F3}
+.days .day b{font:700 15px var(--fd);color:var(--purple)}
+.days .day span{font:500 15px/1.4 var(--fb);color:var(--soft)}
+.days .day span strong{font:700 16px var(--fd);color:var(--navy);margin-right:6px}
+.days .day.on{background:var(--gold);margin:0 -10px;padding:10px;border-radius:12px;border-bottom-color:transparent}
+.days .day.on b,.days .day.on span{color:var(--navy)}
+.days .day:last-child{border-bottom:0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:36px 0 0;padding:0;list-style:none}
 .steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
 .steps li>span{width:28px;font:700 28px/1 var(--fd);color:var(--sky);text-align:left}
