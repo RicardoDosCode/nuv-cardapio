@@ -110,7 +110,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
   <div class="wrap">
     <div>
       <h1>Uma pausa gelada e cremosa no seu dia</h1>
-      <p>Dindins gourmet feitos à mão. No Copacabana, a gente entrega na porta do seu apê, sem taxa.</p>
+      <p>Dindins gourmet feitos à mão. Nos condomínios Copacabana e Amazonas, a gente entrega na porta do seu apê, sem taxa.</p>
       <div class="ctas"><a class="btn pri" href="#sabores">Ver os sabores</a><button class="btn sec" id="pickForMe">A Nuv escolhe pra mim</button></div>
       <p class="proof"><b>204 dindins</b> entregues só em novembro</p>
     </div>
@@ -215,7 +215,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 <section class="week" id="s-promos"><div class="wrap"><h2>Uma promoção pra cada dia</h2><p>O desconto entra sozinho no seu pedido.</p><div class="days" id="days"></div></div></section>
 <div class="wrap"><ol class="steps" aria-label="Como pedir">
   <li><span>1</span><div><b>Escolha os sabores</b><p>Toque em Adicionar. Dá pra mudar a quantidade depois.</p></div></li>
-  <li><span>2</span><div><b>Diga onde entregar</b><p>No Copacabana é sem taxa. Em outro lugar, a gente combina.</p></div></li>
+  <li><span>2</span><div><b>Diga onde entregar</b><p>No Copacabana e no Amazonas é sem taxa. Em outro lugar, a gente combina.</p></div></li>
   <li><span>3</span><div><b>Mande pelo WhatsApp</b><p>O pedido vai escrito. Você confirma tudo com a gente antes de pagar.</p></div></li></ol></div>
 
 <style>
@@ -2641,6 +2641,8 @@ var qrcode = function() {
    ===================================================================== */
 const WHATS='558589161229';                // número que recebe os pedidos no link do WhatsApp (55 + DDD + número)
 const WHATS_MOSTRAR='(85) 98916-1229';     // como o número aparece no rodapé
+// Condomínios com entrega sem taxa (aparecem como opção no pedido)
+const CONDOS={copa:'Copacabana',amaz:'Amazonas'};
 const PIX={chave:'+5585987162579',nome:'RICARDO C BARBOSA',cidade:'FORTALEZA',mostrar:'(85) 98716-2579'};
 
 // Promoção de cada dia (0 = domingo). Vale só para dindins avulsos, não para os kits.
@@ -2878,6 +2880,7 @@ $('#guide').addEventListener('click',()=>{const c=calc();if(c.dica&&c.n&&!c.prom
 let view='itens';
 const cli=store.get('nuv.cliente',{nome:'',entrega:'copa',bloco:'',apto:'',end:'',pag:'pix',troco:'',obs:''});
 const saveCli=()=>store.set('nuv.cliente',cli);
+const condo=e=>Object.hasOwn(CONDOS,e);
 function openSheet(v){view=v;$('#sheet').hidden=false;document.body.style.overflow='hidden';renderStep();$('#panel').scrollTop=0}
 function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow='';coachHide();cartUI()}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.x'))closeSheet()});
@@ -2901,14 +2904,14 @@ function renderStep(){const c=calc();
   if(view==='entrega'){
     $('#panel').innerHTML=HD('Pra quem e onde?','entrega')+`<label class="lbl" for="fNome">Seu nome</label><input class="in" id="fNome" name="nome" autocomplete="name" placeholder="Ex.: Ana Paula…" value="${esc(cli.nome)}"><p class="err" id="eNome"></p>
     <span class="lbl" id="lEnt">Onde entregar?</span><div class="opts" id="oEnt" role="radiogroup" aria-labelledby="lEnt">
-      <label class="opt"><input type="radio" name="ent" value="copa"${cli.entrega==='copa'?' checked':''}><span>No condomínio Copacabana<small>Sem taxa, na porta do seu apê</small></span></label>
+      ${Object.entries(CONDOS).map(([k,n])=>`<label class="opt"><input type="radio" name="ent" value="${k}"${cli.entrega===k?' checked':''}><span>No condomínio ${esc(n)}<small>Sem taxa, na porta do seu apê</small></span></label>`).join('')}
       <div class="more" id="mCopa"><div class="two"><input class="in" id="fBloco" name="bloco" autocomplete="off" placeholder="Bloco, ex.: 3…" aria-label="Bloco" value="${esc(cli.bloco)}"><input class="in" id="fApto" name="apto" autocomplete="off" placeholder="Apto, ex.: 202…" aria-label="Apartamento" inputmode="numeric" value="${esc(cli.apto)}"></div><p class="err" id="eCopa"></p></div>
       <label class="opt"><input type="radio" name="ent" value="fora"${cli.entrega==='fora'?' checked':''}><span>Em outro endereço<small>A taxa e o horário a gente combina no WhatsApp</small></span></label>
       <div class="more" id="mFora"><textarea class="in" id="fEnd" aria-label="Endereço" autocomplete="street-address" name="endereco" placeholder="Ex.: Rua das Flores, 120, Aldeota, perto da padaria…">${esc(cli.end)}</textarea><p class="err" id="eEnd"></p></div></div>
     <div class="nav"><button class="back" data-go="itens">Voltar</button><button class="next" data-go="pagamento">Ir pro pagamento</button></div>`;syncMore();return}
   if(view==='pagamento'){
     $('#panel').innerHTML=HD('Como vai pagar?','pagamento')+`<div class="opts" id="oPag" role="radiogroup" aria-label="Forma de pagamento" style="margin-top:12px">
-      <label class="opt"><input type="radio" name="pag" value="pix"${cli.pag==='pix'?' checked':''}><span>Pix<small>${cli.entrega==='copa'?'O código copia e cola com o valor aparece depois':'A gente manda o valor com a taxa no WhatsApp'}</small></span></label>
+      <label class="opt"><input type="radio" name="pag" value="pix"${cli.pag==='pix'?' checked':''}><span>Pix<small>${condo(cli.entrega)?'O código copia e cola com o valor aparece depois':'A gente manda o valor com a taxa no WhatsApp'}</small></span></label>
       <label class="opt"><input type="radio" name="pag" value="dinheiro"${cli.pag==='dinheiro'?' checked':''}><span>Dinheiro<small>Na entrega</small></span></label>
       <div class="more" id="mTroco"><input class="in" id="fTroco" name="troco" autocomplete="off" inputmode="decimal" aria-label="Troco pra quanto" placeholder="Troco pra quanto? Ex.: 50…" value="${esc(cli.troco)}"></div>
       <label class="opt"><input type="radio" name="pag" value="cartao"${cli.pag==='cartao'?' checked':''}><span>Cartão<small>Na entrega</small></span></label></div>
@@ -2917,10 +2920,10 @@ function renderStep(){const c=calc();
     <div class="nav"><button class="back" data-go="entrega">Voltar</button><a class="send" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Enviar no WhatsApp</a></div>
     <p class="sure">O pedido abre escrito no WhatsApp da Nuv. Você confirma tudo com a gente antes de pagar.</p>`;syncMore()}}
 function syncMore(){const ent=document.querySelector('input[name=ent]:checked')?.value,pag=document.querySelector('input[name=pag]:checked')?.value;
-  if($('#mCopa')){$('#mCopa').hidden=ent!=='copa';$('#mFora').hidden=ent!=='fora'}if($('#mTroco'))$('#mTroco').hidden=pag!=='dinheiro'}
+  if($('#mCopa')){$('#mCopa').hidden=!condo(ent);if(condo(ent))document.querySelector(`input[name=ent][value="${ent}"]`).closest('label').after($('#mCopa'));$('#mFora').hidden=ent!=='fora'}if($('#mTroco'))$('#mTroco').hidden=pag!=='dinheiro'}
 function validaEntrega(){let ok=true;['eNome','eCopa','eEnd'].forEach(i=>$('#'+i).textContent='');
   if(!cli.nome.trim()){$('#fNome').classList.add('bad');$('#eNome').textContent='Escreva seu nome pra gente saber de quem é o pedido.';ok=false}
-  if(cli.entrega==='copa'&&(!cli.bloco.trim()||!cli.apto.trim())){if(!cli.bloco.trim())$('#fBloco').classList.add('bad');if(!cli.apto.trim())$('#fApto').classList.add('bad');$('#eCopa').textContent='Falta o bloco ou o apartamento.';ok=false}
+  if(condo(cli.entrega)&&(!cli.bloco.trim()||!cli.apto.trim())){if(!cli.bloco.trim())$('#fBloco').classList.add('bad');if(!cli.apto.trim())$('#fApto').classList.add('bad');$('#eCopa').textContent='Falta o bloco ou o apartamento.';ok=false}
   if(cli.entrega==='fora'&&cli.end.trim().length<8){$('#fEnd').classList.add('bad');$('#eEnd').textContent='Escreva o endereço completo, com número e bairro.';ok=false}
   if(!ok)document.querySelector('.bad')?.focus();return ok}
 
@@ -2960,7 +2963,7 @@ function mensagem(c){const L=[`*Pedido Nuv Dindins* #${pedidoId}`,''];
   if(c.cup)L.push(`Cupom ${cupom}: −${brl(c.cup)}`);
   L.push(`*Total: ${brl(c.total)}*${cli.entrega==='fora'?' + taxa de entrega':''}`,'');
   L.push(`*Nome:* ${cli.nome.trim()}`);
-  L.push(cli.entrega==='copa'?`*Entrega:* Condomínio Copacabana, bloco ${cli.bloco.trim()}, apto ${cli.apto.trim()}`:`*Entrega:* ${cli.end.trim().replace(/\s*\n\s*/g,', ')} (taxa a combinar)`);
+  L.push(condo(cli.entrega)?`*Entrega:* Condomínio ${CONDOS[cli.entrega]}, bloco ${cli.bloco.trim()}, apto ${cli.apto.trim()}`:`*Entrega:* ${cli.end.trim().replace(/\s*\n\s*/g,', ')} (taxa a combinar)`);
   const tr=parseFloat(String(cli.troco).replace(',','.'));
   L.push(`*Pagamento:* ${cli.pag==='pix'?'Pix':cli.pag==='cartao'?'Cartão na entrega':'Dinheiro'+(tr>0?` (troco pra ${brl(tr)})`:' (sem troco)')}`);
   if(cli.obs.trim())L.push(`*Obs.:* ${cli.obs.trim()}`);
@@ -2975,7 +2978,7 @@ function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8
 function pixPayload(v,txid){const p=emv('00','01')+emv('01','11')+emv('26',emv('00','br.gov.bcb.pix')+emv('01',PIX.chave))+emv('52','0000')+emv('53','986')+(v>0?emv('54',v.toFixed(2)):'')+emv('58','BR')+emv('59',PIX.nome)+emv('60',PIX.cidade)+emv('62',emv('05',txid||'***'))+'6304';return p+crc16(p)}
 function qrSVG(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
   return`<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR Code Pix"><rect x="-3" y="-3" width="${n+6}" height="${n+6}" fill="#fff"/><path d="${d}" fill="#131736"/></svg>`}
-function sucesso(c,url){view='ok';const pix=cli.pag==='pix',comValor=pix&&cli.entrega==='copa',code=comValor?pixPayload(c.total,'NUV'+pedidoId):'';
+function sucesso(c,url){view='ok';const pix=cli.pag==='pix',comValor=pix&&condo(cli.entrega),code=comValor?pixPayload(c.total,'NUV'+pedidoId):'';
   $('#panel').innerHTML=HD('Pedido montado')+`<div class="done"><div class="slot" id="doneSlot"></div>
   <h3>Agora é só enviar!</h3><p>O pedido #${pedidoId} abriu escrito no WhatsApp da Nuv. Confira e toque em enviar.</p>
   <a class="send" href="${esc(url)}" target="_blank" rel="noopener">Não abriu? Abrir o WhatsApp</a>
@@ -3012,7 +3015,7 @@ function coachUpdate(){clearTimeout(autoT);if($('#sheet').hidden||!coach.on){coa
     return coachTo($('[data-go="entrega"]'),'Confere seu pedido. Tudo certo? Toca aqui.')}
   if(view==='entrega'){if(!cli.nome.trim())return coachTo($('#fNome'),'Primeiro, escreve seu nome aqui.');
     if(!entSeen){later(()=>entSeen=true,3800);return coachTo($('#oEnt'),'Agora escolhe onde a gente entrega.')}
-    if(cli.entrega==='copa'){if(!cli.bloco.trim())return coachTo($('#fBloco'),'Qual é o seu bloco?');if(!cli.apto.trim())return coachTo($('#fApto'),'E o número do apê?')}
+    if(condo(cli.entrega)){if(!cli.bloco.trim())return coachTo($('#fBloco'),'Qual é o seu bloco?');if(!cli.apto.trim())return coachTo($('#fApto'),'E o número do apê?')}
     else if(cli.end.trim().length<8)return coachTo($('#fEnd'),'Escreve o endereço com número e bairro.');
     return coachTo($('[data-go="pagamento"]'),'Perfeito! Agora toca aqui pra ir pro pagamento.')}
   if(view==='pagamento'){if(!pagSeen){later(()=>pagSeen=true,3800);return coachTo($('#oPag'),'Como você prefere pagar? É só tocar numa opção.')}
