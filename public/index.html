@@ -139,19 +139,18 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 <style>
 .kitsband{background:var(--purple);color:#fff;margin:40px 0 0;padding:34px 0 36px;position:relative}
 .kitsband[hidden]{display:none}
-.kitsband h2{font:400 clamp(28px,7vw,38px)/1.05 var(--fs);margin:0 0 6px}
-.kitsband>.wrap>p{margin:0 0 18px;color:var(--lilac);font:500 16px var(--fb)}
-.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.kit{background:var(--paper);color:var(--navy);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 0 rgba(0,0,0,.16)}
+.kitsband h2{font:700 clamp(28px,7vw,40px)/1.1 var(--fd);margin:0 0 6px}
+.kitsband>.wrap>p{margin:0 0 22px;color:#F3F0FB;font:500 17px var(--fb)}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.kit{background:var(--paper);color:var(--navy);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;border:3px solid var(--navy);box-shadow:5px 5px 0 var(--navy)}
 .kit h3{font:700 21px/1.15 var(--fd)}
 .kit p{margin:0;font-size:14.5px;color:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.left{align-self:flex-start;font:700 13px var(--fb);border-radius:99px;padding:4px 10px;background:#EFEBFA;color:var(--purple)}
-.left.hot{background:#FDE7EA;color:var(--red)}
-.kit .row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
-.kit .pr{font:700 24px/1 var(--fd)}
+.kit .aviso{margin:2px 0 0;font:700 14px/1.3 var(--fb);color:var(--purple)}
+.kit .aviso.hot{color:var(--red)}
+.kit .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.kit .pr{font:700 28px/1 var(--fd)}
 .kit .pr s{display:block;font:500 14px var(--fb);color:var(--soft);margin-bottom:3px}
-.kit .save{display:block;font:700 12px var(--fb);color:var(--green);margin-top:4px}
+.kit .save{display:table;font:700 14px var(--fb);color:#0D6337;background:#E3F4EA;border-radius:8px;padding:3px 8px;margin-top:6px}
 </style>
 <section class="kitsband" id="s-kits" hidden><div class="wrap"><h2>Presentes de fim de ano</h2><p>Pra amigo secreto, pra ceia e pras férias da criançada.</p><div class="kits" id="kits"></div></div></section>
 
@@ -2800,7 +2799,8 @@ function renderAll(){
   const cats=CATS.filter(c=>menu.some(f=>f.cat===c.id)),ks=kitsAtivos();
   $('#s-kits').hidden=!ks.length;
   $('#kits').innerHTML=ks.map(k=>{const dd=diasAte(k.ate),left=k.de&&hoje<k.de?'':dd===0?'Último dia!':dd===1?'Termina amanhã':`Faltam ${dd} dias`;
-    return`<article class="kit" data-k="${k.id}"><span class="chips">${left?`<span class="left${dd<=1?' hot':''}">${left}</span>`:''}${k.poucas?'<span class="left hot">Poucas unidades</span>':''}</span><h3>${esc(k.nome)}</h3><p>${esc(k.desc)}</p><div class="row"><span class="pr">${k.antes?`<s>de ${brl(k.antes)}</s>`:''}${brl(k.preco)}${k.antes?` <span class="save">economize ${brl(k.antes-k.preco)}</span>`:''}</span><span class="kctl">${kctl(k)}</span></div></article>`}).join('');
+    const av=[left,k.poucas?(left?'poucas unidades':'Poucas unidades'):''].filter(Boolean).join(' e ');
+    return`<article class="kit" data-k="${k.id}"><h3>${esc(k.nome)}</h3><p>${esc(k.desc)}</p>${av?`<p class="aviso${dd<=1||k.poucas?' hot':''}">${av}</p>`:''}<div class="row"><span class="pr">${k.antes?`<s>de ${brl(k.antes)}</s>`:''}${brl(k.preco)}${k.antes?` <span class="save">economize ${brl(k.antes-k.preco)}</span>`:''}</span><span class="kctl">${kctl(k)}</span></div></article>`}).join('');
   $('#tabs').innerHTML=[...(ks.length?[['s-kits','Presentes']]:[]),...cats.map(c=>['c-'+c.id,c.tema?c.nome.replace('Especial de ',''):c.nome]),...(fechado?[]:[['s-promos','Promoções']])].map(([id,n])=>`<a href="#${id}" data-s="${id}">${esc(n)}</a>`).join('');
   $('#menu').innerHTML=cats.map(c=>`<section class="cat${c.tema?' esp':''}" id="c-${c.id}"><h2>${esc(c.nome)}</h2>${c.sub?`<p>${esc(c.sub)}</p>`:''}<div class="list">${menu.filter(f=>f.cat===c.id).map(item).join('')}</div></section>`).join('');
   spy()}
