@@ -1,0 +1,19 @@
+# Cardápio Nuv Dindins
+
+Cardápio digital da Nuv Dindins Gourmet. O cliente escolhe os sabores, monta o pedido em 3 passos com a ajuda da Nuv e envia o resumo pelo WhatsApp, com Pix copia e cola no valor.
+
+Site estático: um `index.html` só, sem etapa de build. Publicado no Cloudflare Pages a cada envio para a `main`.
+
+## Onde mexer (começo do `<script>` no `index.html`)
+- `WHATS`: número que recebe os pedidos.
+- `SEMANA`: promoção de cada dia (0 = domingo).
+- `KITS`: kits com data de início e fim.
+- `FERIAS`: período com aviso de férias, sem pedidos.
+- `CUPONS`: cupons de desconto (vazio esconde o campo).
+- `ITENS`: sabores, descrição, preço e `foto` (ex.: `fotos/pudim.jpg`).
+- `PAINEL`: endereço do painel interno, para estoque e preço ao vivo.
+
+## Cloudflare Pages
+- Framework: None. Comando de build: vazio. Pasta de saída: `/`.
+- `_headers` faz o `index.html` sempre buscar a versão nova e guarda as fotos em cache por 7 dias.
+- Se o endereço do site mudar (domínio próprio), troque o `og:image` no `index.html`.
