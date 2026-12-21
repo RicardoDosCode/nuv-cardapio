@@ -2770,6 +2770,12 @@ function bag(f){const [a,b]=f.cor||['#F7ECD6','#8A5A33'],o='#2E2466';
   <path d="M27 13l-7-9M33 13l7-9" stroke="${o}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>`}
 const art=f=>f.foto?`<img src="${esc(f.foto)}" alt="Dindin de ${esc(f.nome)}" loading="lazy">`:bag(f);
 
+/* ---------- funil anônimo: só o passo da visita, sem nome, telefone ou endereço ---------- */
+const VISITA=(()=>{try{let v=sessionStorage.getItem('nuv.visita');if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36);sessionStorage.setItem('nuv.visita',v)}return v}catch(e){return Math.random().toString(36).slice(2,14)}})();
+const enviados=new Set();
+function track(event,flavor){const k=event+(flavor||'');if(enviados.has(k)||!PAINEL.url||!PAINEL.chave)return;enviados.add(k);
+  try{fetch(PAINEL.url.replace(/\/$/,'')+'/rest/v1/rpc/track_site_event',{method:'POST',keepalive:true,headers:{apikey:PAINEL.chave,Authorization:'Bearer '+PAINEL.chave,'Content-Type':'application/json'},body:JSON.stringify({p_session:VISITA,p_event:event,p_flavor:flavor||null})}).catch(()=>{})}catch(e){}}
+
 /* ---------- estado do pedido ---------- */
 let menu=ITENS.filter(f=>{const c=CATS.find(k=>k.id===f.cat);return!c.tema||c.tema===TEMA}).map(f=>({...f,disp:true}));
 const saved=store.get('nuv.pedido',null);
@@ -2844,7 +2850,7 @@ function flyToCart(fromEl,f){if(calm||!fromEl)return;const a=fromEl.getBoundingC
 function setQ(id,d,fromEl){const f=itemOf(id);if(!f||!f.disp||fechado)return;const before=calc();
   cart.i[id]=Math.max(0,(cart.i[id]||0)+d);if(!cart.i[id])delete cart.i[id];persist();
   document.querySelectorAll(`.item[data-id="${CSS.escape(id)}"] .ctl`).forEach(el=>el.innerHTML=ctl(f));cartUI();
-  if(d>0){flyToCart(fromEl,f);reactAdd(f,before)}
+  if(d>0){flyToCart(fromEl,f);reactAdd(f,before);track('adicionou',id)}
   if(!$('#sheet').hidden&&view==='itens')renderStep()}
 async function reactAdd(f,before){const c=calc();await wait(calm?0:450);
   if(c.promo>before.promo){guide.mouth('happy');guideSay(c.promo>1&&PROMO.escala?`Desconto subiu pra ${brl(c.promo)}!`:`Oba! Desconto de ${brl(c.promo)} liberado!`);burst(...center($('#guide')),12);await guide.spin()}
@@ -2855,7 +2861,7 @@ async function reactAdd(f,before){const c=calc();await wait(calm?0:450);
   else{guideSay(f.fala||pick([`${f.nome}! Boa!`,`Hmm, ${f.nome}...`,'Tá ficando um pedidão!']));pick([()=>guide.jump(),()=>guide.eat(),()=>guide.squish()])()}}
 function setKit(id,d,fromEl){const k=kitOf(id),x=cart.k.find(x=>x.id===id&&!x.sab);
   if(x){x.q+=d;if(x.q<=0)cart.k.splice(cart.k.indexOf(x),1)}else if(d>0)cart.k.push({id,q:1});
-  persist();refreshKit(id);cartUI();if(d>0){flyToCart(fromEl,{cor:['#F5E3B8','#8A5A33']});guideSay(`${k.nome} no pedido. Presente bom demais!`);guide.jump()}
+  persist();refreshKit(id);cartUI();if(d>0){track('adicionou','kit:'+id);flyToCart(fromEl,{cor:['#F5E3B8','#8A5A33']});guideSay(`${k.nome} no pedido. Presente bom demais!`);guide.jump()}
   if(!$('#sheet').hidden&&view==='itens')renderStep()}
 const refreshKit=id=>document.querySelectorAll(`.kit[data-k="${id}"] .kctl`).forEach(el=>el.innerHTML=kctl(kitOf(id)));
 function cartUI(){const c=calc(),has=c.n+c.nk>0;$('#cartbar').hidden=!has||fechado;$('#guide').hidden=!has||fechado;
@@ -2881,7 +2887,7 @@ let view='itens';
 const cli=store.get('nuv.cliente',{nome:'',entrega:'copa',bloco:'',apto:'',end:'',pag:'pix',troco:'',obs:''});
 const saveCli=()=>store.set('nuv.cliente',cli);
 const condo=e=>Object.hasOwn(CONDOS,e);
-function openSheet(v){view=v;$('#sheet').hidden=false;document.body.style.overflow='hidden';renderStep();$('#panel').scrollTop=0}
+function openSheet(v){if(v==='itens')track('abriu_pedido');view=v;$('#sheet').hidden=false;document.body.style.overflow='hidden';renderStep();$('#panel').scrollTop=0}
 function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow='';coachHide();cartUI()}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.x'))closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
@@ -2901,7 +2907,7 @@ function renderStep(){const c=calc();
     ${Object.keys(CUPONS).length?`<label class="lbl" for="cupIn">Cupom</label><div class="two"><input class="in" id="cupIn" placeholder="Ex.: BEMVINDO…" autocomplete="off" autocapitalize="characters" value="${esc(cupom||'')}"><button class="btn2" id="cupOk">Aplicar</button></div><p class="err" id="cupErr"></p>`:''}
     ${SUM(c)}<div class="nav one"><button class="next" data-go="entrega">Continuar pra entrega</button></div>
     <a class="alt" href="${esc(waLink('Oi! Quero fazer um pedido.'))}" target="_blank" rel="noopener">Prefere pedir conversando? Chame a gente no WhatsApp</a>`;return}
-  if(view==='entrega'){
+  if(view==='entrega'){track('entrega');
     $('#panel').innerHTML=HD('Pra quem e onde?','entrega')+`<label class="lbl" for="fNome">Seu nome</label><input class="in" id="fNome" name="nome" autocomplete="name" placeholder="Ex.: Ana Paula…" value="${esc(cli.nome)}"><p class="err" id="eNome"></p>
     <span class="lbl" id="lEnt">Onde entregar?</span><div class="opts" id="oEnt" role="radiogroup" aria-labelledby="lEnt">
       ${Object.entries(CONDOS).map(([k,n])=>`<label class="opt"><input type="radio" name="ent" value="${k}"${cli.entrega===k?' checked':''}><span>No condomínio ${esc(n)}<small>Sem taxa, na porta do seu apê</small></span></label>`).join('')}
@@ -2909,7 +2915,7 @@ function renderStep(){const c=calc();
       <label class="opt"><input type="radio" name="ent" value="fora"${cli.entrega==='fora'?' checked':''}><span>Em outro endereço<small>A taxa e o horário a gente combina no WhatsApp</small></span></label>
       <div class="more" id="mFora"><textarea class="in" id="fEnd" aria-label="Endereço" autocomplete="street-address" name="endereco" placeholder="Ex.: Rua das Flores, 120, Aldeota, perto da padaria…">${esc(cli.end)}</textarea><p class="err" id="eEnd"></p></div></div>
     <div class="nav"><button class="back" data-go="itens">Voltar</button><button class="next" data-go="pagamento">Ir pro pagamento</button></div>`;syncMore();return}
-  if(view==='pagamento'){
+  if(view==='pagamento'){track('pagamento');
     $('#panel').innerHTML=HD('Como vai pagar?','pagamento')+`<div class="opts" id="oPag" role="radiogroup" aria-label="Forma de pagamento" style="margin-top:12px">
       <label class="opt"><input type="radio" name="pag" value="pix"${cli.pag==='pix'?' checked':''}><span>Pix<small>${condo(cli.entrega)?'O código copia e cola com o valor aparece depois':'A gente manda o valor com a taxa no WhatsApp'}</small></span></label>
       <label class="opt"><input type="radio" name="pag" value="dinheiro"${cli.pag==='dinheiro'?' checked':''}><span>Dinheiro<small>Na entrega</small></span></label>
@@ -2969,7 +2975,7 @@ function mensagem(c){const L=[`*Pedido Nuv Dindins* #${pedidoId}`,''];
   if(cli.obs.trim())L.push(`*Obs.:* ${cli.obs.trim()}`);
   return L.join('\n')}
 $('#panel').addEventListener('click',e=>{const a=e.target.closest('#send');if(!a)return;
-  pedidoId=Math.random().toString(36).slice(2,6).toUpperCase();
+  pedidoId=Math.random().toString(36).slice(2,6).toUpperCase();track('enviou');
   const c=calc(),url=waLink(mensagem(c));a.href=url;coachHide();setTimeout(()=>sucesso(c,url),300)});
 
 /* ---------- Pix copia e cola com o valor ---------- */
@@ -3050,7 +3056,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
 /* ---------- início ---------- */
 $('#ftel').textContent='WhatsApp '+WHATS_MOSTRAR;
 $('#help').href=waLink('Oi! Tenho uma dúvida sobre o cardápio.');
-renderTicket();renderDays();renderAll();cartUI();syncPainel();
+renderTicket();renderDays();renderAll();cartUI();syncPainel();track('visita');
 setTimeout(async()=>{heroSay(OLAS[0],3400);await hero.wave()},700);
 }
 </script>
