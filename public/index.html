@@ -203,16 +203,18 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .week{background:var(--lilac);margin:44px 0 0;padding:32px 0}
 .week h2{font:700 clamp(24px,6vw,28px)/1.1 var(--fd);color:var(--ink)}
 .week .wrap>p{margin:2px 0 16px;color:var(--ink);opacity:.8}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
-.day{background:var(--paper);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
-.day b{width:46px;height:46px;border-radius:12px;background:#EFEBFA;color:var(--purple);display:grid;place-items:center;font:700 15px var(--fd)}
-.day span{font:500 14px/1.35 var(--fb);color:var(--soft)}
-.day span strong{display:block;font:700 15px var(--fd);color:var(--navy)}
-.day.on{outline:3px solid var(--sky)}
-.day.on b{background:var(--sky);color:#fff}
+.days{display:grid;grid-template-columns:1fr;gap:2px 28px;background:var(--paper);border-radius:18px;padding:8px 16px;border:3px solid var(--navy)}
+@media (min-width:820px){.days{grid-template-columns:1fr 1fr}}
+.day{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid #E6E0F3}
+.day b{font:700 15px var(--fd);color:var(--purple)}
+.day span{font:500 15px/1.4 var(--fb);color:var(--soft)}
+.day span strong{font:700 16px var(--fd);color:var(--navy);margin-right:6px}
+.day.on{background:var(--gold);margin:0 -10px;padding:10px;border-radius:12px;border-bottom-color:transparent}
+.day.on b,.day.on span{color:var(--navy)}
+.day:last-child{border-bottom:0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:36px 0 0;padding:0;list-style:none}
-.steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
-.steps li>span{width:44px;height:44px;border-radius:50%;background:var(--sky);color:#fff;font:700 20px/44px var(--fd);text-align:center}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.steps li>span{width:28px;font:700 28px/1 var(--fd);color:var(--sky);text-align:left}
 .steps b{display:block;font:700 17px var(--fd)}
 .steps p{margin:2px 0 0;color:var(--soft);font-size:15px}
 </style>
@@ -225,10 +227,12 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 <style>
 footer{margin-top:48px;padding:28px 0 140px;background:var(--navy);color:#C9C6DD;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
-footer b{font:400 24px var(--fs);color:var(--cream);margin-right:auto}
+footer b{font:700 24px var(--fd);color:var(--cream);margin-right:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream);font:600 16px var(--fd);text-underline-offset:4px}
+footer :focus-visible{outline-color:var(--gold)}
 footer p{flex-basis:100%;margin:4px 0 0;max-width:60ch}
 </style>
-<footer><div class="wrap"><b>Nuv Dindins</b><a href="https://instagram.com/nuvgourmet" target="_blank" rel="noopener">Instagram @nuvgourmet</a><span id="ftel"></span><p>Dindins gourmet feitos à mão em Fortaleza, com ingredientes de qualidade e higiene caprichada.</p></div></footer>
+<footer><div class="wrap"><b>Nuv Dindins</b><a href="https://instagram.com/nuvgourmet" target="_blank" rel="noopener">Instagram @nuvgourmet</a><a id="ftel" target="_blank" rel="noopener"></a><p>Dindins gourmet feitos à mão em Fortaleza, com ingredientes de qualidade e higiene caprichada.</p></div></footer>
 
 <style>
 #cartbar{position:fixed;z-index:40;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--navy);color:#fff;border-radius:20px;box-shadow:0 12px 30px rgba(19,23,54,.35);padding:10px 10px 10px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-align:left;transition:transform .3s ease,opacity .2s}
@@ -2797,7 +2801,7 @@ function renderTicket(){const el=$('#ticket');
   el.innerHTML=`<div class="l"><h2>${esc(PROMO.nome)}</h2><p>${esc(PROMO.regra)}</p></div><div class="r">${PROMO.escala?'Até':'Ganhe'}<b>R$ ${PROMO.desc*(PROMO.escala?5:1)}${PROMO.escala?'+':''}</b>${hh<=3?'Acaba já já!':'Só hoje'}</div>`}
 function renderDays(){if(fechado){$('#s-promos').hidden=true;return}
   const N=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  $('#days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="day${d===HOJE.getDay()?' on':''}"><b>${N[d]}</b><span><strong>${esc(SEMANA[d].nome)}${d===HOJE.getDay()?' (hoje)':''}</strong>${esc(SEMANA[d].regra)}</span></div>`).join('')}
+  $('#days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="day${d===HOJE.getDay()?' on':''}"><b>${d===HOJE.getDay()?'Hoje':N[d]}</b><span><strong>${esc(SEMANA[d].nome)}</strong>${esc(SEMANA[d].regra)}</span></div>`).join('')}
 function renderAll(){
   const cats=CATS.filter(c=>menu.some(f=>f.cat===c.id)),ks=kitsAtivos();
   $('#s-kits').hidden=!ks.length;
@@ -3059,7 +3063,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
   ['pointerdown','scroll','keydown'].forEach(k=>addEventListener(k,arm,{passive:true}));arm()}
 
 /* ---------- início ---------- */
-$('#ftel').textContent='WhatsApp '+WHATS_MOSTRAR;
+$('#ftel').textContent='WhatsApp '+WHATS_MOSTRAR;$('#ftel').href=waLink();
 $('#help').href=waLink('Oi! Tenho uma dúvida sobre o cardápio.');
 renderTicket();renderDays();renderAll();cartUI();syncPainel();track('visita');
 setTimeout(async()=>{heroSay(OLAS[0],3400);await hero.wave()},700);
