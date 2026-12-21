@@ -32,7 +32,9 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 14px;border-radius:10px;font:700 15px var(--fd)}.skip:focus{top:10px}
 .price,.pr,.sum,#cbT{font-variant-numeric:tabular-nums}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.top :focus-visible,.hero :focus-visible,.kitsband :focus-visible{outline-color:var(--gold)}
+.kitsband .kit :focus-visible{outline-color:var(--navy)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* nuvenzinha */
 .nuv{display:block;width:100%;height:auto;overflow:visible}
@@ -159,11 +161,11 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .cat{margin:38px 0 0}
 .cat h2{font:700 clamp(25px,6vw,30px)/1.1 var(--fd);color:var(--ink)}
 .cat>p{margin:2px 0 14px;color:var(--soft);font:500 15px var(--fb)}
-.cat.esp h2{font:400 clamp(28px,7vw,36px)/1.05 var(--fs);color:var(--red)}
+.cat.esp h2{font:700 clamp(27px,6.6vw,34px)/1.1 var(--fd);color:var(--red)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr));gap:14px}
-.item{display:grid;grid-template-columns:118px 1fr;gap:14px;background:var(--paper);border-radius:20px;padding:12px;box-shadow:0 2px 0 rgba(46,36,102,.08),0 10px 24px rgba(46,36,102,.07);position:relative}
+.item{display:grid;grid-template-columns:118px 1fr;gap:14px;background:var(--paper);border-radius:20px;padding:12px;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy);position:relative}
 .item.flash{animation:flash 1.4s ease 2}
-@keyframes flash{50%{box-shadow:0 0 0 4px var(--gold),0 10px 24px rgba(46,36,102,.1)}}
+@keyframes flash{50%{box-shadow:0 0 0 4px var(--gold),4px 4px 0 var(--navy)}}
 .tile{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:1;background:linear-gradient(180deg,#3E97F2 0%,#9FCBF7 100%);display:grid;place-items:center}
 .tile::before{content:"";position:absolute;left:-14px;bottom:8px;width:90px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 110'%3E%3Cpath fill='%23FEF4E2' fill-opacity='.85' d='M30 100a28 28 0 0 1 4-56 38 38 0 0 1 70-18 32 32 0 0 1 56 16 30 30 0 0 1 10 58z'/%3E%3C/svg%3E") no-repeat center/contain}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -172,9 +174,10 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .item h3{font:700 19px/1.15 var(--fd);color:var(--navy);margin:2px 0 4px}
 .item p{margin:0 0 8px;color:var(--soft);font-size:14.5px;line-height:1.45}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
-.tag{font:700 12px var(--fb);border-radius:99px;padding:3px 9px;background:#E3F3EA;color:var(--green)}
+.tag{font:700 13px var(--fb);border-radius:99px;padding:3px 9px;background:#E3F3EA;color:#0D6337}
 .tag.day{background:var(--gold);color:var(--navy)}
-.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px}
+@media (max-width:360px){.item{grid-template-columns:84px 1fr;gap:12px}}
 .price{font:700 20px var(--fd);color:var(--sky);white-space:nowrap}
 .add{min-height:44px;padding:0 16px;border-radius:14px;background:var(--sky);color:#fff;font:700 16px var(--fd);display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 0 #0052AB}
 .add:hover,.next:hover,#cartbar:hover .go{filter:brightness(1.08)}
@@ -183,7 +186,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .add svg{width:17px}
 .stp{display:inline-flex;align-items:center;height:44px;border-radius:14px;background:#E4F0FD;color:var(--sky)}
 .stp button{width:44px;height:44px;font:700 22px/1 var(--fd);color:var(--sky)}
-.stp button:disabled{opacity:.3}
+.stp button:disabled{color:#9AA7BD;cursor:not-allowed}
 .stp b{min-width:2ch;text-align:center;font:700 17px var(--fd);color:var(--navy)}
 .item.out{opacity:.55}.item.out .tile{filter:grayscale(.85)}
 .soldout{font:700 13px var(--fb);color:var(--red)}
