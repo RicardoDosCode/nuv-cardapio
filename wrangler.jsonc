@@ -2,6 +2,8 @@
   // Cardápio Nuv Dindins: site estático servido pelo Cloudflare (Workers com arquivos estáticos)
   "name": "nuv-cardapio",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./public"
   }
