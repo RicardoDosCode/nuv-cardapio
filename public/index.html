@@ -362,7 +362,8 @@ textarea.in{min-height:84px;resize:vertical}
 .t3c em{position:absolute;left:5px;top:5px;padding:2px 7px;border:2px solid var(--navy);border-radius:8px;background:var(--gold);font:700 13px/1.25 var(--fb)}
 .t3c.vira{animation:vira .42s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes vira{from{transform:translateY(-70px) rotate(-14deg) scale(.4);opacity:0}}
 .t3.muitos{grid-template-columns:1fr 1fr;max-width:none}
-.muitos .t3c{grid-template-columns:64px 1fr;grid-template-rows:1fr auto auto 1fr;min-height:70px;text-align:left}.muitos .t3c>span{grid-row:1/5;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--navy)}
+.vagas{align-content:start}.vagas i{aspect-ratio:.62;border-radius:19px;background:#fff;opacity:.16;animation:vaga .38s ease-in-out infinite alternate}.vagas i:nth-child(2n){animation-delay:.13s}.vagas i:nth-child(3n){animation-delay:.26s}@keyframes vaga{to{opacity:.3}}.vagas.muitos i{aspect-ratio:auto;height:70px}
+.muitos .t3c{grid-template-columns:64px 1fr;grid-template-rows:1fr auto auto 1fr;min-height:70px;text-align:left}.muitos .t3c>span{position:relative;grid-row:1/5;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--navy)}.muitos .t3c img{position:absolute;inset:0}
 .muitos .t3c b{grid-area:2/2;min-height:0;place-items:center start;padding:4px 4px 1px 9px}.muitos .t3c i{grid-area:3/2;padding:0 0 4px 9px}.muitos .t3c em{left:auto;right:-3px;top:-3px;border-radius:0 0 0 8px}
 .t3t{margin:0;padding:12px 0 4px;color:#fff;text-align:center;font:700 20px/1.25 var(--fd)}
 .t3t s{margin-right:4px;font-weight:500;opacity:.85}.t3t small{display:block;margin-top:3px;font:500 15px/1.4 var(--fb)}
@@ -3078,8 +3079,10 @@ function contaTrio(){const n=trio.sabores.length,c=calc(),com=comMais(trio.sabor
 function telaTrio(){const t=trio,topo=HD('Escolhe pra mim','','grande'),P=$('#panel');
   if(t.fase==='pergunta'){const ops=VONTADES.map(v=>({v,l:v.sabores.map(itemOf).filter(f=>f?.disp)})).filter(o=>o.l.length);
     P.innerHTML=topo+`<div class="t3v">${ops.map(({v,l})=>`<button type="button" data-vontade="${v.id}"><i style="background:var(--${v.fundo})" aria-hidden="true">${[l[1],l[0],l[2]].map(f=>f?bag(f):'').join('')}${v.segredo?'<u>?</u>':''}</i><span>${esc(v.nome)}</span></button>`).join('')}</div>`;return}
-  if(t.fase==='pensa'){P.innerHTML=topo+'<div style="height:290px"></div>';return}
-  const n=t.sabores.length,mais=PROMO.escala&&n<6&&t.resto.length>0&&comMais(t.sabores).promo>calc().promo;
+  const n=t.sabores.length;
+  // enquanto ela pensa, ficam os lugares dos cartões, na altura que a tela já tinha (nada pula)
+  if(t.fase==='pensa'){const h=P.querySelector('.t3v')?.offsetHeight||300;P.innerHTML=topo+`<div class="t3 vagas${n>3?' muitos':''}" style="--n:${n};height:${h}px" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`;return}
+  const mais=PROMO.escala&&n<6&&t.resto.length>0&&comMais(t.sabores).promo>calc().promo;
   P.innerHTML=topo+`<div class="t3${n>3?' muitos':''}" style="--n:${n}">${t.sabores.map((f,i)=>cartaTrio(f,i,t.parado?0:i*130)).join('')}</div><p class="t3t" id="contaTrio">${contaTrio()}</p>
     ${mais?`<button class="alt" data-maisum>Com mais 1, chove mais ${real(1)}</button>`:''}
     <div class="nav"><button class="btn claro" data-outra>Outra vontade</button><button class="btn" data-leva>${n>1?`Levar os ${n}`:'Levar este'}</button></div>`}
