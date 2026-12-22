@@ -75,12 +75,13 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .palco h1{font:400 clamp(30px,9vw,62px)/1.02 var(--fs);text-shadow:0 3px 0 var(--ink);text-wrap:wrap}
 .palco .sub{margin:14px 0 0;padding-right:12px;font:500 16px/1.4 var(--fb)}
 .palco .txt{padding-bottom:22px}
+@media (min-width:420px) and (max-width:759px){.palco .sub{padding-right:28px}}   /* a mão do "oi" passa aqui do lado */
 /* a Nuv fica em pé no botão "Escolhe pra mim", que é o trabalho dela */
 .arte{align-self:end;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-bottom:-9px}
 #hbub{width:max-content;max-width:100%;margin-bottom:20px;text-align:center}.arte.sem #hbub{margin-bottom:8px}
 #hbub::after{bottom:-9px;left:calc(50% - 8px)}
 /* ela é mais larga que a coluna; de lado dá pra puxar, de cima pra baixo a página rola */
-#heroNuv{width:120%;margin:0 -10%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#heroNuv{width:110%;margin:0 -10% 0 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #heroNuv .bob{display:block;transform-origin:50% 97%;animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{50%{transform:scale(1.03,.97) rotate(-1.5deg)}}
 .ctas{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:28px}
