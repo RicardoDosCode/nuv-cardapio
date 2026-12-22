@@ -123,8 +123,9 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .ctas{grid-column:1;display:flex;padding:20px 0 54px}.ctas .btn{padding:0 26px;font-size:18px}
 .ticket{grid-template-columns:1fr 190px}.ticket::before,.ticket::after{right:178px}.ticket .l{padding:18px 24px 20px}.ticket h2{font-size:29px}.ticket p{font-size:17px}.ticket .r b{font-size:46px}.ticket .r{font-size:16px}
 .proof{font-size:19px}
-.volta{grid-template-columns:auto minmax(0,1fr) auto;gap:20px;padding:18px 24px 21px}.vf i{width:74px;height:74px}.vf .bag{height:60px}.volta h2{font-size:25px}.volta p{font-size:18px}.va{grid-column:auto}.va .btn{padding:0 24px}}
-@media (max-width:350px){.vf i{width:46px;height:46px}.vf .bag{height:36px}.va{flex-wrap:wrap;justify-content:center}.va .btn{flex:1 0 100%}.va .alt{min-height:44px}.palco h1{font-size:28px}.ctas .btn{font-size:16px}.ticket{grid-template-columns:1fr 92px}.ticket::before,.ticket::after{right:80px}.ticket .r b{font-size:28px}.balao{font-size:14px}}
+.volta{gap:18px 20px;padding:18px 24px 22px}.vf i{width:74px;height:74px}.vf .bag{height:60px}.volta h2{font-size:25px}.volta p{font-size:18px}.va .btn{flex:0 1 auto;padding:0 26px}}
+@media (min-width:1000px){.volta{grid-template-columns:auto minmax(0,1fr) auto}.va{grid-column:auto}}
+@media (max-width:350px){.vf i{width:46px;height:46px}.vf i:nth-child(3){display:none}.vf .bag{height:36px}.va{flex-wrap:wrap;justify-content:center}.va .btn{flex:1 0 100%}.va .alt{min-height:44px}.palco h1{font-size:28px}.ctas .btn{font-size:16px}.ticket{grid-template-columns:1fr 92px}.ticket::before,.ticket::after{right:80px}.ticket .r b{font-size:28px}.balao{font-size:14px}}
 </style>
 <header class="hero" id="top">
   <svg class="cl a" viewBox="0 0 200 110" aria-hidden="true"><path d="M30 100a28 28 0 0 1 4-56 38 38 0 0 1 70-18 32 32 0 0 1 56 16 30 30 0 0 1 10 58z"/></svg>
@@ -288,18 +289,19 @@ body:has(#sheet:not([hidden])) #cartbar{visibility:hidden}
 .coach{display:contents}
 .fala .ass{width:114px;flex:none}.fala .balao{margin-bottom:22px;font-size:17px;padding:9px 14px}
 .linha{display:flex;align-items:flex-end;gap:8px;margin-top:22px}.linha .lbl{margin:0 0 7px;flex:none}
+.hd+div>.linha{margin-top:36px}   /* o gorro dela cabe abaixo do topo */
 .ponto{flex:1;align-self:stretch;position:relative}
 .ponto .coach{position:absolute;right:2px;bottom:-9px;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:9px}
 .ponto .ass{width:76px;flex:none}.ponto .balao{white-space:nowrap;font-size:15px;padding:3px 9px;margin-bottom:15px}
 .ponto .balao.mudo{visibility:hidden}
 .ponto .balao::after{right:-8px;bottom:8px;width:11px;height:11px;border-width:2.5px 2.5px 0 0}
 /* entrega no condomínio: a Nuv acha a janela do apê */
-.cena{position:relative;height:214px;margin:18px -18px 0;border:solid var(--navy);border-width:3px 0;background:linear-gradient(var(--sky) 0 84%,#8FC9A5 84%);overflow:hidden}
+.cena{--m:max(0px,(100% - 390px)/2);position:relative;height:214px;margin:18px -18px 0;border:solid var(--navy);border-width:3px 0;background:linear-gradient(var(--sky) 0 84%,#8FC9A5 84%);overflow:hidden}
 .cena.noite{background:radial-gradient(circle at 22% 62%,#fff 1.2px,transparent 1.8px),radial-gradient(circle at 8% 24%,#fff 1.5px,transparent 2px),radial-gradient(circle at 47% 78%,#fff 1.2px,transparent 1.8px),radial-gradient(circle at 53% 15%,#fff 1.6px,transparent 2.1px),radial-gradient(circle at 96% 30%,#fff 1.4px,transparent 2px),linear-gradient(#26296B 0 84%,#4E8F70 84%)}
-.predio{position:absolute;right:16px;bottom:9px;width:154px;height:auto}
+.predio{position:absolute;right:calc(16px + var(--m));bottom:9px;width:154px;height:auto}
 .predio .jan{fill:#3A2C73;transition:fill .25s}.predio .jan.on{fill:var(--gold)}.predio .luz{opacity:0;transition:opacity .25s}.predio .luz.on{opacity:1}
-.cena .ass{position:absolute;left:8px;bottom:29px;width:130px;transform:translate(var(--vx,0),var(--vy,0)) scale(var(--ve,1));transition:transform .95s cubic-bezier(.4,1.3,.5,1)}
-.cena .balao{position:absolute;z-index:2;left:14px;top:12px;width:max-content;white-space:pre-line;max-width:calc(100% - 200px);font-size:16px}
+.cena .ass{position:absolute;left:calc(8px + var(--m));bottom:29px;width:130px;transform:translate(var(--vx,0),var(--vy,0)) scale(var(--ve,1));transition:transform .95s cubic-bezier(.4,1.3,.5,1)}
+.cena .balao{position:absolute;z-index:2;left:calc(14px + var(--m));top:12px;width:max-content;white-space:pre-line;max-width:calc(100% - 200px);font-size:16px}
 .cena .balao::after{left:var(--rabo,52px);bottom:-9px;transition:left .8s}
 .lines{list-style:none;margin:0;padding:0 14px;background:var(--paper);border:3px solid var(--navy);border-radius:18px}
 .lines li{display:grid;grid-template-columns:minmax(0,1fr) 122px;gap:14px;align-items:center;padding:12px 0}
@@ -363,6 +365,8 @@ textarea.in{min-height:84px;resize:vertical}
 .muitos .t3c b{grid-area:2/2;min-height:0;place-items:center start;padding:4px 4px 1px 9px}.muitos .t3c i{grid-area:3/2;padding:0 0 4px 9px}.muitos .t3c em{left:auto;right:-3px;top:-3px;border-radius:0 0 0 8px}
 .t3t{margin:0;padding:12px 0 4px;color:#fff;text-align:center;font:700 20px/1.25 var(--fd)}
 .t3t s{margin-right:4px;font-weight:500;opacity:.85}.t3t small{display:block;margin-top:3px;font:500 15px/1.4 var(--fb)}
+@media (max-height:660px){.fala.grande .ass{width:min(158px,44%)}.fala.grande{margin-bottom:6px}.t3v button{grid-template-rows:84px auto}}
+@media (min-width:760px) and (min-height:661px){.t3v button{grid-template-rows:116px auto}.t3v .bag{width:70px;margin-left:-35px}.t3v u{top:48px}}
 #panel.azul .alt{color:#fff}#panel.azul [data-leva]{background:var(--gold);color:var(--navy)}#panel.azul [data-leva]:hover{background:#FFE08C}
 .empty{color:var(--soft);font:500 17px/1.5 var(--fb);padding:12px 0 18px;margin:0}
 .done{padding:4px 0 20px;display:grid;gap:14px}
@@ -376,7 +380,7 @@ textarea.in{min-height:84px;resize:vertical}
 .code{font:500 14px/1.45 ui-monospace,monospace;word-break:break-all;background:#E3F0FE;border-radius:12px;padding:12px;max-height:88px;overflow:auto;user-select:all}
 .qr{width:min(230px,80%);display:block;margin:12px auto 0}
 summary{display:flex;align-items:center;min-height:44px;font:600 16px var(--fd);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-@media (max-width:350px){.predio{width:128px;right:10px}.cena .ass{width:108px;left:4px}.cena .balao{max-width:calc(100% - 158px);left:10px;font-size:15px;padding:7px 10px}.muitos .t3c{grid-template-columns:46px 1fr}.muitos .t3c b{padding:4px 0 1px 6px;font-size:13.5px}.muitos .t3c i{padding-left:6px}.nav .btn{padding:0 14px;font-size:16px}.lines li{grid-template-columns:minmax(0,1fr) 108px}.prog{font-size:14px}.hd h2{font-size:23px}.ponto .balao{font-size:14px}}
+@media (max-width:350px){.t3c b{font-size:14px;letter-spacing:-.01em;padding-inline:1px}.predio{width:128px;right:10px}.cena .ass{width:108px;left:4px}.cena .balao{max-width:calc(100% - 158px);left:10px;font-size:15px;padding:7px 10px}.muitos .t3c{grid-template-columns:46px 1fr}.muitos .t3c b{padding:4px 0 1px 6px;font-size:13.5px}.muitos .t3c i{padding-left:6px}.nav .btn{padding:0 14px;font-size:16px}.lines li{grid-template-columns:minmax(0,1fr) 108px}.prog{font-size:14px}.hd h2{font-size:23px}.ponto .balao{font-size:14px}}
 @media (min-width:760px){#sheet{align-items:center}#panel{border-radius:24px;border-bottom:3px solid var(--navy);max-height:90dvh}}
 </style>
 <div id="sheet" hidden><p class="so-voz" id="voz" role="status"></p><div id="panel" role="dialog" aria-modal="true" aria-labelledby="pt"></div></div>
@@ -2762,7 +2766,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}),brl=v=>BRL.format(Number(v||0));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||!window.NUV;   // sem animação: a pessoa pediu, ou o desenho da Nuv não carregou
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bc\/|\bcom\b|\bde\b|\bda\b|\bdo\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const HOJE=window.__HOJE?new Date(window.__HOJE+'T12:00:00'):new Date();
@@ -3172,7 +3176,7 @@ function desenharPasso(){const c=calc(),P=$('#panel');
   // quem repete o último pedido cai direto aqui: o endereço e o pagamento já estão salvos
   if(view==='rever'){track('entrega');track('pagamento');
     const rv=(t,v,ir,o)=>`<li><span class="nm">${t}<small>${esc(v)}</small></span><button class="alt" data-go="${ir}" aria-label="Mudar ${o}">Mudar</button></li>`;
-    P.innerHTML=HD('Tudo certo?','pagamento')+LINHAS(c)+`<ul class="lines rv">${rv(esc(cli.nome.trim()),ONDE(),'entrega','a entrega')}${rv('Pagamento',COMOPAGA(),'pagamento','o pagamento')}${cli.obs.trim()?rv('Seu recado',cli.obs.trim(),'pagamento','o recado'):''}</ul>
+    P.innerHTML=HD('Confere aí','pagamento')+LINHAS(c)+`<ul class="lines rv">${rv(esc(cli.nome.trim()),ONDE(),'entrega','a entrega')}${rv('Pagamento',COMOPAGA(),'pagamento','o pagamento')}${cli.obs.trim()?rv('Seu recado',cli.obs.trim(),'pagamento','o recado'):''}</ul>
     ${SUM(c)}${CONFIRMA}<div class="nav one">${ENVIAR}</div>`}}
 // A cena da entrega: prédio com a placa do condomínio, a luz da porta (bloco) e a janela do apê.
 const JANELA=(a,c)=>`<g transform="translate(${46+c*40} ${166-a*33})"><rect class="jan" data-j="${a}-${c}" width="28" height="24" rx="4" stroke="#282655" stroke-width="3"/><path d="M14 1V23" stroke="#282655" stroke-width="2.4"/></g>`;
@@ -3293,7 +3297,7 @@ function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,s
   if(!(c.n+c.nk))return topo('Tá vazio aqui. Bora escolher?');
   if(view==='itens')return c.promo?topo(`Seu desconto de ${brl(c.promo)} já entrou!`,true,true):topo('Confere se está tudo certo.');
   if(view==='pagamento')return{...topo(`${cli.nome.trim().split(/\s+/)[0]}, é só escolher como pagar e enviar!`),pose:'celular'};
-  if(view==='rever')return topo(c.promo?`Já choveu ${real(c.promo)}! Confere e manda.`:'Tudo pronto! Confere e manda.',true);
+  if(view==='rever')return topo(c.promo?`Já choveu ${real(c.promo)}! É só mandar.`:'Tudo pronto! É só mandar.',true);
   const e=errosEntrega(),no=(k,t,onde=k)=>({t,onde,vez:k});
   if(e.nome)return no('nome','Comece por aqui');
   if(e.entrega)return no('entrega','Escolha um');
