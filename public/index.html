@@ -293,6 +293,14 @@ body:has(#sheet:not([hidden])) #cartbar{visibility:hidden}
 .ponto .ass{width:76px;flex:none}.ponto .balao{white-space:nowrap;font-size:15px;padding:3px 9px;margin-bottom:15px}
 .ponto .balao.mudo{visibility:hidden}
 .ponto .balao::after{right:-8px;bottom:8px;width:11px;height:11px;border-width:2.5px 2.5px 0 0}
+/* entrega no condomínio: a Nuv acha a janela do apê */
+.cena{position:relative;height:214px;margin:18px -18px 0;border:solid var(--navy);border-width:3px 0;background:linear-gradient(var(--sky) 0 84%,#8FC9A5 84%);overflow:hidden}
+.cena.noite{background:radial-gradient(circle at 22% 62%,#fff 1.2px,transparent 1.8px),radial-gradient(circle at 8% 24%,#fff 1.5px,transparent 2px),radial-gradient(circle at 47% 78%,#fff 1.2px,transparent 1.8px),radial-gradient(circle at 53% 15%,#fff 1.6px,transparent 2.1px),radial-gradient(circle at 96% 30%,#fff 1.4px,transparent 2px),linear-gradient(#26296B 0 84%,#4E8F70 84%)}
+.predio{position:absolute;right:16px;bottom:9px;width:154px;height:auto}
+.predio .jan{fill:#3A2C73;transition:fill .25s}.predio .jan.on{fill:var(--gold)}.predio .luz{opacity:0;transition:opacity .25s}.predio .luz.on{opacity:1}
+.cena .ass{position:absolute;left:8px;bottom:29px;width:130px;transform:translate(var(--vx,0),var(--vy,0)) scale(var(--ve,1));transition:transform .95s cubic-bezier(.4,1.3,.5,1)}
+.cena .balao{position:absolute;z-index:2;left:14px;top:12px;width:max-content;white-space:pre-line;max-width:calc(100% - 200px);font-size:16px}
+.cena .balao::after{left:var(--rabo,52px);bottom:-9px;transition:left .8s}
 .lines{list-style:none;margin:0;padding:0 14px;background:var(--paper);border:3px solid var(--navy);border-radius:18px}
 .lines li{display:grid;grid-template-columns:minmax(0,1fr) 122px;gap:14px;align-items:center;padding:12px 0}
 .lines li+li{border-top:2px solid #EAE3F2}
@@ -361,12 +369,14 @@ textarea.in{min-height:84px;resize:vertical}
 .done .slot{width:min(270px,84%);margin:14px auto -6px}
 .done h3{font:700 34px/1.08 var(--fd);color:var(--ink)}
 .done p{margin:0;font:500 16px/1.5 var(--fb)}
+.done .viz{display:grid;justify-items:center;gap:10px;margin:10px 5px 4px 0;padding:18px 16px 20px;background:var(--purple);color:#fff;border:3px solid var(--navy);border-radius:20px;box-shadow:5px 5px 0 var(--navy);text-align:center}
+.done .viz h3{font-size:26px;color:#fff}.done .viz .slot{width:min(226px,76%);margin:26px auto 4px}.done .viz p{font:600 17px/1.3 var(--fd);text-wrap:balance}.done .viz .btn{width:100%;margin-top:4px;padding:0 12px}.viz small{font:500 15px/1.35 var(--fb)}
 .pixbox{background:var(--paper);border:3px solid var(--navy);border-radius:20px;box-shadow:5px 5px 0 var(--navy);padding:16px 16px 18px;display:grid;gap:11px}
 .pixbox>b{font:700 23px/1.1 var(--fd)}
 .code{font:500 14px/1.45 ui-monospace,monospace;word-break:break-all;background:#E3F0FE;border-radius:12px;padding:12px;max-height:88px;overflow:auto;user-select:all}
 .qr{width:min(230px,80%);display:block;margin:12px auto 0}
 summary{display:flex;align-items:center;min-height:44px;font:600 16px var(--fd);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-@media (max-width:350px){.muitos .t3c{grid-template-columns:46px 1fr}.muitos .t3c b{padding:4px 0 1px 6px;font-size:13.5px}.muitos .t3c i{padding-left:6px}.nav .btn{padding:0 14px;font-size:16px}.lines li{grid-template-columns:minmax(0,1fr) 108px}.prog{font-size:14px}.hd h2{font-size:23px}.ponto .balao{font-size:14px}}
+@media (max-width:350px){.predio{width:128px;right:10px}.cena .ass{width:108px;left:4px}.cena .balao{max-width:calc(100% - 158px);left:10px;font-size:15px;padding:7px 10px}.muitos .t3c{grid-template-columns:46px 1fr}.muitos .t3c b{padding:4px 0 1px 6px;font-size:13.5px}.muitos .t3c i{padding-left:6px}.nav .btn{padding:0 14px;font-size:16px}.lines li{grid-template-columns:minmax(0,1fr) 108px}.prog{font-size:14px}.hd h2{font-size:23px}.ponto .balao{font-size:14px}}
 @media (min-width:760px){#sheet{align-items:center}#panel{border-radius:24px;border-bottom:3px solid var(--navy);max-height:90dvh}}
 </style>
 <div id="sheet" hidden><p class="so-voz" id="voz" role="status"></p><div id="panel" role="dialog" aria-modal="true" aria-labelledby="pt"></div></div>
@@ -2684,6 +2694,8 @@ const WHATS_MOSTRAR='(85) 98916-1229';     // como o número aparece no rodapé
 const CONDOS={copa:'Copacabana',amaz:'Amazonas'};
 const PIX={chave:'+5585987162579',nome:'RICARDO C BARBOSA',cidade:'FORTALEZA',mostrar:'(85) 98716-2579'};
 
+const SITE='https://nuv-cardapio.nuvdindins.workers.dev/';   // vai no convite que o cliente manda pros vizinhos
+
 // Promoção de cada dia (0 = domingo). Vale só para dindins avulsos, não para os kits.
 //  min: quantos dindins | precisa: pelo menos 1 destes sabores | desc: desconto em R$ | escala: +R$ 1 a cada dindin acima do mínimo
 const SEMANA=[
@@ -3099,7 +3111,7 @@ if(cliSalvo.end?.trim()&&cliSalvo.rua===undefined){const p=cliSalvo.end.split(/[
 const saveCli=()=>store.set('nuv.cliente',cli);
 const fora=()=>[...document.body.children].filter(e=>!['sheet','toast'].includes(e.id));
 function openSheet(v){if(v==='itens')track('abriu_pedido');voltarFoco=document.activeElement;paraChuva();calar();view=v;$('#sheet').hidden=false;cartUI();fora().forEach(e=>e.inert=true);document.body.style.overflow='hidden';renderStep();$('#panel').scrollTop=0;$('#pt').focus({preventScroll:true})}
-function closeSheet(){if(view==='ok'){chegada='agora';renderVolta()}$('#sheet').hidden=true;view='itens';fora().forEach(e=>e.inert=false);document.body.style.overflow='';coach.remove();cartUI();arruma();if(voltarFoco?.isConnected)voltarFoco.focus({preventScroll:true})}
+function closeSheet(){if(view==='ok'){chegada='agora';renderVolta();acabaFesta()}$('#sheet').hidden=true;view='itens';fora().forEach(e=>e.inert=false);document.body.style.overflow='';coach.remove();cartUI();arruma();if(voltarFoco?.isConnected)voltarFoco.focus({preventScroll:true})}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.x'))closeSheet()});
 addEventListener('keydown',e=>{if($('#sheet').hidden)return;if(e.key==='Escape')return closeSheet();if(e.key!=='Tab')return;
   const f=[...$('#panel').querySelectorAll('button,a[href],input,textarea,summary')].filter(x=>!x.disabled&&x.offsetParent),a=document.activeElement,fim=e.shiftKey?f[0]:f.at(-1);
@@ -3144,7 +3156,7 @@ function desenharPasso(){const c=calc(),P=$('#panel');
     <div class="linha"><span class="lbl" id="lEnt">Onde entregar?</span><span class="ponto" data-ponto="entrega"></span></div><div class="opts" id="oEnt" role="radiogroup" aria-labelledby="lEnt">
       ${Object.entries(CONDOS).map(([k,n])=>`<label class="opt"><input type="radio" name="ent" value="${k}"${cli.entrega===k?' checked':''}><span>Condomínio ${esc(n)}<small>Na porta do seu apê</small></span><em>Sem taxa</em></label>`).join('')}
       <label class="opt"><input type="radio" name="ent" value="fora"${cli.entrega==='fora'?' checked':''}><span>Em outro endereço<small>A taxa e o horário a gente combina no WhatsApp</small></span></label></div><p class="err" id="e-entrega" role="alert"></p>
-    <div class="campos meio" id="mCopa">${campo('bloco','Bloco','autocomplete="off" placeholder="Ex.: 3"','',true)}${campo('apto','Apto','autocomplete="off" placeholder="Ex.: 202" inputmode="numeric"','',true)}</div>
+    ${CENA()}<div class="campos meio" id="mCopa">${campo('bloco','Bloco','autocomplete="off" placeholder="Ex.: 3"')}${campo('apto','Apto','autocomplete="off" placeholder="Ex.: 202" inputmode="numeric"')}</div>
     <div class="campos" id="mFora">${campo('rua','Rua','autocomplete="address-line1"','',true)}${campo('num','Número','autocomplete="off" placeholder="ou S/N"','so')}
       ${campo('bairro','Bairro','autocomplete="address-level3"','todo',true)}${campo('comp','Complemento'+OPC,'autocomplete="address-line2" placeholder="Apto, bloco, casa"','todo')}${campo('ref','Ponto de referência'+OPC,'autocomplete="off" placeholder="Ex.: perto da padaria"','todo')}</div>
     <div class="fala" data-ponto="fim"></div>${SUM(c)}
@@ -3162,7 +3174,22 @@ function desenharPasso(){const c=calc(),P=$('#panel');
     const rv=(t,v,ir,o)=>`<li><span class="nm">${t}<small>${esc(v)}</small></span><button class="alt" data-go="${ir}" aria-label="Mudar ${o}">Mudar</button></li>`;
     P.innerHTML=HD('Tudo certo?','pagamento')+LINHAS(c)+`<ul class="lines rv">${rv(esc(cli.nome.trim()),ONDE(),'entrega','a entrega')}${rv('Pagamento',COMOPAGA(),'pagamento','o pagamento')}${cli.obs.trim()?rv('Seu recado',cli.obs.trim(),'pagamento','o recado'):''}</ul>
     ${SUM(c)}${CONFIRMA}<div class="nav one">${ENVIAR}</div>`}}
-function syncMore(){if($('#mCopa')){$('#mCopa').hidden=!condo(cli.entrega);$('#mFora').hidden=cli.entrega!=='fora'}if($('#mTroco'))$('#mTroco').hidden=cli.pag!=='dinheiro'}
+// A cena da entrega: prédio com a placa do condomínio, a luz da porta (bloco) e a janela do apê.
+const JANELA=(a,c)=>`<g transform="translate(${46+c*40} ${166-a*33})"><rect class="jan" data-j="${a}-${c}" width="28" height="24" rx="4" stroke="#282655" stroke-width="3"/><path d="M14 1V23" stroke="#282655" stroke-width="2.4"/></g>`;
+const CENA=()=>`<div class="cena${HR>17||HR<5?' noite':''}" id="mCena" data-ponto="cena" hidden><svg class="predio" viewBox="0 0 200 232" aria-hidden="true"><path d="M30 44H170V226H30Z" fill="#7C69BE" stroke="#282655" stroke-width="5" stroke-linejoin="round"/><path d="M146 47H167V223H146Z" fill="#6654A8"/><path d="M22 34H178V48H22Z" fill="#CDC6E4" stroke="#282655" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="26" y="4" width="148" height="32" rx="8" fill="#FFD66B" stroke="#282655" stroke-width="5"/><text id="placa" x="100" y="26.500" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="19" fill="#282655"></text>${[0,1,2,3].map(a=>[0,1,2].map(c=>JANELA(a,c)).join('')).join('')}
+  <path d="M84 226V204a16 16 0 0 1 32 0V226Z" fill="#FEF4E2" stroke="#282655" stroke-width="4.500"/><path class="luz" d="M88 224V204a12 12 0 0 1 24 0V224Z" fill="#FFD66B"/></svg></div>`;
+// o andar e a coluna saem do número: 302 é 3º andar, 2ª janela
+const janelaDe=apto=>{const d=apto.replace(/\D/g,'');return d?`${(Math.max(1,+d.slice(0,Math.max(1,d.length-2)))-1)%4}-${(+d.at(-1)+2)%3}`:''};
+function cenaEntrega(){const el=$('#mCena');if(!el||el.hidden)return;$('#placa').textContent=CONDOS[cli.entrega];$('.predio .luz').classList.toggle('on',!!cli.bloco.trim());
+  const achou=coach.parentNode===el&&!errosEntrega().bloco&&janelaDe(cli.apto),cx=coach.firstChild,b=coach.lastChild;
+  document.querySelectorAll('.predio .jan').forEach(j=>j.classList.toggle('on',j.dataset.j===achou));
+  if(coach.parentNode!==el||!achou){for(const v of['--vx','--vy','--ve','--rabo'])coach.style.removeProperty(v);return}
+  const e=.6,j=$('.predio .jan.on').getBoundingClientRect(),q=el.getBoundingClientRect(),w=cx.offsetWidth,h=cx.offsetHeight,x=Math.max(w*e/2+4,j.left-q.left-w*e/2-9),
+    teto=x-w*e/2<b.offsetLeft+b.offsetWidth+4?b.offsetTop+b.offsetHeight+4:6,y=Math.max(h*e/2+teto,j.top-q.top+j.height/2);   // nunca por cima do balão
+  coach.style.setProperty('--vx',x-cx.offsetLeft-w/2+'px');coach.style.setProperty('--vy',y-cx.offsetTop-h/2+'px');coach.style.setProperty('--ve',e);
+  coach.style.setProperty('--rabo',Math.max(14,Math.min(b.offsetWidth-34,x-b.offsetLeft-9))+'px')}
+function syncMore(){if($('#mCopa')){$('#mCopa').hidden=$('#mCena').hidden=!condo(cli.entrega);$('#mFora').hidden=cli.entrega!=='fora'}if($('#mTroco'))$('#mTroco').hidden=cli.pag!=='dinheiro'}
 /** O que falta na entrega: { campo: mensagem }. */
 function errosEntrega(){const e={},v=k=>cli[k].trim();
   if(!v('nome'))e.nome='Escreva seu nome pra gente saber de quem é o pedido.';
@@ -3177,9 +3204,11 @@ function validaEntrega(){const er=errosEntrega(),ks=['nome','entrega','bloco','a
 
 /* ---------- quem volta: o último pedido, o que parou no meio ou o que acabou de sair ---------- */
 // ultimo: {t, id, total, url, pag, ent, i, k}. Fica só no aparelho do cliente, como o endereço.
-const HORA=3600e3,VEIO=new URLSearchParams(location.search).get('de');
+const HORA=3600e3,QUEM=['vizinho','amigo'].find(q=>q===new URLSearchParams(location.search).get('de'));
 let ultimo=(u=>u&&u.t&&u.i&&String(u.url).startsWith('https://wa.me/')?{...u,id:String(u.id).replace(/\W/g,''),k:u.k||[]}:null)(store.get('nuv.ultimo',null)),chegada='';
 const emFrase=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' e '+l.at(-1);
+// os sabores de um pedido, kits inclusos, sem repetir
+const saboresDe=p=>[...new Set([...Object.keys(p.i),...p.k.flatMap(x=>Object.keys(x.sab||{}))])].map(saborDe).filter(Boolean);
 const saborDe=id=>itemOf(id)||ITENS.find(f=>f.id===id);
 /** Do último pedido, só o que existe hoje: { i, k, sem } (sem: o que não tem mais). */
 function deNovo(u){const i={},k=[],sem=[];
@@ -3191,12 +3220,12 @@ function quemChega(){if(fechado)return'';const c=calc();if(c.n+c.nk)return'meio'
 const NOME=(n=>n.length>1&&n.length<13?n[0].toUpperCase()+n.slice(1):'')(cli.nome.trim().split(/\s+/)[0]);
 function ola(){if(chegada==='meio')return'Guardei seu pedido no gelo.';if(chegada==='agora')return'Seu pedido tá aqui. Já mandou no WhatsApp?';
   if(chegada==='voltou'||NOME)return`Que bom te ver de novo${NOME?`, ${NOME}`:''}! ${chegada?'O de sempre?':'Bora escolher?'}`;
-  if(VEIO==='vizinho')return'Oi! Foi um vizinho que te chamou? Adorei.';
+  if(QUEM)return`Oi! Foi um ${QUEM} que te chamou? Adorei.`;
   return TEMA==='natal'?'Feliz Natal! Eu sou a Nuv. Quer ajuda pra escolher?':`${SAUDA} Eu sou a Nuv. Quer ajuda pra escolher?`}
 function renderVolta(){const el=$('#volta');if(chegada==='meio'&&!(calc().n+calc().nk))chegada='';el.hidden=!chegada;if(!chegada){el.innerHTML='';return}
   const agora=chegada==='agora',p=agora?ultimo:chegada==='meio'?{i:{...cart.i},k:[...cart.k],sem:[]}:deNovo(ultimo),c=agora?null:calc({i:{...p.i},k:[...p.k]});
   const quais=[...Object.entries(p.i).map(([id,q])=>`${q} ${curto(saborDe(id)||{nome:id})}`),...p.k.map(x=>`${x.q} ${kitOf(x.id)?.nome||'kit'}`)];if(quais.length>4)quais.splice(3,99,`mais ${quais.length-3}`);
-  const pix=agora&&ultimo.pag==='pix'&&condo(ultimo.ent),fotos=[...new Set([...Object.keys(p.i),...p.k.flatMap(x=>Object.keys(x.sab||{}))])].map(saborDe).filter(Boolean).slice(0,3);
+  const pix=agora&&ultimo.pag==='pix'&&condo(ultimo.ent),fotos=saboresDe(p).slice(0,3);
   const[h,nota,sim,faz,nao]=agora?['Pedido montado',`Pedido #${ultimo.id}, ${brl(ultimo.total)}`,pix?'Ver o código Pix':'Ver o pedido','ok','Fazer outro']
     :[chegada==='meio'?'Você parou aqui':'Seu último pedido',brl(c.total)+(c.promo?', já com o desconto de hoje':'')+(p.sem.length?`. Hoje não tem ${emFrase(p.sem)}`:''),...(chegada==='meio'?['Continuar pedido','continua','Começar outro']:['Quero o de sempre','sempre','Quero outro'])];
   el.innerHTML=`<span class="vf" aria-hidden="true">${fotos.map(f=>`<i>${art(f)}</i>`).join('')}</span><div><h2 id="vt">${h}</h2><p>${esc(emFrase(quais))}</p><small>${esc(nota)}</small></div><div class="va"><button class="btn" type="button" data-volta="${faz}">${sim}</button><button class="alt" type="button" data-volta="outro">${nao}</button></div>`}
@@ -3240,6 +3269,7 @@ $('#panel').addEventListener('click',e=>{
     if(!v){cupom=null;renderStep();return}if(!c){$('#cupErr').textContent='Esse cupom não existe ou já acabou.';return}
     cupom=v;if(!calc().cup){cupom=null;renderStep();$('#cupErr').textContent=c.minimo?`Esse cupom vale a partir de ${brl(c.minimo)}.`:'Esse cupom não dá desconto neste pedido.';return}
     renderStep();toast(`Cupom aplicado: ${c.nome}`);return}
+  if(e.target.closest('[data-convida]')){track('convidou');return}
   if(e.target.closest('#again')){closeSheet();zera();return}
   if(e.target.closest('#copy')){const code=$('#pixCode').textContent;navigator.clipboard?.writeText(code).then(()=>{$('#copy').textContent='Código copiado'},()=>{const r=document.createRange();r.selectNodeContents($('#pixCode'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selecionado: toque e copie'});return}
 });
@@ -3249,12 +3279,14 @@ $('#panel').addEventListener('input',e=>{const t=e.target,k=t.dataset.c;
   if(t.name==='ent'){cli.entrega=t.value;$('#e-entrega').textContent='';syncMore();$('#resumo').outerHTML=SUM(calc())}
   if(t.name==='pag'){cli.pag=t.value;syncMore()}
   if(k||t.type==='radio')saveCli();
-  clearTimeout(guiaT);if(t.type==='radio')guiar();else guiaT=setTimeout(guiar,1100)});
+  clearTimeout(guiaT);if(t.type==='radio')guiar();else guiaT=setTimeout(guiar,k==='apto'?500:1100);
+  // escolheu o condomínio: a cena sobe, e bloco e apto ficam à vista
+  if(t.name==='ent'&&condo(t.value))$('#mCena').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})});
 $('#panel').addEventListener('change',()=>{clearTimeout(guiaT);guiar()});
 
 /* ---------- a Nuv guia o pedido: o que dizer, onde ficar e qual campo acender ---------- */
 const coach=document.createElement('div');coach.className='coach';coach.innerHTML='<span class="ass" aria-hidden="true"></span><p class="balao"></p>';
-const cNuv=nuvEm(coach.firstChild,{quadro:'perto',pose:'pronta'});
+const cNuv=nuvEm(coach.firstChild,{quadro:'perto',pose:'pronta'});let chapeuDela=CHAPEU;
 function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,sempre});
   if(view==='trio')return{...topo(trio.fala,false,true),pose:trio.pose,cara:trio.cara};
   if(view==='pick'){const Q=kitOf(pick_.id).escolha.qtd,f=Q-pickN();return f?topo(f===Q?`Escolha ${Q} dindins. Pode repetir sabor!`:f>1?`Faltam ${f}. Pode repetir sabor!`:'Só mais 1!'):topo('Fechou! Pode colocar no pedido.',true)}
@@ -3265,7 +3297,10 @@ function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,s
   const e=errosEntrega(),no=(k,t,onde=k)=>({t,onde,vez:k});
   if(e.nome)return no('nome','Comece por aqui');
   if(e.entrega)return no('entrega','Escolha um');
-  if(e.bloco)return no('bloco','Qual é?');if(e.apto)return no('apto','E aqui?');
+  // no condomínio quem fala é a entregadora, dentro da cena (aparece mesmo com as dicas desligadas)
+  const la=(t,vez,o)=>({t,onde:'cena',vez,sempre:true,pose:'entrega',cara:'contente',...o});
+  if(e.bloco)return la(`${CONDOS[cli.entrega]}!\nQual é o bloco?`,'bloco');if(e.apto)return la(`Bloco ${cli.bloco.trim()}!\nE o apê?`,'apto');
+  if(condo(cli.entrega))return janelaDe(cli.apto)?la('Achei sua janela!\nPode seguir.','',{pose:'aceno',cara:'risada'}):la('Anotado!\nPode seguir.','',{cara:'risada'});
   if(e.rua)return no('rua','Agora a sua rua');if(e.num)return no('num','E o número?','rua');if(e.bairro)return no('bairro','E o bairro?');
   return{t:'Tudo certo! Pode ir pro pagamento.',onde:'fim',festa:true}}
 // o desconto entrou com a folha aberta: quem chove é a Nuv de lá, em cima da linha do desconto
@@ -3276,10 +3311,12 @@ function guiar(){document.querySelectorAll('.vez').forEach(e=>e.classList.remove
   const slot=$(`#panel [data-ponto="${onde}"]`),b=coach.lastChild;if(!slot)return coach.remove();
   const mudou=b.textContent!==t,mudouLugar=coach.parentNode!==slot,de=coach.isConnected&&mudouLugar&&cNuv.svg.getBoundingClientRect();
   if(mudouLugar){slot.append(coach);
-    if(de&&!calm){const pa=cNuv.svg.getBoundingClientRect(),x=de.left-pa.left,y=de.top-pa.top;coach.firstChild.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${x/2}px,${y/2-34}px)`},{transform:'none'}],{duration:420,easing:'ease-in-out'})}}
+    if(de&&!calm){const pa=cNuv.svg.getBoundingClientRect(),x=de.left-pa.left,y=de.top-pa.top;coach.firstChild.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${x/2}px,${y/2-34}px)`,offset:.5},{}],{duration:420,easing:'ease-in-out'})}
+    const quer=onde==='cena'?'bone':CHAPEU;if(quer!==chapeuDela){chapeuDela=quer;cNuv.acessorio(quer)}}
   if(vez)$('#f-'+vez)?.classList.add('vez');
   if(mudou){balao(b,t);$('#voz').textContent=t;cNuv.pose(pose||(vez?'apontaBaixo':festa?'joia':'pronta'));cNuv.cara(cara||(festa?'risada':'feliz'));cNuv.fala(t,Math.min(1400,t.length*45));
     if(festa){cNuv.pula(50);cNuv.brilha(6)}else if(vez||view==='trio')cNuv.amassa(.6)}
+  cenaEntrega();if(mudou&&pose==='aceno'){cNuv.acena(3);cNuv.brilha(5)}
   // campo estreito: se o balão fosse encostar no nome do campo, fica só a Nuv
   b.classList.toggle('mudo',slot.className==='ponto'&&slot.clientWidth<b.offsetWidth+coach.firstChild.offsetWidth+13)}
 
@@ -3311,13 +3348,27 @@ function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8
 function pixPayload(v,txid){const p=emv('00','01')+emv('01','11')+emv('26',emv('00','br.gov.bcb.pix')+emv('01',PIX.chave))+emv('52','0000')+emv('53','986')+(v>0?emv('54',v.toFixed(2)):'')+emv('58','BR')+emv('59',PIX.nome)+emv('60',PIX.cidade)+emv('62',emv('05',txid||'***'))+'6304';return p+crc16(p)}
 function qrSVG(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
   return`<svg class="qr" viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="QR Code Pix"><rect x="-3" y="-3" width="${n+6}" height="${n+6}" fill="#fff"/><path d="${d}" fill="#131736"/></svg>`}
-function telaOk(){const{id,total,url,pag,ent}=ultimo,pix=pag==='pix',comValor=pix&&condo(ent),code=comValor?pixPayload(total,'NUV'+id):'';
+let festa=[];   // as duas da tela final: a que comemora e a do convite
+const acabaFesta=()=>{festa.forEach(n=>n.morre());festa=[]};
+// "Ovomaltine, Pudim e Morango"; pedido só de kit leva o nome do kit
+function oQueFoi(){let l=saboresDe(ultimo).map(curto);if(!l.length)l=ultimo.k.map(x=>kitOf(x.id)?.nome).filter(Boolean);return emFrase(l.length>4?[...l.slice(0,3),`mais ${l.length-3} sabores`]:l)}
+/** Convite pro grupo do prédio. Só leva os sabores e o condomínio: nada de nome, bloco, apto ou telefone. */
+function convite(){const perto=condo(ultimo.ent),gostos=oQueFoi();
+  return`https://wa.me/?text=${encodeURIComponent(`Acabei de pedir dindin na Nuv${gostos?`: ${gostos}`:''}. ${perto?`Ela entrega aqui no ${CONDOS[ultimo.ent]} sem taxa. Quer aproveitar?`:'Olha o cardápio:'} ${SITE}?de=${perto?'vizinho':'amigo'}`)}`}
+function telaOk(){acabaFesta();const{id,total,url,pag,ent}=ultimo,pix=pag==='pix',comValor=pix&&condo(ent),code=comValor?pixPayload(total,'NUV'+id):'';
   $('#panel').innerHTML=HD('Pedido montado')+`<div class="done"><div class="slot" id="doneSlot"></div>
   <h3>Falta só enviar no WhatsApp</h3><p>O pedido #${id} já está escrito lá. Toque em enviar e aguarde a gente confirmar.</p>
   ${pix?(comValor?`<div class="pixbox"><b>Pix de ${brl(total)}</b><p>Copie o código e cole no app do banco, em Pix › Copia e cola. Depois mande o comprovante no WhatsApp.</p><div class="code" id="pixCode">${esc(code)}</div><button class="btn" id="copy">Copiar código Pix</button><details><summary>Mostrar QR Code</summary>${qrSVG(code)}</details></div>`
     :`<div class="pixbox"><b>Pix depois da taxa</b><p>Como a entrega é em outro endereço, a gente confirma o valor com a taxa no WhatsApp. A chave Pix é o celular <strong>${esc(PIX.mostrar)}</strong> (${esc(PIX.nome)}).</p></div>`):''}
-  <a class="btn claro" href="${esc(url)}" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a><button class="alt" id="again">Fazer outro pedido</button></div>`;
-  const n=nuvEm($('#doneSlot'),{quadro:[90,96,446,316]});n.pose('comemora');n.cara('risada');n.brilha(8);n.pula(70).then(()=>n.batePalma())}
+  <a class="btn claro" href="${esc(url)}" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+  <section class="viz" aria-labelledby="vzt"><h3 id="vzt">A nuvem de hoje</h3><div class="slot" id="vizSlot"></div><p>${esc(oQueFoi())}</p>
+  <a class="btn zap" href="${esc(convite())}" target="_blank" rel="noopener" data-convida>${condo(ent)?'Mandar no grupo do prédio':'Mandar pra um amigo'}</a><small>Vai sem o seu nome e sem o seu endereço.</small></section>
+  <button class="alt" id="again">Fazer outro pedido</button></div>`;
+  const n=nuvEm($('#doneSlot'),{quadro:[90,96,446,316]});n.pose('comemora');n.cara('risada');n.brilha(8);n.pula(70).then(()=>n.batePalma());
+  // no convite ela veste a calda do pedido, e pula quando a pessoa chega ali
+  const caldas=saboresDe(ultimo).slice(0,3).map((f,i,l)=>({cor:caldaDe(f),n:l.length-i})),v=nuvEm($('#vizSlot'),{quadro:[90,96,446,316],acessorio:caldas.length?null:CHAPEU,pose:'comemora',cara:'risada'});
+  v.calda(caldas);v.vai({mur:caldas.length>2?7:caldas.length>1?3:0});festa=[n,v];
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();v.pula(56);v.brilha(7)}},{root:$('#panel'),threshold:.6}).observe($('#vizSlot'))}
 
 /* ---------- abas acompanham a rolagem ---------- */
 let io;function spy(){io?.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));{const t=$('#tabs'),on=t.querySelector('a.on');if(on)t.scrollTo({left:on.offsetLeft-t.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}}},{rootMargin:'-40% 0px -55% 0px'});
@@ -3339,7 +3390,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
 /* ---------- início ---------- */
 $('#ftel').textContent='WhatsApp '+WHATS_MOSTRAR;$('#ftel').href=waLink();
 $('#help').href=waLink('Oi! Tenho uma dúvida sobre o cardápio.');
-chegada=quemChega();renderVolta();renderTicket();renderDays();renderAll();chovido=calc().promo;arruma();cartUI();syncPainel();track('visita');if(VEIO==='vizinho')track('veio_convite');
+chegada=quemChega();renderVolta();renderTicket();renderDays();renderAll();chovido=calc().promo;arruma();cartUI();syncPainel();track('visita');if(QUEM)track('veio_convite',QUEM);
 setTimeout(()=>{heroSay(ola());if(chegada==='meio'){hero.pose('segura');hero.cara('esperta')}else{hero.pose(innerWidth<760?'oiPerto':'oi');hero.acena(3)}heroVolta(2300)},700);
 }
 </script>
