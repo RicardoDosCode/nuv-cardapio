@@ -25,6 +25,7 @@ Em cada sabor de `ITENS`, a Nuv usa:
 ## A Nuv
 - Mexeu no `nuv.js`? Aumente o `?v=` na linha `<script src="nuv.js?v=1">`, porque ele fica em cache por 7 dias.
 - Se o `nuv.js` não carregar, o cardápio funciona igual, só que sem ela.
+- `og.png` (a imagem que aparece quando alguém manda o link no WhatsApp) e `icon-192.png` (o ícone da aba) têm a Nuv desenhada. Se ela mudar, troque os dois e aumente o `?v=` deles no `<head>`.
 - Quem pede menos movimento no celular vê a Nuv parada e o pedido funciona do mesmo jeito.
 
 ## O que fica guardado no aparelho do cliente
