@@ -349,7 +349,7 @@ textarea.in{min-height:84px;resize:vertical}
 .t3v i{display:block;position:relative;overflow:hidden;border-bottom:3px solid var(--navy)}
 .t3v .bag{position:absolute;left:50%;top:8px;width:58px;margin-left:-29px;transform-origin:50% 130%;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .t3v .bag:nth-of-type(1){transform:rotate(-24deg)}.t3v .bag:nth-of-type(3){transform:rotate(24deg)}.t3v .bag:nth-of-type(2){z-index:1}
-.t3v u{position:absolute;z-index:2;left:50%;top:38px;translate:-50% 0;color:#fff;font:700 44px/1 var(--fd);text-decoration:none;-webkit-text-stroke:7px var(--navy);paint-order:stroke fill}
+.t3v u{position:absolute;z-index:2;left:50%;top:38px;transform:translateX(-50%);color:#fff;font:700 44px/1 var(--fd);text-decoration:none;--n:var(--navy);text-shadow:3px 0 var(--n),-3px 0 var(--n),0 3px var(--n),0 -3px var(--n),2px 2px var(--n),-2px 2px var(--n),2px -2px var(--n),-2px -2px var(--n),3px 4px var(--n)}
 @media (hover:hover){.t3v button:hover .bag:nth-of-type(1){transform:rotate(-31deg)}.t3v button:hover .bag:nth-of-type(3){transform:rotate(31deg)}.t3v button:hover .bag:nth-of-type(2){transform:translateY(-4px)}}
 .t3v span{padding:12px 6px 13px}
 .t3{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:9px;max-width:calc(var(--n,3)*150px);margin:0 auto}
