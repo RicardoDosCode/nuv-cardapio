@@ -34,22 +34,6 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* nuvenzinha */
-.nuv{display:block;width:100%;height:auto;overflow:visible}
-.nuv .mouth{display:none}
-.nuv[data-m="smile"] .m-smile,.nuv[data-m="open"] .m-open,.nuv[data-m="o"] .m-o,.nuv[data-m="happy"] .m-happy{display:inline}
-.nuv .eye{transform-box:fill-box;transform-origin:center;transition:transform .08s}
-.nuv.blink .eye{transform:scaleY(.08)}
-.nuv .n-hatW,.nuv .n-witchW,.nuv .n-shadesW{display:none}
-.nuv[data-acc=santa] .n-hatW,.nuv[data-acc=witch] .n-witchW,.nuv[data-acc=shades] .n-shadesW{display:inline}
-.nuv .n-armL{transform-box:view-box;transform-origin:62px 178px}
-.nuv .n-armR{transform-box:view-box;transform-origin:238px 172px}
-.nuv .n-hatTip{transform-box:view-box;transform-origin:200px 20px;animation:flop 2.6s ease-in-out infinite}
-@keyframes flop{50%{transform:rotate(9deg)}}
-.nuv .cheek{transition:transform .3s;transform-box:fill-box;transform-origin:center}
-.nuv.blush .cheek{transform:scale(1.4)}
-.twk{transform-box:fill-box;transform-origin:center;animation:twk 1.8s ease-in-out infinite}
-@keyframes twk{50%{transform:scale(.4) rotate(45deg);opacity:.4}}
 </style>
 </head>
 <body>
@@ -87,16 +71,17 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .bar img{width:44px;height:44px;border-radius:50%;display:block;background:#fff}
 .bar b{font:700 20px/1 var(--fd);flex:1}
 .help{display:flex;align-items:center;min-height:44px;font:600 16px var(--fd);text-underline-offset:4px;text-decoration-thickness:2px}
-.palco{display:grid;grid-template-columns:minmax(0,1fr) 43%;gap:0 6px;padding-top:16px;position:relative}
+.palco{display:grid;grid-template-columns:minmax(0,1fr) 45%;gap:0 6px;padding-top:16px;position:relative}
 .palco h1{font:400 clamp(30px,9vw,62px)/1.02 var(--fs);text-shadow:0 3px 0 var(--ink);text-wrap:wrap}
-.palco .sub{margin:14px 0 0;font:500 16px/1.4 var(--fb)}
+.palco .sub{margin:14px 0 0;padding-right:12px;font:500 16px/1.4 var(--fb)}
 .palco .txt{padding-bottom:22px}
 /* a Nuv fica em pé no botão "Escolhe pra mim", que é o trabalho dela */
-.arte{align-self:end;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-bottom:-17px}
-#hbub{width:max-content;max-width:100%;margin-bottom:20px;text-align:center}
+.arte{align-self:end;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-bottom:-9px}
+#hbub{width:max-content;max-width:100%;margin-bottom:20px;text-align:center}.arte.sem #hbub{margin-bottom:8px}
 #hbub::after{bottom:-9px;left:calc(50% - 8px)}
-#heroNuv{width:min(158px,100%)}
-#heroNuv .bob{display:block;transform-origin:50% 87%;animation:bob 3.4s ease-in-out infinite}
+/* ela é mais larga que a coluna; de lado dá pra puxar, de cima pra baixo a página rola */
+#heroNuv{width:120%;margin:0 -10%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#heroNuv .bob{display:block;transform-origin:50% 97%;animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{50%{transform:scale(1.03,.97) rotate(-1.5deg)}}
 .ctas{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:28px}
 .ctas .btn{padding:0 6px}
@@ -127,11 +112,11 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 @media (min-width:760px){
 .bar{padding-top:20px}.palco{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:0 36px;padding-top:22px}
 .palco .txt{align-self:end;padding-bottom:8px}.palco .sub{font-size:20px;margin-top:20px;max-width:36ch}
-.arte{grid-column:2;grid-row:1/3;margin-bottom:-14px}#heroNuv{width:min(330px,100%)}#hbub{font-size:19px;padding:11px 18px;margin-bottom:4px;max-width:300px}
+.arte{grid-column:2;grid-row:1/3;margin-bottom:-6px}#heroNuv{width:min(440px,106%);margin:0 -3%}#hbub{font-size:19px;padding:11px 18px;margin-bottom:44px;max-width:300px}.arte.sem #hbub{margin-bottom:10px}
 .ctas{grid-column:1;display:flex;padding:20px 0 54px}.ctas .btn{padding:0 26px;font-size:18px}
 .ticket{grid-template-columns:1fr 190px}.ticket::before,.ticket::after{right:178px}.ticket .l{padding:18px 24px 20px}.ticket h2{font-size:29px}.ticket p{font-size:17px}.ticket .r b{font-size:46px}.ticket .r{font-size:16px}
 .proof{font-size:19px}}
-@media (max-width:350px){.ctas .btn{font-size:16px}.ticket{grid-template-columns:1fr 92px}.ticket::before,.ticket::after{right:80px}.ticket .r b{font-size:28px}.balao{font-size:14px}}
+@media (max-width:350px){.palco h1{font-size:28px}.ctas .btn{font-size:16px}.ticket{grid-template-columns:1fr 92px}.ticket::before,.ticket::after{right:80px}.ticket .r b{font-size:28px}.balao{font-size:14px}}
 </style>
 <header class="hero" id="top">
   <svg class="cl a" viewBox="0 0 200 110" aria-hidden="true"><path d="M30 100a28 28 0 0 1 4-56 38 38 0 0 1 70-18 32 32 0 0 1 56 16 30 30 0 0 1 10 58z"/></svg>
@@ -196,7 +181,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .trio .mini:nth-child(1){left:6px;top:calc(50% - 82px);transform:rotate(-5deg)}.trio .mini:nth-child(2){right:6px;top:calc(50% - 33px);transform:rotate(5deg)}.trio .mini:nth-child(3){left:8px;top:calc(50% + 16px);transform:rotate(-3deg)}
 .vale{position:relative;width:88px;padding:9px 4px 10px;border-radius:12px;background:var(--cream);border:2.5px solid var(--navy);box-shadow:0 4px 0 var(--navy);transform:rotate(-6deg);text-align:center;font:600 13px/1.1 var(--fd);color:var(--ink)}
 .vale b{display:block;font:700 23px/1.1 var(--fd);color:var(--sky);white-space:nowrap}
-@media (max-width:379px){.item,.kit{grid-template-columns:96px minmax(0,1fr)}.pe{grid-template-columns:1fr 104px}.stp{grid-template-columns:38px 1fr 38px}.price{font-size:18px}.add{font-size:15px}.trio .mini{width:52px!important;height:52px!important}.vale{width:80px}}
+@media (max-width:379px){.faixa{padding-left:124px}.faixa p{font-size:15px}#assBarra{width:114px;left:4px}.item,.kit{grid-template-columns:96px minmax(0,1fr)}.pe{grid-template-columns:1fr 104px}.stp{grid-template-columns:38px 1fr 38px}.price{font-size:18px}.add{font-size:15px}.trio .mini{width:52px!important;height:52px!important}.vale{width:80px}}
 @media (max-width:345px){.item h3,.kit h3{font-size:18px}.item .pe,.kit .pe{grid-template-columns:1fr}}
 @media (min-width:760px){.cat{margin-top:48px}.cat h2,.kitsband h2{font-size:38px}.list,.kits{grid-template-columns:1fr 1fr;gap:24px}}
 @media (min-width:1000px){.ib{padding:16px 16px 19px}.item,.kit{grid-template-columns:160px minmax(0,1fr)}.mini{width:80px;height:80px}.mini .bag{width:33px}.item .bag{width:66px}.trio .mini:nth-child(1){top:calc(50% - 92px)}.trio .mini:nth-child(2){top:calc(50% - 36px)}.trio .mini:nth-child(3){top:calc(50% + 14px)}.vale{width:122px;font-size:16px}.vale b{font-size:31px}
@@ -248,10 +233,10 @@ footer p{flex-basis:100%;margin:4px 0 0;max-width:60ch}
 /* barra do pedido: a Nuv fica em pé nela e fala na faixa dourada, sem cobrir os sabores */
 #cartbar{position:fixed;z-index:40;left:0;right:0;bottom:0;background:var(--navy);color:#fff;border-radius:22px 22px 0 0;animation:subir .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes subir{from{transform:translateY(100%)}}
-.faixa{position:relative;display:flex;align-items:center;min-height:56px;padding:7px 16px 11px 100px;background:var(--gold);color:var(--navy);border:3px solid var(--navy);border-bottom:0;border-radius:22px 22px 0 0}
+.faixa{position:relative;display:flex;align-items:center;min-height:64px;padding:8px 14px 13px 138px;background:var(--gold);color:var(--navy);border:3px solid var(--navy);border-bottom:0;border-radius:22px 22px 0 0}
 .faixa p{margin:0;font:600 16px/1.2 var(--fd);text-wrap:balance}
 .faixa::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--sky);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .35s}
-#assBarra{position:absolute;left:6px;bottom:-5px;width:88px;z-index:1}
+#assBarra{position:absolute;left:7px;bottom:3px;width:124px;z-index:1}
 .verp{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;width:100%;padding:11px 18px calc(15px + env(safe-area-inset-bottom));text-align:left}
 body:has(#sheet:not([hidden])) #cartbar{visibility:hidden}
 #cbT small{display:block;font:500 14px/1.3 var(--fb)}#cbT b{font:700 23px/1.1 var(--fd)}
@@ -261,11 +246,10 @@ body:has(#sheet:not([hidden])) #cartbar{visibility:hidden}
 .add.aponta{box-shadow:0 0 0 5px var(--gold)}
 /* antes de ter pedido, ela aparece no canto só quando tem algo a dizer */
 #ajuda{position:fixed;z-index:39;left:10px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:10px;padding:0;text-align:left;max-width:min(370px,calc(100% - 20px));animation:brotar .28s cubic-bezier(.3,1.6,.5,1)}
-#assAjuda{width:88px;flex:none}#ajuda .balao{margin-bottom:28px;box-shadow:3px 3px 0 var(--navy)}
+#assAjuda{width:122px;flex:none}#ajuda .balao{margin-bottom:30px;box-shadow:3px 3px 0 var(--navy)}
 #ajuda .balao::after,.fala .balao::after{left:-9px;bottom:15px;border-width:0 0 2.5px 2.5px}
 .fly{position:fixed;z-index:60;left:0;top:0;width:76px;height:76px;pointer-events:none;display:grid;place-items:center}
 .fly img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:3px solid var(--navy)}.fly .bag{width:40px}
-.burst{position:fixed;z-index:61;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:none}
 #toast{position:fixed;z-index:62;left:50%;top:64px;transform:translate(-50%,-10px);opacity:0;max-width:calc(100% - 32px);width:max-content;padding:11px 17px;border-radius:14px;background:var(--navy);color:#fff;font:600 15px/1.3 var(--fd);transition:.25s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:760px){#cartbar{left:50%;right:auto;width:560px;margin-left:-280px;bottom:20px;border-radius:22px}#ajuda{left:28px;bottom:24px}}
@@ -288,14 +272,14 @@ body:has(#sheet:not([hidden])) #cartbar{visibility:hidden}
 .prog span::before{content:"";display:block;height:5px;border-radius:5px;background:#DCD3E6;margin-bottom:5px}
 .prog .on{color:var(--navy)}.prog .on::before{background:var(--sky)}
 /* a Nuv guia o pedido no topo da folha ou no fim da linha do campo da vez */
-.fala{display:flex;align-items:flex-end;gap:12px;margin:2px 0 8px}.fala:empty{display:none}
+.fala{display:flex;align-items:flex-end;gap:12px;margin:16px 0 8px}.fala:empty{display:none}
 .fala[data-ponto=fim]{margin-top:18px}
 .coach{display:contents}
-.fala .ass{width:84px;flex:none}.fala .balao{margin-bottom:22px;font-size:17px;padding:9px 14px}
+.fala .ass{width:114px;flex:none}.fala .balao{margin-bottom:22px;font-size:17px;padding:9px 14px}
 .linha{display:flex;align-items:flex-end;gap:8px;margin-top:22px}.linha .lbl{margin:0 0 7px;flex:none}
 .ponto{flex:1;align-self:stretch;position:relative}
 .ponto .coach{position:absolute;right:2px;bottom:-9px;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:9px}
-.ponto .ass{width:58px;flex:none}.ponto .balao{white-space:nowrap;font-size:15px;padding:3px 9px;margin-bottom:15px}
+.ponto .ass{width:76px;flex:none}.ponto .balao{white-space:nowrap;font-size:15px;padding:3px 9px;margin-bottom:15px}
 .ponto .balao.mudo{visibility:hidden}
 .ponto .balao::after{right:-8px;bottom:8px;width:11px;height:11px;border-width:2.5px 2.5px 0 0}
 .lines{list-style:none;margin:0;padding:0 14px;background:var(--paper);border:3px solid var(--navy);border-radius:18px}
@@ -333,7 +317,7 @@ textarea.in{min-height:84px;resize:vertical}
 .sure{font:500 14px/1.45 var(--fb);color:var(--soft);text-align:center;margin:8px 0 0}
 .empty{color:var(--soft);font:500 17px/1.5 var(--fb);padding:12px 0 18px;margin:0}
 .done{padding:4px 0 20px;display:grid;gap:14px}
-.done .slot{width:170px;margin:0 auto -8px}
+.done .slot{width:min(270px,84%);margin:14px auto -6px}
 .done h3{font:700 34px/1.08 var(--fd);color:var(--ink)}
 .done p{margin:0;font:500 16px/1.5 var(--fb)}
 .pixbox{background:var(--paper);border:3px solid var(--navy);border-radius:20px;box-shadow:5px 5px 0 var(--navy);padding:16px 16px 18px;display:grid;gap:11px}
@@ -343,9 +327,6 @@ textarea.in{min-height:84px;resize:vertical}
 summary{display:flex;align-items:center;min-height:44px;font:600 16px var(--fd);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media (max-width:350px){.nav .btn{padding:0 14px;font-size:16px}.lines li{grid-template-columns:minmax(0,1fr) 108px}.prog{font-size:14px}.hd h2{font-size:23px}.ponto .balao{font-size:14px}}
 @media (min-width:760px){#sheet{align-items:center}#panel{border-radius:24px;border-bottom:3px solid var(--navy);max-height:90dvh}}
-/* chapéu, gorro e óculos da Nuv giram no próprio eixo */
-.nuv .n-hatW,.nuv .n-witchW{transform-box:view-box;transform-origin:150px 40px}
-.nuv .n-shadesW{transform-box:view-box;transform-origin:150px 128px}
 </style>
 <div id="sheet" hidden><p class="so-voz" id="voz" role="status"></p><div id="panel" role="dialog" aria-modal="true" aria-labelledby="pt"></div></div>
 
@@ -2650,6 +2631,7 @@ var qrcode = function() {
 }));
 
 </script>
+<script src="nuv.js?v=1"></script>
 <script>
 {
 /* =====================================================================
@@ -2712,8 +2694,6 @@ const ITENS=[
 ];
 // Fotos que aparecem no cartão de cada kit. Kit fora da lista ganha um cartãozinho com o valor.
 const KIT_FOTOS={'caixa-natal':['pave','chocotone','ninho-nutella'],confra:['morango-nutella','maracuja','pudim']};
-const NUV_SVG=`<svg viewBox="-30 -70 360 370" data-m="smile" class="nuv"> <g class="n-armL"> <path d="M62 178C34 190 16 172 20 146" fill="none" stroke="#2E2466" stroke-width="12" stroke-linecap="round"/> <g transform="translate(20 134)"> <rect x="-6" y="-36" width="12" height="26" rx="6" fill="#FEF4E2" stroke="#2E2466" stroke-width="4"/> <ellipse rx="17" ry="14" fill="#FEF4E2" stroke="#2E2466" stroke-width="4"/> <path d="M-9 -4h12M-9 4h12" stroke="#2E2466" stroke-width="3" stroke-linecap="round"/> </g> </g> <g class="n-armR"> <path d="M238 172C268 172 282 148 270 118" fill="none" stroke="#2E2466" stroke-width="12" stroke-linecap="round"/> <g transform="translate(266 70) rotate(14)"> <rect x="-20" y="-50" width="40" height="92" rx="9" fill="#0071EB" stroke="#2E2466" stroke-width="4.5"/> <path d="M-17 -10L17 -28M-17 12L17 -6M-17 34L17 16" stroke="#CDC6E4" stroke-width="7" stroke-linecap="round"/> <path d="M-20 -50l5 -9 5 9 5 -9 5 9 5 -9 5 9 5 -9 5 9" fill="#CDC6E4" stroke="#2E2466" stroke-width="3.5" stroke-linejoin="round"/> <circle cx="27" cy="-56" r="3.5" fill="#CDC6E4"/><circle cx="33" cy="-45" r="2.5" fill="#CDC6E4"/> </g> <ellipse cx="266" cy="114" rx="17" ry="14" fill="#FEF4E2" stroke="#2E2466" stroke-width="4"/> </g> <g fill="#CDC6E4"><circle cx="150" cy="92" r="76"/><circle cx="94" cy="122" r="64"/><circle cx="206" cy="122" r="64"/><circle cx="60" cy="164" r="52"/><circle cx="240" cy="164" r="52"/><circle cx="106" cy="190" r="60"/><circle cx="194" cy="190" r="60"/><circle cx="150" cy="176" r="76"/></g><g fill="#2E2466"><circle cx="150" cy="92" r="66"/><circle cx="94" cy="122" r="54"/><circle cx="206" cy="122" r="54"/><circle cx="60" cy="164" r="42"/><circle cx="240" cy="164" r="42"/><circle cx="106" cy="190" r="50"/><circle cx="194" cy="190" r="50"/><circle cx="150" cy="176" r="66"/></g><g fill="#FEF4E2"><circle cx="150" cy="92" r="60"/><circle cx="94" cy="122" r="48"/><circle cx="206" cy="122" r="48"/><circle cx="60" cy="164" r="36"/><circle cx="240" cy="164" r="36"/><circle cx="106" cy="190" r="44"/><circle cx="194" cy="190" r="44"/><circle cx="150" cy="176" r="60"/></g> <ellipse cx="112" cy="78" rx="22" ry="12" fill="#fff" opacity=".7" transform="rotate(-25 112 78)"/> <g class="n-face"> <path class="brow" d="M110 98q16-10 30 0M160 98q16-10 30 0" fill="none" stroke="#2E2466" stroke-width="4" stroke-linecap="round" opacity="0"/> <g class="eye"><ellipse cx="128" cy="128" rx="17" ry="22" fill="#fff" stroke="#2E2466" stroke-width="4.5"/><g class="pupil"><ellipse cx="130" cy="131" rx="9" ry="13" fill="#131736"/><circle cx="126" cy="124" r="3.6" fill="#fff"/></g></g> <g class="eye"><ellipse cx="172" cy="128" rx="17" ry="22" fill="#fff" stroke="#2E2466" stroke-width="4.5"/><g class="pupil"><ellipse cx="174" cy="131" rx="9" ry="13" fill="#131736"/><circle cx="170" cy="124" r="3.6" fill="#fff"/></g></g> <ellipse class="cheek" cx="102" cy="160" rx="13" ry="8" fill="#F6A0B2" opacity=".85"/> <ellipse class="cheek" cx="198" cy="160" rx="13" ry="8" fill="#F6A0B2" opacity=".85"/> <path d="M153 148q-8-1-8 6t8 6" fill="none" stroke="#2E2466" stroke-width="3.5" stroke-linecap="round"/> <g class="mouth m-smile"><clipPath id="__P__mc"><path d="M120 168Q150 208 180 168Q150 176 120 168Z"/></clipPath><path d="M120 168Q150 208 180 168Q150 176 120 168Z" fill="#4A1830"/><ellipse cx="150" cy="196" rx="16" ry="10" fill="#F27C8F" clip-path="url(#__P__mc)"/><path d="M120 168Q150 208 180 168Q150 176 120 168Z" fill="none" stroke="#2E2466" stroke-width="4.5" stroke-linejoin="round"/></g> <g class="mouth m-open"><ellipse cx="150" cy="180" rx="20" ry="17" fill="#4A1830" stroke="#2E2466" stroke-width="4.5"/><ellipse cx="150" cy="190" rx="11" ry="6" fill="#F27C8F"/></g> <g class="mouth m-o"><ellipse cx="150" cy="178" rx="9" ry="11" fill="#4A1830" stroke="#2E2466" stroke-width="4"/></g> <g class="mouth m-happy"><path d="M126 170q24 22 48 0" fill="none" stroke="#2E2466" stroke-width="5" stroke-linecap="round"/></g> </g> <g class="n-shadesW"><path d="M100 124l-18-6M200 124l18-6" stroke="#2E2466" stroke-width="5" stroke-linecap="round"/><rect x="102" y="110" width="46" height="34" rx="13" fill="#131736" stroke="#2E2466" stroke-width="4"/><rect x="152" y="110" width="46" height="34" rx="13" fill="#131736" stroke="#2E2466" stroke-width="4"/><path d="M146 120q4-4 8 0" fill="none" stroke="#2E2466" stroke-width="4"/><path d="M110 120l10-6M160 120l10-6" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/></g> <g class="n-witchW"><g transform="rotate(-8 150 40)"><ellipse cx="152" cy="50" rx="80" ry="15" fill="#4A388E" stroke="#2E2466" stroke-width="4.5"/><path d="M110 46L146 -44Q156 -64 182 -58Q166 -48 164 -34L194 46Z" fill="#4A388E" stroke="#2E2466" stroke-width="4.5" stroke-linejoin="round"/><path d="M113 36H191L195 46H109Z" fill="#FF8A2B" stroke="#2E2466" stroke-width="4" stroke-linejoin="round"/><path d="M150 4l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#FFD66B"/></g></g> <g class="n-hatW"><g transform="rotate(12 150 40)"> <g class="n-hatTip"><path d="M96 50C104 -4 160 -40 214 -18C230 -10 236 4 226 18C214 6 200 4 196 18C192 30 198 42 204 50Z" fill="#D7263D" stroke="#2E2466" stroke-width="4.5" stroke-linejoin="round"/><circle cx="226" cy="20" r="15" fill="#fff" stroke="#2E2466" stroke-width="4"/></g> <rect x="86" y="38" width="130" height="28" rx="14" fill="#fff" stroke="#2E2466" stroke-width="4.5"/> </g></g> <g fill="#CDC6E4"><path class="twk" d="M10 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="twk" style="animation-delay:.6s" d="M290 200l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="twk" style="animation-delay:1.1s" d="M24 236l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g> </svg>`;
-
 /* ---------- utilidades ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2734,60 +2714,51 @@ const diasAte=d=>Math.round((new Date(d+'T12:00:00')-new Date(hoje+'T12:00:00'))
 let toastT;function toast(t){$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),2600)}
 const waLink=t=>`https://wa.me/${WHATS}${t?`?text=${encodeURIComponent(t)}`:''}`;
 
-/* ---------- a Nuv ---------- */
-let nuvN=0;
-function makeNuv(slot){const p='n'+(nuvN++);slot.innerHTML=NUV_SVG.replaceAll('__P__',p);const svg=slot.querySelector('.nuv');
-  svg.dataset.acc={natal:'santa',halloween:'witch'}[TEMA]||'shades';
-  if(!calm)(function blink(){setTimeout(()=>{svg.classList.add('blink');setTimeout(()=>svg.classList.remove('blink'),130);blink()},1800+Math.random()*3200)})();
-  const pupils=[...svg.querySelectorAll('.pupil')];
-  const look=(x,y)=>{const r=svg.getBoundingClientRect(),a=Math.atan2(y-(r.top+r.height/2),x-(r.left+r.width/2)),d=Math.min(1,Math.hypot(x-r.left,y-r.top)/300);pupils.forEach(q=>q.setAttribute('transform',`translate(${Math.cos(a)*6*d} ${Math.sin(a)*8*d})`))};
-  let mt;const api={svg,look,
-    mouth(m){svg.dataset.m=m},
-    talk(ms=900){let o=0;clearInterval(mt);mt=setInterval(()=>svg.dataset.m=(o^=1)?'open':'smile',140);setTimeout(()=>{clearInterval(mt);svg.dataset.m='smile'},ms)},
-    act(k,o){return calm?Promise.resolve():svg.animate(k,o).finished.catch(()=>{})},
-    jump(){return api.act([{transform:'none'},{transform:'scale(1.1,.88)'},{transform:'translateY(-26%) scale(.95,1.06)'},{transform:'scale(1.06,.94)'},{transform:'none'}],{duration:700,easing:'ease-out'})},
-    squish(){return api.act([{transform:'none'},{transform:'scale(1.18,.82)'},{transform:'scale(.92,1.1)'},{transform:'none'}],{duration:520})},
-    spin(){return api.act([{transform:'rotate(0)'},{transform:'translateY(-14%) rotate(180deg) scale(.9)'},{transform:'rotate(360deg)'}],{duration:850,easing:'ease-in-out'})},
-    wave(){return calm?0:svg.querySelector('.n-armL').animate([{transform:'rotate(0)'},{transform:'rotate(28deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(28deg)'},{transform:'rotate(0)'}],{duration:1100}).finished.catch(()=>{})},
-    raise(){return calm?0:svg.querySelector('.n-armR').animate([{transform:'rotate(0)'},{transform:'rotate(-22deg) translateY(-14px)'},{transform:'rotate(-14deg) translateY(-10px)'},{transform:'rotate(0)'}],{duration:1200}).finished.catch(()=>{})},
-    async eat(){if(calm)return;const arm=svg.querySelector('.n-armR');await arm.animate([{transform:'none'},{transform:'translate(-60px,75px) rotate(-35deg)'}],{duration:500,fill:'forwards'}).finished.catch(()=>{});
-      for(let k=0;k<3;k++){svg.dataset.m='open';await wait(150);svg.dataset.m='happy';await wait(170)}svg.classList.add('blush');
-      await arm.animate([{transform:'translate(-60px,75px) rotate(-35deg)'},{transform:'none'}],{duration:500}).finished.catch(()=>{});arm.getAnimations().forEach(a=>a.cancel());setTimeout(()=>{svg.classList.remove('blush');svg.dataset.m='smile'},900)}};
-  return api}
-const FX={heart:'<svg viewBox="0 0 24 24"><path fill="#F27C8F" d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>',star:'<svg viewBox="0 0 24 24"><path fill="#FFD66B" d="M12 2l2.4 6.9H22l-6 4.6 2.3 7.1L12 16.3 5.7 20.6 8 13.5 2 8.9h7.6z"/></svg>',spark:'<svg viewBox="0 0 24 24"><path fill="#CDC6E4" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>'};
-function burst(x,y,n=8){if(calm)return;for(let i=0;i<n;i++){const e=document.createElement('div');e.className='burst';e.innerHTML=FX[pick(['heart','star','spark'])];document.body.appendChild(e);
-  const a=Math.random()*Math.PI*2,d=40+Math.random()*70;e.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d-30}px) scale(1)`,opacity:0}],{duration:800+Math.random()*400,easing:'cubic-bezier(.2,.8,.3,1)'}).finished.then(()=>e.remove(),()=>e.remove())}}
-
-const hero=makeNuv($('#heroSlot')),guide=makeNuv($('#guideSlot'));
-const guideSlot=$('#guideSlot');
-function balao(el,t){if(el.textContent===t)return;el.textContent=t;el.classList.remove('novo');void el.offsetWidth;el.classList.add('novo')}
-function heroSay(t,ms=2800){balao($('#hbub'),t);hero.talk(Math.min(ms-400,t.length*55))}
-addEventListener('pointermove',e=>{hero.look(e.clientX,e.clientY);guide.look(e.clientX,e.clientY)},{passive:true});
-const HR=new Date().getHours(),SAUDA=HR<12?'Bom dia!':HR<18?'Boa tarde!':'Boa noite!';
-const OLAS=[...(TEMA==='natal'?[`${SAUDA} Feliz Natal! Já escolheu seu dindin?`]:[`${SAUDA} Bateu vontade de um docinho gelado?`]),'Oi! Eu sou a Nuv. Bora escolher um sabor?','Hihi, cócegas!','Tá calor? Eu tenho a solução!','Toca em "Escolhe pra mim" que eu te ajudo!'];
-let taps=[],holdT,held=false;
-const heroTap=async()=>{if(held){held=false;return}const now=Date.now();taps=taps.filter(t=>now-t<2200);taps.push(now);burst(...center($('#heroNuv')),10);
-  if(taps.length>=5){taps=[];heroSay('Uiii, tô tonta de tanta alegria!');await hero.spin();await hero.spin();return}
-  if(taps.length===3){heroSay(TEMA==='natal'?'Opa, meu gorro!':TEMA==='halloween'?'Opa, meu chapéu!':'Opa, meus óculos!');await accPop(hero);return}
-  heroSay(pick(OLAS.slice(1)));await hero.squish();hero.wave()};
-$('#heroNuv').addEventListener('click',heroTap);
-$('#heroNuv').addEventListener('pointerdown',()=>{held=false;clearTimeout(holdT);holdT=setTimeout(()=>{held=true;hero.svg.classList.add('blush');hero.mouth('happy');heroSay('Aaawn, abraço quentinho! Mas eu continuo geladinha.');burst(...center($('#heroNuv')),14);setTimeout(()=>{hero.svg.classList.remove('blush');hero.mouth('smile')},2600)},650)});
-['pointerup','pointerleave','pointercancel'].forEach(k=>$('#heroNuv').addEventListener(k,()=>clearTimeout(holdT)));
-async function accPop(n){const a=n.svg.dataset.acc,g=n.svg.querySelector(a==='santa'?'.n-hatW':a==='witch'?'.n-witchW':'.n-shadesW');if(!g||calm)return;n.mouth('o');
-  if(a==='shades')await g.animate([{transform:'none'},{transform:'translateY(28px)',offset:.25},{transform:'translateY(28px)',offset:.75},{transform:'none'}],{duration:1600,easing:'ease-in-out'}).finished.catch(()=>{});
-  else await g.animate([{transform:'none'},{transform:'translateY(-150px) rotate(-200deg)',offset:.45},{transform:'translateY(-150px) rotate(-340deg)',offset:.6},{transform:'translateY(6px)',offset:.9},{transform:'none'}],{duration:1500,easing:'ease-in-out'}).finished.catch(()=>{});
-  n.mouth('happy');await n.squish();n.mouth('smile')}
+/* ---------- a Nuv: o desenho e os movimentos moram no nuv.js; aqui fica o papel dela no cardápio ---------- */
+const CHAPEU={natal:'natal',halloween:'bruxa'}[TEMA]||null;
 const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+// Se o nuv.js não carregar (sinal fraco), o cardápio funciona igual, só que sem ela: todo comando vira "nada".
+const semNuv=slot=>{const nada=()=>Promise.resolve(),fixo={svg:slot,camadas:[],posicao:'',temAcessorio:false,onde:()=>center(slot)};return new Proxy(fixo,{get:(o,k)=>k in o?o[k]:nada})};
+const nuvEm=(slot,op)=>window.criaNuv?criaNuv(slot,{rotulo:'',acessorio:CHAPEU,...op}):semNuv(slot);
+const hero=nuvEm($('#heroSlot'),{quadro:[90,96,446,316]}),guide=nuvEm($('#guideSlot'),{quadro:'perto',pose:'pronta'});
+const guideSlot=$('#guideSlot');
+$('.arte').classList.toggle('sem',!CHAPEU);
+function balao(el,t){if(el.textContent===t)return;el.textContent=t;el.classList.remove('novo');void el.offsetWidth;el.classList.add('novo')}
+// volta pro jeito de descanso depois de uma gracinha
+const descanso=(n,pose)=>{let t;return Object.assign((ms=2200)=>{clearTimeout(t);t=setTimeout(()=>{n.veste(null);n.pose(pose());n.cara('feliz')},ms)},{para:()=>clearTimeout(t)})};
+const heroVolta=descanso(hero,()=>'oficial'),guiaVolta=descanso(guide,()=>'pronta');
+function heroSay(t,boca=1500){balao($('#hbub'),t);if(boca)hero.fala(t,boca)}
+const HR=new Date().getHours(),SAUDA=HR<12?'Bom dia!':HR<18?'Boa tarde!':'Boa noite!';
+const OLA=TEMA==='natal'?`${SAUDA} Feliz Natal! Já escolheu seu dindin?`:`${SAUDA} Bateu vontade de um docinho gelado?`;
 
-/* ---------- foto ou desenho (saquinho amarrado) ---------- */
-const tint=(hex,k)=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=v=>Math.round(v+(255-v)*k);return`rgb(${m(r)},${m(g)},${m(b)})`};
-function bag(f){const [a,b]=f.cor||['#F7ECD6','#8A5A33'],o='#2E2466';
-  return`<svg class="bag" viewBox="0 0 60 120" aria-hidden="true"><path d="M30 26c-9 0-16 4-16 12v62c0 8 7 12 16 12s16-4 16-12V38c0-8-7-12-16-12z" fill="${a}" stroke="${o}" stroke-opacity=".7" stroke-width="2.4"/>
-  <path d="M15 56c5 3 10-2 15 0s10 4 15 0" fill="none" stroke="${b}" stroke-opacity=".7" stroke-width="3.4" stroke-linecap="round"/><path d="M16 76c5 3 9-2 14 0s9 4 14 0" fill="none" stroke="${b}" stroke-opacity=".45" stroke-width="3.4" stroke-linecap="round"/>
-  <path d="M20 40v52" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
-  <path d="M26.5 27l2-8h3l2 8" fill="#fff" fill-opacity=".85" stroke="${o}" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="30" cy="16.5" r="4.4" fill="#fff" stroke="${o}" stroke-opacity=".6" stroke-width="2"/>
-  <path d="M27 13l-7-9M33 13l7-9" stroke="${o}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>`}
+/* na abertura, cada parte dela responde de um jeito; segurar vira abraço e puxar de lado estica */
+{const cx=$('#heroNuv'),falas=['Oi! Eu sou a Nuv. Bora escolher um sabor?','Tá calor? Eu tenho a solução!','Toca em "Escolhe pra mim" que eu te ajudo!'];
+  let x0=0,puxou=false,preso=false,segT,toques=[],vez=0;
+  const cutuca=(x,y)=>{const t=Date.now();toques=toques.filter(k=>t-k<1900);toques.push(t);
+    const r=hero.svg.getBoundingClientRect(),v=hero.svg.viewBox?.baseVal,ux=v?v.x+(x-r.left)/r.width*v.width:313,uy=v?v.y+(y-r.top)/r.height*v.height:260;
+    hero.veste(null);
+    if(toques.length>=5){toques=[];hero.cara('surpresa');hero.gira();heroSay('Ai, fiquei tonta!')}
+    else if(uy<198&&ux<400){hero.pose('pronta');hero.cara(CHAPEU?'surpresa':'contente');hero.amassa(.8);if(CHAPEU){hero.opaGorro();heroSay(TEMA==='natal'?'Opa, meu gorro!':'Opa, meu chapéu!')}else heroSay('Aaah, cafuné!')}
+    else if(ux>400&&uy<350){hero.pose('segura');hero.cara('esperta');hero.balanca();heroSay('Ei, esse é meu!')}
+    else if(uy>306){hero.pose('abraca');hero.cara('risada');hero.gelatina(1.4);heroSay('Hihihi, cócegas!')}
+    else{hero.cara('surpresa');hero.pula(46);heroSay(falas[vez++%falas.length])}
+    heroVolta(2400)};
+  cx.addEventListener('pointerdown',e=>{x0=e.clientX;puxou=preso=false;cx.setPointerCapture?.(e.pointerId);clearTimeout(segT);
+    segT=setTimeout(()=>{if(puxou)return;preso=true;heroVolta.para();hero.pose('abraca');hero.cara('contente');hero.brilha(7);hero.vai({ex:1.05,ey:1.03});heroSay('Abraço geladinho!')},480)});
+  cx.addEventListener('pointermove',e=>{if(!cx.hasPointerCapture?.(e.pointerId))return;const dx=e.clientX-x0;
+    if(!puxou&&!preso&&Math.abs(dx)>12){puxou=true;clearTimeout(segT);heroVolta.para();hero.cara('surpresa');heroSay('Êêêê!',0)}if(puxou)hero.puxa(dx,0)});
+  const solta=(e,valeu)=>{clearTimeout(segT);if(puxou){hero.solta();hero.cara('risada');heroSay('Voltei!');heroVolta(1900)}else if(preso){hero.vai({ex:1,ey:1});heroVolta(900)}else if(valeu)cutuca(e.clientX,e.clientY);puxou=preso=false};
+  cx.addEventListener('pointerup',e=>solta(e,true));cx.addEventListener('pointercancel',e=>solta(e,false));
+  cx.addEventListener('click',e=>{if(e.detail===0)cutuca(...center(cx))});   // teclado e leitor de tela
+  cx.addEventListener('contextmenu',e=>e.preventDefault())}
+// no computador ela segue o mouse; no celular, olha pra onde o dedo tocou
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(scrollY<innerHeight)hero.olha(e.clientX,e.clientY);guide.olha(e.clientX,e.clientY)},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')guide.olha(e.clientX,e.clientY)},{passive:true});
+
+/* ---------- foto ou desenho (o mesmo dindin que a Nuv segura, com as cores do sabor) ---------- */
+let bagN=0;
+function bag(f){const[a,b]=f.cor||['#F7ECD6','#8A5A33'];
+  return`<svg class="bag nuv" viewBox="-60 -104 120 216" aria-hidden="true">${window.NUV?NUV.desenhaDindin(NUV.coresDindin([a,b]),0,'dd'+bagN++):`<rect x="-27" y="-84" width="54" height="172" rx="9" fill="${a}" stroke="#282655" stroke-width="7"/>`}</svg>`}
 const art=f=>f.foto?`<img src="${esc(f.foto)}" alt="Dindin de ${esc(f.nome)}" loading="lazy">`:bag(f);
 
 /* ---------- funil anônimo: só o passo da visita, sem nome, telefone ou endereço ---------- */
@@ -2881,7 +2852,7 @@ let falando='',falaT;
 function guideSay(t,ms=3600){clearTimeout(falaT);falando=t;const c=calc();$('#vozLoja').textContent=t;
   if(c.n+c.nk&&!fechado){$('#assBarra').append(guideSlot);$('#cbH').textContent=t}
   else{$('#assAjuda').append(guideSlot);$('#ajuda').hidden=false;balao($('#ajudaTxt'),t)}
-  guide.talk(Math.min(ms-400,t.length*55));falaT=setTimeout(calar,ms)}
+  guide.fala(t,Math.min(1500,ms-400));falaT=setTimeout(calar,ms)}
 function calar(){clearTimeout(falaT);falando='';$('#ajuda').hidden=true;cartUI()}
 function cartUI(){const c=calc(),n=c.n+c.nk,b=$('#cartbar');b.hidden=!n||fechado;
   if(!b.hidden){$('#ajuda').hidden=true;$('#assBarra').append(guideSlot)}
@@ -2904,16 +2875,16 @@ function setQ(id,d){const f=itemOf(id);if(!f||!f.disp||fechado)return;const befo
   if(!$('#sheet').hidden&&view==='itens')renderStep()}
 let ultimaReacao=0;
 async function reactAdd(f,before){const vez=++ultimaReacao,c=calc();await wait(calm?0:450);if(vez!==ultimaReacao||!$('#sheet').hidden)return;
-  if(c.promo>before.promo){guide.mouth('happy');guideSay(before.promo?`Desconto subiu pra ${brl(c.promo)}!`:`Oba! Desconto de ${brl(c.promo)} liberado!`,4200);burst(...center(guide.svg),12);await guide.jump()}
-  else if(!before.n&&!before.nk){guideSay(f.fala||`${f.nome}! Ótima escolha.`,3000);await guide.jump();guide.eat();
-    if(!store.get('nuv.dicaPedido',false))setTimeout(()=>{if(!$('#sheet').hidden||$('#cartbar').hidden)return;guideSay('Quando terminar de escolher, toque em Ver pedido.',4200);guide.raise();const cb=$('#verPedido .btn');cb.classList.add('aponta');setTimeout(()=>cb.classList.remove('aponta'),4500);store.set('nuv.dicaPedido',true)},3400)}
-  else if(c.falta===1&&!promoSemSabor()){guideSay('Só mais 1 e o desconto é seu!');guide.jump()}
-  else if(c.precisaFalta.length&&c.falta===0){guideSay(`Coloca 1 ${itemOf(c.precisaFalta[0]).nome} que eu libero o desconto!`);guide.raise()}
-  else{guideSay(f.fala||pick([`${f.nome}! Boa!`,`Hmm, ${f.nome}...`,'Tá ficando um pedidão!']),2800);pick([()=>guide.jump(),()=>guide.eat(),()=>guide.squish()])()}}
+  if(c.promo>before.promo){guide.pose('vibra');guide.cara('estrelas');guideSay(before.promo?`Desconto subiu pra ${brl(c.promo)}!`:`Oba! Desconto de ${brl(c.promo)} liberado!`,4200);guide.brilha(7);guide.pula(60);guiaVolta(2600)}
+  else if(!before.n&&!before.nk){guideSay(f.fala||`${f.nome}! Ótima escolha.`,3000);guide.cara('contente');guide.pula(50);guiaVolta();
+    if(!store.get('nuv.dicaPedido',false))setTimeout(()=>{if(!$('#sheet').hidden||$('#cartbar').hidden)return;guideSay('Quando terminar de escolher, toque em Ver pedido.',4200);guide.pose('apontaBaixo');guiaVolta(4000);const cb=$('#verPedido .btn');cb.classList.add('aponta');setTimeout(()=>cb.classList.remove('aponta'),4500);store.set('nuv.dicaPedido',true)},3400)}
+  else if(c.falta===1&&!promoSemSabor()){guideSay('Só mais 1 e o desconto é seu!');guide.cara('risada');guide.pula(46);guiaVolta()}
+  else if(c.precisaFalta.length&&c.falta===0){guideSay(`Coloca 1 ${itemOf(c.precisaFalta[0]).nome} que eu libero o desconto!`);guide.cara('esperta');guide.amassa(.6);guiaVolta()}
+  else{guideSay(f.fala||pick([`${f.nome}! Boa!`,`Hmm, ${f.nome}...`,'Tá ficando um pedidão!']),2800);guide.cara('contente');pick([()=>guide.pula(46),()=>guide.balanca(),()=>guide.amassa()])();guiaVolta()}}
 function setKit(id,d){const k=kitOf(id),x=cart.k.find(x=>x.id===id&&!x.sab);
   if(x){x.q+=d;if(x.q<=0)cart.k.splice(cart.k.indexOf(x),1)}else if(d>0)cart.k.push({id,q:1});
   persist();refreshKit(id,d);clearTimeout(falaT);falando='';cartUI();
-  if(d>0){track('adicionou','kit:'+id);flyToCart(document.querySelector(`.kit[data-k="${id}"] .tile`));guideSay(`${k.nome} no pedido. Presente bom demais!`);guide.jump()}}
+  if(d>0){track('adicionou','kit:'+id);flyToCart(document.querySelector(`.kit[data-k="${id}"] .tile`));guideSay(`${k.nome} no pedido. Presente bom demais!`);guide.cara('risada');guide.pula(50);guiaVolta()}}
 const refreshKit=(id,d=1)=>document.querySelectorAll(`.kit[data-k="${id}"] .kctl`).forEach(el=>trocar(el,kctl(kitOf(id)),`[data-kd="${d}"]`));
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)setQ(b.closest('.item').dataset.id,+b.dataset.d)});
 $('#kits').addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(b){setKit(b.closest('.kit').dataset.k,+b.dataset.kd);return}const m=e.target.closest('[data-kit]');if(m)openPick(m.dataset.kit)});
@@ -2922,13 +2893,13 @@ $('#verPedido').onclick=()=>openSheet('itens');
 /* ---------- a Nuv escolhe pra você ---------- */
 async function nuvEscolhe(){const ok=menu.filter(f=>f.disp&&!cart.i[f.id]);if(!ok.length){guideSay('Você já escolheu de tudo! Adoro.');return}
   const promoF=ok.filter(f=>PROMO.precisa?.includes(f.id)),f=promoF.length&&Math.random()<.5?promoF[0]:pick(ok);
-  if(scrollY<innerHeight/2){heroSay('Deixa comigo… hmm…',1600);await hero.spin()}
+  if(scrollY<innerHeight/2){hero.pose('pensa');hero.cara('pensando');heroSay('Deixa comigo… hmm…',0);await wait(calm?0:900);heroVolta(1200)}
   const el=document.querySelector(`.item[data-id="${CSS.escape(f.id)}"]`);if(!el)return;
   el.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
   el.querySelector('.ctl button')?.focus({preventScroll:true});
-  await wait(calm?0:700);guideSay(`Hoje eu iria de ${f.nome}!${!fechado&&PROMO.precisa?.includes(f.id)?' E ainda é o sabor da promoção.':''}`,5000);guide.raise()}
+  await wait(calm?0:700);guideSay(`Hoje eu iria de ${f.nome}!${!fechado&&PROMO.precisa?.includes(f.id)?' E ainda é o sabor da promoção.':''}`,5000);guide.pose('segura');guide.sabor(f.cor,0);guide.cara('esperta');guiaVolta(4400)}
 $('#pickForMe').onclick=nuvEscolhe;
-$('#assBarra').onclick=()=>{guide.squish();nuvEscolhe()};
+$('#assBarra').onclick=()=>{guide.amassa();nuvEscolhe()};
 $('#ajuda').onclick=()=>{calar();nuvEscolhe()};
 
 /* ---------- folha do pedido em 3 passos ---------- */
@@ -3007,7 +2978,7 @@ function errosEntrega(){const e={},v=k=>cli[k].trim();
 function validaEntrega(){const er=errosEntrega(),ks=['nome','entrega','bloco','apto','rua','num','bairro'];
   for(const k of ks){$('#e-'+k).textContent=er[k]||'';const f=$('#f-'+k);f?.classList.toggle('bad',!!er[k]);f?.setAttribute('aria-invalid',!!er[k])}
   const k=ks.find(k=>er[k]);guiar();if(!k)return true;
-  const f=k==='entrega'?$('input[name=ent]'):$('#f-'+k);f.focus({preventScroll:true});f.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});cNuv.jump();return false}
+  const f=k==='entrega'?$('input[name=ent]'):$('#f-'+k);f.focus({preventScroll:true});f.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});cNuv.cara('curiosa');cNuv.pula(40);return false}
 
 /* montar kit com escolha de sabores */
 let pick_=null;
@@ -3020,11 +2991,11 @@ function renderPick(){const k=kitOf(pick_.id),ok=menu.filter(f=>f.disp&&f.preco<
 $('#panel').addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');if(go){if(view==='entrega'&&go.dataset.go==='pagamento'&&!validaEntrega())return;view=go.dataset.go;renderStep();$('#panel').scrollTop=0;$('#pt').focus({preventScroll:true});return}
   const dc=e.target.closest('[data-coach]');if(dc){dicas=!dicas;store.set('nuv.coach',dicas);dc.textContent=dicas?'Desligar dicas':'Ligar dicas';guiar();return}
-  if(e.target.closest('.coach .ass')){burst(...center(cNuv.svg),8);cNuv.squish();return}
+  if(e.target.closest('.coach .ass')){cNuv.brilha(5);cNuv.gelatina(1.2);return}
   if(e.target.closest('[data-close]')){closeSheet();$('#sabores').scrollIntoView({behavior:calm?'auto':'smooth'});return}
   const ad=e.target.closest('[data-add]');if(ad){setQ(ad.dataset.add,1);return}
   const p=e.target.closest('[data-p]');if(p){const id=p.closest('li').dataset.id;pick_.sab[id]=Math.max(0,(pick_.sab[id]||0)+ +p.dataset.p);if(!pick_.sab[id])delete pick_.sab[id];renderStep();return}
-  if(e.target.closest('#pickOk')){cart.k.push({id:pick_.id,q:1,sab:pick_.sab});persist();const k=kitOf(pick_.id);refreshKit(k.id);closeSheet();guideSay(`${k.nome} montado!`);guide.jump();return}
+  if(e.target.closest('#pickOk')){cart.k.push({id:pick_.id,q:1,sab:pick_.sab});persist();const k=kitOf(pick_.id);refreshKit(k.id);closeSheet();guideSay(`${k.nome} montado!`);guide.cara('risada');guide.pula(50);guiaVolta();return}
   const b=e.target.closest('.lines [data-d]');if(b){setQ(b.closest('li').dataset.id,+b.dataset.d);return}
   const kq=e.target.closest('[data-kq]');if(kq){const i=+kq.closest('li').dataset.ki,x=cart.k[i];x.q+=+kq.dataset.kq;if(x.q<=0)cart.k.splice(i,1);persist();refreshKit(x.id);cartUI();renderStep();return}
   if(e.target.closest('#cupOk')){const v=$('#cupIn').value.trim().toUpperCase(),c=Object.hasOwn(CUPONS,v)&&CUPONS[v];
@@ -3045,7 +3016,7 @@ $('#panel').addEventListener('change',()=>{clearTimeout(guiaT);guiar()});
 
 /* ---------- a Nuv guia o pedido: o que dizer, onde ficar e qual campo acender ---------- */
 const coach=document.createElement('div');coach.className='coach';coach.innerHTML='<span class="ass" aria-hidden="true"></span><p class="balao"></p>';
-const cNuv=makeNuv(coach.firstChild);
+const cNuv=nuvEm(coach.firstChild,{quadro:'perto',pose:'pronta'});
 function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,sempre});
   if(view==='pick'){const Q=kitOf(pick_.id).escolha.qtd,f=Q-pickN();return f?topo(f===Q?`Escolha ${Q} dindins. Pode repetir sabor!`:f>1?`Faltam ${f}. Pode repetir sabor!`:'Só mais 1!'):topo('Fechou! Pode colocar no pedido.',true)}
   if(!(c.n+c.nk))return topo('Tá vazio aqui. Bora escolher?');
@@ -3065,8 +3036,8 @@ function guiar(){document.querySelectorAll('.vez').forEach(e=>e.classList.remove
   if(mudouLugar){slot.append(coach);
     if(de&&!calm){const pa=cNuv.svg.getBoundingClientRect(),x=de.left-pa.left,y=de.top-pa.top;coach.firstChild.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${x/2}px,${y/2-34}px)`},{transform:'none'}],{duration:420,easing:'ease-in-out'})}}
   if(vez)$('#f-'+vez)?.classList.add('vez');
-  if(mudou){balao(b,t);$('#voz').textContent=t;cNuv.talk(Math.min(1400,t.length*45));
-    if(festa){cNuv.jump();setTimeout(()=>burst(...center(cNuv.svg),8),200)}else if(vez)cNuv.wave()}
+  if(mudou){balao(b,t);$('#voz').textContent=t;cNuv.pose(vez?'apontaBaixo':festa?'joia':'pronta');cNuv.cara(festa?'risada':'feliz');cNuv.fala(t,Math.min(1400,t.length*45));
+    if(festa){cNuv.pula(50);cNuv.brilha(6)}else if(vez)cNuv.amassa(.6)}
   // campo estreito: se o balão fosse encostar no nome do campo, fica só a Nuv
   b.classList.toggle('mudo',slot.className==='ponto'&&slot.clientWidth<b.offsetWidth+coach.firstChild.offsetWidth+13)}
 
@@ -3104,7 +3075,7 @@ function sucesso(c,url){view='ok';coach.remove();const pix=cli.pag==='pix',comVa
     :`<div class="pixbox"><b>Pix depois da taxa</b><p>Como a entrega é em outro endereço, a gente confirma o valor com a taxa no WhatsApp. A chave Pix é o celular <strong>${esc(PIX.mostrar)}</strong> (${esc(PIX.nome)}).</p></div>`):''}
   <a class="btn claro" href="${esc(url)}" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a><button class="alt" id="again">Fazer outro pedido</button></div>`;
   $('#panel').scrollTop=0;$('#pt').focus({preventScroll:true});
-  const n=makeNuv($('#doneSlot'));n.mouth('happy');n.jump().then(()=>n.wave());burst(...center($('#doneSlot')),14)}
+  const n=nuvEm($('#doneSlot'),{quadro:[90,96,446,316]});n.pose('comemora');n.cara('risada');n.brilha(8);n.pula(70).then(()=>n.batePalma())}
 
 /* ---------- abas acompanham a rolagem ---------- */
 let io;function spy(){io?.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));{const t=$('#tabs'),on=t.querySelector('a.on');if(on)t.scrollTo({left:on.offsetLeft-t.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}}},{rootMargin:'-40% 0px -55% 0px'});
@@ -3115,13 +3086,13 @@ let io;function spy(){io?.disconnect();io=new IntersectionObserver(es=>{for(cons
 const COMENTA=f=>f.fala||pick([`${f.nome}: cremoso que só!`,`Já provou o de ${f.nome}?`,`${f.nome} é sucesso, viu?`,`Esse ${f.nome} tá geladinho te esperando.`]);
 $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const f=itemOf(t.closest('.item').dataset.id);if(!f)return;
   t.classList.remove('wig');void t.offsetWidth;t.classList.add('wig');
-  if(!f.disp){guideSay(`Ahh, o ${f.nome} acabou hoje. Mas os outros tão uma delícia!`)}else{guideSay(COMENTA(f));guide.raise()}});
+  if(!f.disp){guideSay(`Ahh, o ${f.nome} acabou hoje. Mas os outros tão uma delícia!`)}else{guideSay(COMENTA(f));guide.sabor(f.cor,1);guide.pose('segura');guide.cara('gulosa');guiaVolta(3200)}});
 // a Nuv balança quando a página rola rápido
 {let ly=scrollY,lt=performance.now(),sw;addEventListener('scroll',()=>{const now=performance.now(),v=(scrollY-ly)/Math.max(16,now-lt);ly=scrollY;lt=now;
   if(calm)return;const g=guideSlot;g.style.transform=`rotate(${Math.max(-18,Math.min(18,v*14))}deg)`;g.style.transition='transform .25s';clearTimeout(sw);sw=setTimeout(()=>g.style.transform='',180)},{passive:true})}
 // parada há um tempo? a Nuv aparece com uma dica (uma vez)
 {let idle,shown=false;const IDEIAS=()=>[...(promoSemSabor()?[]:[`Hoje é ${PROMO.nome}! ${PROMO.regra}`]),'Psiu! Em dúvida? Toca em mim que eu escolho um sabor pra você.','Toca na foto de um sabor que eu te conto dele.'];
-  const arm=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(shown||!$('#sheet').hidden||fechado||scrollY<200)return arm();shown=true;guideSay(pick(IDEIAS()),6000);guide.wave();
+  const arm=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(shown||!$('#sheet').hidden||fechado||scrollY<200)return arm();shown=true;guideSay(pick(IDEIAS()),6000);guide.pose('aceno');guide.acena(3);guiaVolta(2600);
     const add=[...document.querySelectorAll('.item .add')].find(b=>{const r=b.getBoundingClientRect();return r.top>80&&r.bottom<innerHeight-130});if(add&&!calc().n){add.classList.add('aponta');setTimeout(()=>add.classList.remove('aponta'),5000)}},16000)};
   ['pointerdown','scroll','keydown'].forEach(k=>addEventListener(k,arm,{passive:true}));arm()}
 
@@ -3129,7 +3100,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
 $('#ftel').textContent='WhatsApp '+WHATS_MOSTRAR;$('#ftel').href=waLink();
 $('#help').href=waLink('Oi! Tenho uma dúvida sobre o cardápio.');
 renderTicket();renderDays();renderAll();cartUI();syncPainel();track('visita');
-setTimeout(async()=>{heroSay(OLAS[0],3400);await hero.wave()},700);
+setTimeout(()=>{heroSay(OLA);hero.pose(innerWidth<760?'oiPerto':'oi');hero.acena(3);heroVolta(2300)},700);
 }
 </script>
 </body>
