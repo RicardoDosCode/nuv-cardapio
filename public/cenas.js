@@ -16,7 +16,7 @@ const quadro=(dur,f)=>new Promise(ok=>{let t0;const q=t=>{t0??=t;const u=Math.mi
 const acaso=s=>{let x=Math.sin(s*127.1+31.7)*43758.5;return x-Math.floor(x)};   // sempre o mesmo "acaso" pro mesmo número
 
 document.head.append(Object.assign(document.createElement('style'),{textContent:`
-.palco h1 .pv{display:inline-block;transform-origin:50% 90%}
+.palco h1 .palavra{display:inline-block;transform-origin:50% 90%}
 #heroNuv.voando{pointer-events:none}.arte.voando #hbub{visibility:hidden}
 .fumo{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 #mergulho{position:fixed;inset:0;z-index:45;overflow:hidden}
@@ -50,7 +50,7 @@ window.cenasNuv=({hero,pingo,respinga})=>{
 const $=s=>document.querySelector(s);
 /* ---------- chegada: um voo por cima do título, com vento ---------- */
 const heroBt=$('#heroNuv'),arte=$('.arte'),h1=$('.palco h1');
-h1.innerHTML=h1.textContent.trim().split(/\s+/).map(p=>`<span class="pv">${p}</span>`).join(' ');
+h1.innerHTML=h1.textContent.trim().split(/\s+/).map(p=>`<span class="palavra">${p}</span>`).join(' ');
 const palavras=[...h1.children];
 let voando=false;
 // curva suave que passa por todos os pontos [x,y,tamanho]
