@@ -2,7 +2,7 @@
 
 Cardápio digital da Nuv Dindins Gourmet. O cliente escolhe os sabores, monta o pedido em 3 passos com a ajuda da Nuv e envia o resumo pelo WhatsApp, com Pix copia e cola no valor.
 
-Site estático: os arquivos ficam em `public/` (o `index.html` é o site inteiro). O Cloudflare publica a cada envio para a `main`, usando o `wrangler.jsonc`.
+Site estático: os arquivos ficam em `public/`. O `index.html` é o cardápio inteiro e o `nuv.js` é a mascote (desenho e movimentos, sem biblioteca). O Cloudflare publica a cada envio para a `main`, usando o `wrangler.jsonc`.
 
 ## Onde mexer (começo do `<script>` no `index.html`)
 - `WHATS`: número que recebe os pedidos.
@@ -12,9 +12,32 @@ Site estático: os arquivos ficam em `public/` (o `index.html` é o site inteiro
 - `CUPONS`: cupons de desconto (vazio esconde o campo).
 - `ITENS`: sabores, descrição, preço e `foto` (ex.: `fotos/pudim.jpg`, arquivo em `public/fotos/`).
 - `KIT_FOTOS`: fotos no cartão de cada kit.
+- `VONTADES`: o "Escolhe pra mim". Cada vontade tem o nome, a fala da Nuv e os sabores na ordem em que ela sugere. O sabor da promoção do dia entra sozinho.
+- `SITE`: endereço que vai no convite pros vizinhos.
 - `PAINEL`: endereço do painel interno, para estoque e preço ao vivo.
+
+Em cada sabor de `ITENS`, a Nuv usa:
+- `calda`: cor da calda que cai nela quando o sabor entra no pedido.
+- `fala`: o que ela diz quando prova.
+- `faz`: a reação dela (nomes em `FAZ`).
+- `curto`: nome menor, pra caber no balão.
+
+## A Nuv
+- Mexeu no `nuv.js`? Aumente o `?v=` na linha `<script src="nuv.js?v=1">`, porque ele fica em cache por 7 dias.
+- Se o `nuv.js` não carregar, o cardápio funciona igual, só que sem ela.
+- Quem pede menos movimento no celular vê a Nuv parada e o pedido funciona do mesmo jeito.
+
+## O que fica guardado no aparelho do cliente
+- `nuv.pedido`: pedido em andamento, por 3 dias.
+- `nuv.ultimo`: último pedido enviado, pro "Quero o de sempre" e pra reabrir o código Pix.
+- `nuv.cliente`: nome, endereço e forma de pagamento.
+
+Num aparelho usado por várias pessoas (totem, balcão), isso precisa ser desligado.
+
+## Eventos anônimos pro painel (`track`)
+visita, adicionou, abriu_pedido, entrega, pagamento, enviou, reacao, choveu, trio, repetiu, retomou, convidou, veio_convite.
 
 ## Cloudflare
 - Comando de build: vazio. Comando de deploy: `npx wrangler deploy`. Caminho: `/`.
-- `_headers` faz o `index.html` sempre buscar a versão nova e guarda as fotos em cache por 7 dias.
-- Endereço: https://nuv-cardapio.nuvdindins.workers.dev. Se mudar (domínio próprio), troque o `og:image` no `public/index.html`.
+- `_headers` faz o `index.html` sempre buscar a versão nova e guarda as fotos e o `nuv.js` em cache por 7 dias.
+- Endereço: https://nuv-cardapio.nuvdindins.workers.dev. Se mudar (domínio próprio), troque o `og:image` e o `SITE` no `public/index.html`.
