@@ -13,3 +13,6 @@
 
 /nuv.js
   Cache-Control: public, max-age=604800
+
+/cenas.js
+  Cache-Control: public, max-age=604800
