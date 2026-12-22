@@ -318,6 +318,35 @@ textarea.in{min-height:84px;resize:vertical}
 .nav.one{grid-template-columns:1fr}
 .alt{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center;font:600 16px var(--fd);text-decoration:underline;text-underline-offset:4px}
 .sure{font:500 14px/1.45 var(--fb);color:var(--soft);text-align:center;margin:8px 0 0}
+/* "Escolhe pra mim": a Nuv monta o pedido a partir de uma vontade */
+#panel.azul,#panel.azul .hd,#panel.azul .nav{background:var(--sky)}#panel.azul .hd{color:#fff}#panel.azul .nav{border-color:#3B93F1}#panel.azul :focus-visible{outline-color:var(--gold)}
+.fala.grande{flex-direction:column;align-items:center;gap:16px;margin:2px 0 10px}
+.fala.grande .ass{width:min(208px,56%)}.fala.grande .balao{order:-1;margin:0;text-align:center;color:var(--navy)}
+.fala.grande .balao::after{left:calc(50% - 7px);bottom:-9px;border-width:0 2.5px 2.5px 0}
+.t3v{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 0 24px}
+.t3v button,.t3c{display:grid;padding:0;border:3px solid var(--navy);border-radius:19px;background:var(--paper);color:var(--navy);overflow:hidden;box-shadow:0 4px 0 var(--navy);text-align:center;touch-action:manipulation;transition:transform .1s,box-shadow .1s}
+.t3v button:active,.t3c:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.t3v button{grid-template-rows:96px auto;font:700 17px/1.1 var(--fd)}
+.t3v i{display:block;position:relative;overflow:hidden;border-bottom:3px solid var(--navy)}
+.t3v .bag{position:absolute;left:50%;top:8px;width:58px;margin-left:-29px;transform-origin:50% 130%;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.t3v .bag:nth-of-type(1){transform:rotate(-24deg)}.t3v .bag:nth-of-type(3){transform:rotate(24deg)}.t3v .bag:nth-of-type(2){z-index:1}
+.t3v u{position:absolute;z-index:2;left:50%;top:38px;translate:-50% 0;color:#fff;font:700 44px/1 var(--fd);text-decoration:none;-webkit-text-stroke:7px var(--navy);paint-order:stroke fill}
+@media (hover:hover){.t3v button:hover .bag:nth-of-type(1){transform:rotate(-31deg)}.t3v button:hover .bag:nth-of-type(3){transform:rotate(31deg)}.t3v button:hover .bag:nth-of-type(2){transform:translateY(-4px)}}
+.t3v span{padding:12px 6px 13px}
+.t3{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:9px;max-width:calc(var(--n,3)*150px);margin:0 auto}
+.t3c{position:relative;align-content:start}
+.t3c>span{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border-bottom:3px solid var(--navy);background:linear-gradient(#3E97F2,#9FCBF7)}
+.t3c img{width:100%;height:100%;object-fit:cover}.t3c .bag{width:44%}
+.t3c b{display:grid;place-items:center;min-height:42px;padding:7px 4px 1px;font:700 15px/1.12 var(--fd)}
+.t3c i{padding-bottom:8px;font:600 14px/1.2 var(--fd);color:#0062CC}
+.t3c em{position:absolute;left:5px;top:5px;padding:2px 7px;border:2px solid var(--navy);border-radius:8px;background:var(--gold);font:700 13px/1.25 var(--fb)}
+.t3c.vira{animation:vira .42s cubic-bezier(.34,1.56,.64,1) backwards}@keyframes vira{from{transform:translateY(-70px) rotate(-14deg) scale(.4);opacity:0}}
+.t3.muitos{grid-template-columns:1fr 1fr;max-width:none}
+.muitos .t3c{grid-template-columns:64px 1fr;grid-template-rows:1fr auto auto 1fr;min-height:70px;text-align:left}.muitos .t3c>span{grid-row:1/5;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--navy)}
+.muitos .t3c b{grid-area:2/2;min-height:0;place-items:center start;padding:4px 4px 1px 9px}.muitos .t3c i{grid-area:3/2;padding:0 0 4px 9px}.muitos .t3c em{left:auto;right:-3px;top:-3px;border-radius:0 0 0 8px}
+.t3t{margin:0;padding:12px 0 4px;color:#fff;text-align:center;font:700 20px/1.25 var(--fd)}
+.t3t s{margin-right:4px;font-weight:500;opacity:.85}.t3t small{display:block;margin-top:3px;font:500 15px/1.4 var(--fb)}
+#panel.azul .alt{color:#fff}#panel.azul [data-leva]{background:var(--gold);color:var(--navy)}#panel.azul [data-leva]:hover{background:#FFE08C}
 .empty{color:var(--soft);font:500 17px/1.5 var(--fb);padding:12px 0 18px;margin:0}
 .done{padding:4px 0 20px;display:grid;gap:14px}
 .done .slot{width:min(270px,84%);margin:14px auto -6px}
@@ -328,7 +357,7 @@ textarea.in{min-height:84px;resize:vertical}
 .code{font:500 14px/1.45 ui-monospace,monospace;word-break:break-all;background:#E3F0FE;border-radius:12px;padding:12px;max-height:88px;overflow:auto;user-select:all}
 .qr{width:min(230px,80%);display:block;margin:12px auto 0}
 summary{display:flex;align-items:center;min-height:44px;font:600 16px var(--fd);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-@media (max-width:350px){.nav .btn{padding:0 14px;font-size:16px}.lines li{grid-template-columns:minmax(0,1fr) 108px}.prog{font-size:14px}.hd h2{font-size:23px}.ponto .balao{font-size:14px}}
+@media (max-width:350px){.muitos .t3c{grid-template-columns:46px 1fr}.muitos .t3c b{padding:4px 0 1px 6px;font-size:13.5px}.muitos .t3c i{padding-left:6px}.nav .btn{padding:0 14px;font-size:16px}.lines li{grid-template-columns:minmax(0,1fr) 108px}.prog{font-size:14px}.hd h2{font-size:23px}.ponto .balao{font-size:14px}}
 @media (min-width:760px){#sheet{align-items:center}#panel{border-radius:24px;border-bottom:3px solid var(--navy);max-height:90dvh}}
 </style>
 <div id="sheet" hidden><p class="so-voz" id="voz" role="status"></p><div id="panel" role="dialog" aria-modal="true" aria-labelledby="pt"></div></div>
@@ -2696,6 +2725,14 @@ const ITENS=[
   {id:'morango',foto:'fotos/morango.webp?v=2',cat:'trad',nome:'Morango',preco:5,desc:'O clássico de morango, refrescante e leve.',cor:['#F27C95','#C33A58'],calda:'#E8607D',faz:'classico',fala:'Clássico é clássico.'},
   {id:'batata',cat:'trad',nome:'Batata',preco:5,desc:'Cremoso e diferente de tudo. Vale provar!',nota:'8 g de proteína',cor:['#EED9B8','#C08A55'],calda:'#D9A86C',faz:'muque',fala:'8 g de proteína. Olha o muque!'}
 ];
+// "Escolhe pra mim": as vontades e, em cada uma, os sabores na ordem em que a Nuv sugere. Os três primeiros aparecem desenhados no botão. fundo: a cor atrás deles.
+// Ela sempre completa a promoção do dia. Sabor que acabou ou está fora de época fica de fora sozinho.
+const VONTADES=[
+  {id:'chocolate',nome:'Chocolate',fundo:'gold',fala:'Chocolate é comigo mesma.',sabores:['ovomaltine','ninho-nutella','morango-nutella','ninho-oreo','jack','chocotone']},
+  {id:'fruta',nome:'Frutinha',fundo:'lilac',fala:'Frutinha bem gelada!',sabores:['ninho-geleia','maracuja','morango','morango-nutella']},
+  {id:'crocante',nome:'Crocante',fundo:'cream',fala:'Hoje vai fazer croc!',sabores:['ovomaltine','ninho-oreo','pave','teia']},
+  {id:'surpresa',nome:'Me surpreende',fundo:'purple',segredo:true,fala:'Fecha o olho e confia.',sabores:['pudim','ninho-geleia','ovomaltine','pave','batata','chocotone']}
+];
 // Fotos que aparecem no cartão de cada kit. Kit fora da lista ganha um cartãozinho com o valor.
 const KIT_FOTOS={'caixa-natal':['pave','chocotone','ninho-nutella'],confra:['morango-nutella','maracuja','pudim']};
 /* ---------- utilidades ---------- */
@@ -2932,9 +2969,9 @@ function quantoFalta(c){if(!c.n||promoSemSabor())return'';if(c.promo)return PROM
   if(c.falta>1)return s?`Com mais ${c.falta} (1 de ${s}), chove ${real(PROMO.desc)}.`:`Com mais ${c.falta}, chove ${real(PROMO.desc)} de desconto.`;
   if(c.falta)return s?`Só mais 1, e tem que ser ${s}.`:`Só mais 1 e chove ${real(PROMO.desc)}!`;
   return`Coloca 1 de ${s} que eu chovo!`}
-async function pinga(f,de,primeiro){const v=++vez,vale=()=>v===vez&&!chovendo&&$('#sheet').hidden,cor=caldaDe(f);
+async function pinga(f,de,primeiro,atraso=0){const v=++vez,vale=()=>v===vez&&!chovendo&&$('#sheet').hidden,cor=caldaDe(f);
   const garantido=chovido>0&&calc().promo<=chovido;   // desconto já no bolso: ela come em vez de juntar mais calda
-  guiaVolta.para();guide.veste(null);voando++;
+  guiaVolta.para();guide.veste(null);voando++;if(atraso)await wait(atraso);
   if(!calm&&de){if(!garantido&&!chovendo&&guide.temAcessorio)guide.tiraAcessorio();
     if(!chovendo){guide.cara('surpresa');guide.olha(...de,900)}
     await joga(de,()=>guide.onde(313,garantido?290:142),cor)}
@@ -2943,8 +2980,10 @@ async function pinga(f,de,primeiro){const v=++vez,vale=()=>v===vez&&!chovendo&&$
   guide.frente();if(voando)return;
   const c=calc();if(c.promo>chovido)return chuva();if(!vale())return;
   const falta=quantoFalta(c);guideSay(garantido||!falta?COMENTA(f):c.precisaFalta.length?falta:`${curto(f)}! ${falta}`,garantido?3000:4200);reage(f,'pronta',vale);guiaVolta(1900);
-  if(primeiro&&!store.get('nuv.dicaPedido',false))setTimeout(()=>{if(!vale()||$('#cartbar').hidden)return;store.set('nuv.dicaPedido',true);
-    guideSay('Quando terminar de escolher, toque em Ver pedido.',4200);guide.pose('apontaBaixo');guiaVolta(4000);const b=$('#verPedido .btn');b.classList.add('aponta');setTimeout(()=>b.classList.remove('aponta'),4500)},4300)}
+  if(primeiro)dicaPedido()}
+// uma vez só: onde toca quando terminar
+function dicaPedido(){const v=vez;if(store.get('nuv.dicaPedido',false))return;setTimeout(()=>{if(v!==vez||chovendo||!$('#sheet').hidden||$('#cartbar').hidden)return;store.set('nuv.dicaPedido',true);
+  guideSay('Quando terminar de escolher, toque em Ver pedido.',4200);guide.pose('apontaBaixo');guiaVolta(4000);const b=$('#verPedido .btn');b.classList.add('aponta');setTimeout(()=>b.classList.remove('aponta'),4500)},4300)}
 async function chuva(){const v=++nuvem,vale=()=>v===nuvem,mais=chovido>0,cores=guide.camadas.length?guide.camadas.map(x=>x.cor):ordem.slice(-3).map(id=>caldaDe(itemOf(id)));
   const cai=()=>{const ganho=calc().promo-chovido;if(ganho<=0)return 0;chovido+=ganho;cartUI();$('#cbT').classList.add('agora');track('choveu');return ganho};
   const conta=ganho=>guideSay(mais?`Choveu mais ${real(ganho)}!`:`Choveu ${real(ganho)} de desconto!`,4600,false);
@@ -2961,7 +3000,7 @@ async function chuva(){const v=++nuvem,vale=()=>v===nuvem,mais=chovido>0,cores=g
   chovendo=false;if(calc().promo>chovido)return chuva();   // entrou mais dindin durante a chuva
   if(!ganho)calar();   // tiraram um dindin no meio: a promoção se foi
   if(chovido&&CHAPEU&&!guide.temAcessorio)guide.acessorio(CHAPEU);if(!chovido)arruma();
-  guide.pose(chovido?'joia':'pronta');guide.cara('feliz')}
+  guide.pose(chovido?'joia':'pronta');guide.cara('feliz');dicaPedido()}
 // abriu o pedido no meio da chuva: o desconto já vale
 function paraChuva(){vez++;if(!chovendo)return;nuvem++;chovendo=false;$('#gotas').replaceChildren();guide.pose('joia');guide.cara('feliz')}
 function tira(){vez++;if(chovendo)return;arruma();guide.veste(null);guide.pose(chovido?'joia':'pronta');guide.cara('calma');guide.amassa(.6);guiaVolta(1200)}
@@ -2987,7 +3026,45 @@ $('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(
 $('#kits').addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(b){setKit(b.closest('.kit').dataset.k,+b.dataset.kd);return}const m=e.target.closest('[data-kit]');if(m)openPick(m.dataset.kit)});
 $('#verPedido').onclick=()=>openSheet('itens');
 
-/* ---------- a Nuv escolhe pra você ---------- */
+/* ---------- "Escolhe pra mim": a Nuv monta o pedido ---------- */
+// trio: {fase:'pergunta'|'pensa'|'pronto', vagas, vontade, sabores, resto, fala, pose, cara}
+let trio=null;
+const comMais=sabores=>{const i={...cart.i};for(const f of sabores)i[f.id]=(i[f.id]||0)+1;return calc({i,k:cart.k})};
+function abreTrio(){if(fechado)return nuvEscolhe();
+  if(!menu.some(f=>f.disp)){guideSay('Hoje acabou tudo! Amanhã tem mais.');return}
+  const c=calc();   // pedido vazio: monta a promoção inteira; começado: só o que falta; com desconto: mais um
+  trio={vagas:!c.n?PROMO.min:c.promo||promoSemSabor()?1:Math.max(1,c.falta)};perguntaTrio();openSheet('trio')}
+function perguntaTrio(){const n=calc().n;Object.assign(trio,{fase:'pergunta',fala:n?(trio.vagas>1?`Escolho ${trio.vagas} pra você. Qual é a vontade?`:'Mais um? Qual é a vontade?'):'Qual é a vontade de hoje?',pose:'pensa',cara:'pensando'})}
+function sorteiaTrio(v){const tem=menu.filter(f=>f.disp),precisa=!promoSemSabor()&&PROMO.precisa&&!PROMO.precisa.some(id=>cart.i[id]);
+  const fila=[...new Set([...v.sabores.map(itemOf).filter(f=>f?.disp),...tem])].sort((a,b)=>!!cart.i[a.id]-!!cart.i[b.id]);   // novidade primeiro
+  const solto=f=>v.sabores.includes(f.id)&&!cart.i[f.id];for(let i=0;i<fila.length-1;i++)if(solto(fila[i])&&solto(fila[i+1])&&Math.random()<.5)[fila[i],fila[i+1]]=[fila[i+1],fila[i]];
+  const dia=precisa&&tem.find(f=>PROMO.precisa.includes(f.id));if(dia){fila.splice(fila.indexOf(dia),1);fila.unshift(dia)}
+  const sabores=fila.splice(0,trio.vagas);for(let i=0;sabores.length<trio.vagas;i++)sabores.push(sabores[i]);
+  Object.assign(trio,{vontade:v,sabores,resto:fila})}
+async function montaTrio(v){const t=trio;sorteiaTrio(v);Object.assign(t,{fase:'pensa',fala:'Hmm, deixa comigo…',pose:'pronta',cara:'dorme'});renderStep();cNuv.chacoalha(.7);
+  await wait(calm?250:760);if(trio!==t||view!=='trio')return;
+  Object.assign(t,{fase:'pronto',fala:v.fala,pose:'joia',cara:'risada'});renderStep();cNuv.pula(50);cNuv.brilha(5)}
+const cartaTrio=(f,i,atraso)=>`<button class="t3c vira" type="button" data-troca="${i}" style="animation-delay:${atraso}ms" aria-label="Trocar ${esc(f.nome)} por outro sabor"><span>${art(f)}</span>${daPromo(f)?'<em>Do dia</em>':''}<b>${esc(curto(f))}</b><i>${brl(f.preco)}</i></button>`;
+function contaTrio(){const n=trio.sabores.length,c=calc(),com=comMais(trio.sabores),ganho=com.promo-c.promo,soma=trio.sabores.reduce((a,f)=>a+f.preco,0);
+  const nota=ganho>0?(c.n?`Com ${n>1?'eles':'ele'}, chove ${real(ganho)} de desconto.`:`Já com ${real(ganho)} de desconto: ${PROMO.nome}.`):com.precisaFalta.length&&!com.falta?`Sem ${curto(itemOf(com.precisaFalta[0]))}, o desconto de hoje não entra.`:'';
+  return`${ganho>0?`<s>${brl(soma)}</s> `:''}${brl(soma-ganho)}${n>1?[' os dois',' os três',' os quatro'][n-2]||` os ${n}`:''}${nota?`<small>${esc(nota)}</small>`:''}`}
+function telaTrio(){const t=trio,topo=HD('Escolhe pra mim','','grande'),P=$('#panel');
+  if(t.fase==='pergunta'){const ops=VONTADES.map(v=>({v,l:v.sabores.map(itemOf).filter(f=>f?.disp)})).filter(o=>o.l.length);
+    P.innerHTML=topo+`<div class="t3v">${ops.map(({v,l})=>`<button type="button" data-vontade="${v.id}"><i style="background:var(--${v.fundo})" aria-hidden="true">${[l[1],l[0],l[2]].map(f=>f?bag(f):'').join('')}${v.segredo?'<u>?</u>':''}</i><span>${esc(v.nome)}</span></button>`).join('')}</div>`;return}
+  if(t.fase==='pensa'){P.innerHTML=topo+'<div style="height:290px"></div>';return}
+  const n=t.sabores.length,mais=PROMO.escala&&n<6&&t.resto.length>0&&comMais(t.sabores).promo>calc().promo;
+  P.innerHTML=topo+`<div class="t3${n>3?' muitos':''}" style="--n:${n}">${t.sabores.map((f,i)=>cartaTrio(f,i,t.parado?0:i*130)).join('')}</div><p class="t3t" id="contaTrio">${contaTrio()}</p>
+    ${mais?`<button class="alt" data-maisum>Com mais 1, chove mais ${real(1)}</button>`:''}
+    <div class="nav"><button class="btn claro" data-outra>Outra vontade</button><button class="btn" data-leva>${n>1?`Levar os ${n}`:'Levar este'}</button></div>`}
+// tocar num sabor troca por outro da fila; o que sai vai pro fim dela
+function trocaTrio(b){const i=+b.dataset.troca,sai=trio.sabores[i],entra=trio.resto.shift();if(!entra)return;trio.resto.push(sai);trio.sabores[i]=entra;
+  const d=document.createElement('div');d.innerHTML=cartaTrio(entra,i,0);const novo=d.firstChild;b.replaceWith(novo);novo.focus({preventScroll:true});$('#contaTrio').innerHTML=contaTrio();
+  Object.assign(trio,{fala:`Entra ${curto(entra)}!`,pose:'pronta',cara:'esperta'});guiar()}
+function levaTrio(){const de=[...document.querySelectorAll('#panel .t3c')].map(center),sabores=trio.sabores;track('trio',trio.vontade.id);closeSheet();
+  for(const f of sabores){cart.i[f.id]=(cart.i[f.id]||0)+1;ordem.push(f.id);track('adicionou',f.id);const el=document.querySelector(`.item[data-id="${CSS.escape(f.id)}"] .ctl`);if(el)el.innerHTML=ctl(f)}
+  persist();cartUI();guideSay(sabores.length>1?'Lá vão eles!':`Lá vai ${curto(sabores[0])}!`,1500,false);(calm?sabores.slice(-1):sabores).forEach((f,i)=>pinga(f,de[i],false,i*260))}
+
+/* ---------- férias: ela só indica um sabor ---------- */
 async function nuvEscolhe(){const ok=menu.filter(f=>f.disp&&!cart.i[f.id]);if(!ok.length){guideSay('Você já escolheu de tudo! Adoro.');return}
   const promoF=ok.filter(f=>PROMO.precisa?.includes(f.id)),f=promoF.length&&Math.random()<.5?promoF[0]:pick(ok);
   if(scrollY<innerHeight/2){hero.pose('pensa');hero.cara('pensando');heroSay('Deixa comigo… hmm…',0);await wait(calm?0:900);heroVolta(1200)}
@@ -2995,9 +3072,9 @@ async function nuvEscolhe(){const ok=menu.filter(f=>f.disp&&!cart.i[f.id]);if(!o
   el.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
   el.querySelector('.ctl button')?.focus({preventScroll:true});
   await wait(calm?0:700);guideSay(`Hoje eu iria de ${f.nome}!${!fechado&&PROMO.precisa?.includes(f.id)?' E ainda é o sabor da promoção.':''}`,5000);guide.pose('segura');guide.sabor(f.cor,0);guide.cara('esperta');guiaVolta(4400)}
-$('#pickForMe').onclick=nuvEscolhe;
-$('#assBarra').onclick=()=>{guide.amassa();nuvEscolhe()};
-$('#ajuda').onclick=()=>{calar();nuvEscolhe()};
+$('#pickForMe').onclick=abreTrio;
+$('#assBarra').onclick=abreTrio;
+$('#ajuda').onclick=()=>{calar();abreTrio()};
 
 /* ---------- folha do pedido em 3 passos ---------- */
 let view='itens',dicas=store.get('nuv.coach',true),voltarFoco=null;
@@ -3019,7 +3096,7 @@ addEventListener('keydown',e=>{if($('#sheet').hidden)return;if(e.key==='Escape')
   if(a===fim||(e.shiftKey&&a===$('#pt'))||!$('#panel').contains(a)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus()}});
 const STEPS=['itens','entrega','pagamento'];
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
-const HD=(t,step)=>`<div class="hd"><div class="r1"><h2 id="pt" tabindex="-1">${t}</h2>${step?`<button class="dicas" data-coach>${dicas?'Desligar dicas':'Ligar dicas'}</button>`:''}<button class="x" aria-label="Fechar">${X}</button></div>${step?`<div class="prog">${['Pedido','Entrega','Pagamento'].map((s,i)=>`<span class="${i<=STEPS.indexOf(step)?'on':''}"${i===STEPS.indexOf(step)?' aria-current="step"':''}>${s}</span>`).join('')}</div>`:''}</div>${step==='entrega'?'':'<div class="fala" data-ponto="topo"></div>'}`;
+const HD=(t,step,fala='')=>`<div class="hd"><div class="r1"><h2 id="pt" tabindex="-1">${t}</h2>${step?`<button class="dicas" data-coach>${dicas?'Desligar dicas':'Ligar dicas'}</button>`:''}<button class="x" aria-label="Fechar">${X}</button></div>${step?`<div class="prog">${['Pedido','Entrega','Pagamento'].map((s,i)=>`<span class="${i<=STEPS.indexOf(step)?'on':''}"${i===STEPS.indexOf(step)?' aria-current="step"':''}>${s}</span>`).join('')}</div>`:''}</div>${step==='entrega'?'':`<div class="fala ${fala}" data-ponto="topo"></div>`}`;
 const saborTxt=sab=>Object.entries(sab).map(([id,q])=>`${q} ${itemOf(id)?.nome||ITENS.find(f=>f.id===id)?.nome||id}`).join(', ');
 const SUM=c=>`<div class="sum" id="resumo"><div><span>Subtotal</span><span>${brl(c.sub)}</span></div>${c.promo?`<div class="d"><span>${esc(PROMO.nome)}</span><span>−${brl(c.promo)}</span></div>`:''}${c.cup?`<div class="d"><span>Cupom ${esc(cupom)}</span><span>−${brl(c.cup)}</span></div>`:''}<div class="tt"><span>Total</span><span>${brl(c.total)}${cli.entrega==='fora'&&view!=='itens'?'<small>mais a taxa de entrega</small>':''}</span></div></div>`;
 // Com "guiado", sobra lugar na linha do nome do campo pra Nuv parar ali.
@@ -3033,6 +3110,8 @@ function renderStep(){const a=document.activeElement,dentro=a&&$('#panel').conta
   if(sel){const b=$('#panel '+sel);(b&&!b.disabled?b:b?.closest('.stp').querySelector('button:not(:disabled)')||$('#pt')).focus({preventScroll:true})}
   else if(dentro&&!document.contains(a))$('#pt').focus({preventScroll:true})}
 function desenharPasso(){const c=calc(),P=$('#panel');
+  P.classList.toggle('azul',view==='trio');
+  if(view==='trio')return telaTrio();
   if(view==='pick')return renderPick();
   if(!(c.n+c.nk)){P.innerHTML=HD('Seu pedido')+`<p class="empty">Seu pedido está vazio. Toque em Adicionar nos sabores que quiser.</p><div class="nav one"><button class="btn" data-close>Ver os sabores</button></div>`;return}
   if(view==='itens'){
@@ -3089,6 +3168,11 @@ $('#panel').addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');if(go){if(view==='entrega'&&go.dataset.go==='pagamento'&&!validaEntrega())return;view=go.dataset.go;renderStep();$('#panel').scrollTop=0;$('#pt').focus({preventScroll:true});return}
   const dc=e.target.closest('[data-coach]');if(dc){dicas=!dicas;store.set('nuv.coach',dicas);dc.textContent=dicas?'Desligar dicas':'Ligar dicas';guiar();return}
   if(e.target.closest('.coach .ass')){cNuv.brilha(5);cNuv.gelatina(1.2);return}
+  const vo=e.target.closest('[data-vontade]');if(vo){montaTrio(VONTADES.find(v=>v.id===vo.dataset.vontade));return}
+  const tr=e.target.closest('[data-troca]');if(tr){trocaTrio(tr);return}
+  if(e.target.closest('[data-maisum]')){trio.sabores.push(trio.resto.shift());Object.assign(trio,{parado:true,fala:'Mais um, mais desconto!',cara:'estrelas'});renderStep();return}
+  if(e.target.closest('[data-outra]')){trio.parado=false;perguntaTrio();renderStep();return}
+  if(e.target.closest('[data-leva]')){levaTrio();return}
   if(e.target.closest('[data-close]')){closeSheet();$('#sabores').scrollIntoView({behavior:calm?'auto':'smooth'});return}
   const ad=e.target.closest('[data-add]');if(ad){const tinha=calc().promo;setQ(ad.dataset.add,1);if(calc().promo>tinha)chuvaNaFolha();return}
   const p=e.target.closest('[data-p]');if(p){const id=p.closest('li').dataset.id;pick_.sab[id]=Math.max(0,(pick_.sab[id]||0)+ +p.dataset.p);if(!pick_.sab[id])delete pick_.sab[id];renderStep();return}
@@ -3115,6 +3199,7 @@ $('#panel').addEventListener('change',()=>{clearTimeout(guiaT);guiar()});
 const coach=document.createElement('div');coach.className='coach';coach.innerHTML='<span class="ass" aria-hidden="true"></span><p class="balao"></p>';
 const cNuv=nuvEm(coach.firstChild,{quadro:'perto',pose:'pronta'});
 function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,sempre});
+  if(view==='trio')return{...topo(trio.fala,false,true),pose:trio.pose,cara:trio.cara};
   if(view==='pick'){const Q=kitOf(pick_.id).escolha.qtd,f=Q-pickN();return f?topo(f===Q?`Escolha ${Q} dindins. Pode repetir sabor!`:f>1?`Faltam ${f}. Pode repetir sabor!`:'Só mais 1!'):topo('Fechou! Pode colocar no pedido.',true)}
   if(!(c.n+c.nk))return topo('Tá vazio aqui. Bora escolher?');
   if(view==='itens')return c.promo?topo(`Seu desconto de ${brl(c.promo)} já entrou!`,true,true):topo('Confere se está tudo certo.');
@@ -3129,14 +3214,14 @@ function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,s
 async function chuvaNaFolha(){track('choveu');const linha=$('#resumo .d');if(calm||!linha||!coach.isConnected)return;cNuv.vai({y:-26});await chove(cNuv,()=>linha,ordem.slice(-3).map(id=>caldaDe(itemOf(id))),22,()=>linha.isConnected);cNuv.vai({y:0})}
 function guiar(){document.querySelectorAll('.vez').forEach(e=>e.classList.remove('vez'));
   if($('#sheet').hidden||view==='ok')return coach.remove();
-  const{t,onde,festa,vez,sempre}=proximo();if(!dicas&&!sempre)return coach.remove();
+  const{t,onde,festa,vez,sempre,pose,cara}=proximo();if(!dicas&&!sempre)return coach.remove();
   const slot=$(`#panel [data-ponto="${onde}"]`),b=coach.lastChild;if(!slot)return coach.remove();
   const mudou=b.textContent!==t,mudouLugar=coach.parentNode!==slot,de=coach.isConnected&&mudouLugar&&cNuv.svg.getBoundingClientRect();
   if(mudouLugar){slot.append(coach);
     if(de&&!calm){const pa=cNuv.svg.getBoundingClientRect(),x=de.left-pa.left,y=de.top-pa.top;coach.firstChild.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${x/2}px,${y/2-34}px)`},{transform:'none'}],{duration:420,easing:'ease-in-out'})}}
   if(vez)$('#f-'+vez)?.classList.add('vez');
-  if(mudou){balao(b,t);$('#voz').textContent=t;cNuv.pose(vez?'apontaBaixo':festa?'joia':'pronta');cNuv.cara(festa?'risada':'feliz');cNuv.fala(t,Math.min(1400,t.length*45));
-    if(festa){cNuv.pula(50);cNuv.brilha(6)}else if(vez)cNuv.amassa(.6)}
+  if(mudou){balao(b,t);$('#voz').textContent=t;cNuv.pose(pose||(vez?'apontaBaixo':festa?'joia':'pronta'));cNuv.cara(cara||(festa?'risada':'feliz'));cNuv.fala(t,Math.min(1400,t.length*45));
+    if(festa){cNuv.pula(50);cNuv.brilha(6)}else if(vez||view==='trio')cNuv.amassa(.6)}
   // campo estreito: se o balão fosse encostar no nome do campo, fica só a Nuv
   b.classList.toggle('mudo',slot.className==='ponto'&&slot.clientWidth<b.offsetWidth+coach.firstChild.offsetWidth+13)}
 
@@ -3188,7 +3273,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
 {let ly=scrollY,lt=performance.now(),sw;addEventListener('scroll',()=>{const now=performance.now(),v=(scrollY-ly)/Math.max(16,now-lt);ly=scrollY;lt=now;
   if(calm)return;const g=guideSlot;g.style.transform=`rotate(${Math.max(-18,Math.min(18,v*14))}deg)`;g.style.transition='transform .25s';clearTimeout(sw);sw=setTimeout(()=>g.style.transform='',180)},{passive:true})}
 // parada há um tempo? a Nuv aparece com uma dica (uma vez)
-{let idle,shown=false;const IDEIAS=()=>[...(promoSemSabor()?[]:[`Hoje é ${PROMO.nome}! ${PROMO.regra}`]),'Psiu! Em dúvida? Toca em mim que eu escolho um sabor pra você.','Toca na foto de um sabor que eu te conto dele.'];
+{let idle,shown=false;const IDEIAS=()=>[...(promoSemSabor()?[]:[`Hoje é ${PROMO.nome}! ${PROMO.regra}`]),'Psiu! Em dúvida? Toca em mim que eu escolho pra você.','Toca na foto de um sabor que eu te conto dele.'];
   const arm=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(shown||!$('#sheet').hidden||fechado||scrollY<200)return arm();shown=true;guideSay(pick(IDEIAS()),6000);guide.pose('aceno');guide.acena(3);guiaVolta(2600);
     const add=[...document.querySelectorAll('.item .add')].find(b=>{const r=b.getBoundingClientRect();return r.top>80&&r.bottom<innerHeight-130});if(add&&!calc().n){add.classList.add('aponta');setTimeout(()=>add.classList.remove('aponta'),5000)}},16000)};
   ['pointerdown','scroll','keydown'].forEach(k=>addEventListener(k,arm,{passive:true}));arm()}
