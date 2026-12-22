@@ -11,8 +11,7 @@ Site estático: os arquivos ficam em `public/` (o `index.html` é o site inteiro
 - `FERIAS`: período com aviso de férias, sem pedidos.
 - `CUPONS`: cupons de desconto (vazio esconde o campo).
 - `ITENS`: sabores, descrição, preço e `foto` (ex.: `fotos/pudim.jpg`, arquivo em `public/fotos/`).
-- `DESTAQUE`: o sabor com foto grande em cada categoria. No dia de promoção com sabor, ele passa na frente.
-- `FOTO_GRANDE`: sabores que têm também `fotos/<nome>-g.webp` (960 px). `KIT_FOTOS`: fotos no cartão de cada kit.
+- `KIT_FOTOS`: fotos no cartão de cada kit.
 - `PAINEL`: endereço do painel interno, para estoque e preço ao vivo.
 
 ## Cloudflare
