@@ -239,14 +239,16 @@ footer p{flex-basis:100%;margin:4px 0 0;max-width:60ch}
 #assBarra{position:absolute;left:7px;bottom:3px;width:124px;z-index:1}
 .verp{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;width:100%;padding:11px 18px calc(15px + env(safe-area-inset-bottom));text-align:left}
 body:has(#sheet:not([hidden])) #cartbar{visibility:hidden}
-#cbT small{display:block;font:500 14px/1.3 var(--fb)}#cbT b{font:700 23px/1.1 var(--fd)}
+#cbT small{display:block;font:500 14px/1.3 var(--fb);white-space:nowrap}#cbT s{margin-left:7px;color:var(--lilac)}#cbT b{display:inline-block;font:700 23px/1.1 var(--fd)}
+#cbT.choveu b{color:var(--gold)!important}#cbT.agora b{animation:brotar .4s cubic-bezier(.3,1.9,.5,1)}
+#gotas{position:fixed;inset:0;width:100%;height:100%;z-index:61;pointer-events:none}
 #cartbar .btn{min-height:50px;box-shadow:none;border-color:var(--cream)}
 #cartbar .btn.aponta{box-shadow:0 0 0 4px var(--gold)}
 #cartbar :focus-visible{outline-color:var(--gold);outline-offset:-4px}#assBarra:focus-visible{outline-color:var(--navy)}
 .add.aponta{box-shadow:0 0 0 5px var(--gold)}
 /* antes de ter pedido, ela aparece no canto só quando tem algo a dizer */
 #ajuda{position:fixed;z-index:39;left:10px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:10px;padding:0;text-align:left;max-width:min(370px,calc(100% - 20px));animation:brotar .28s cubic-bezier(.3,1.6,.5,1)}
-#assAjuda{width:122px;flex:none}#ajuda .balao{margin-bottom:30px;box-shadow:3px 3px 0 var(--navy)}
+#assAjuda{width:122px;flex:none;transition:width .2s}#ajuda.prova #assAjuda{width:158px}#ajuda .balao{margin-bottom:30px;box-shadow:3px 3px 0 var(--navy)}
 #ajuda .balao::after,.fala .balao::after{left:-9px;bottom:15px;border-width:0 0 2.5px 2.5px}
 .fly{position:fixed;z-index:60;left:0;top:0;width:76px;height:76px;pointer-events:none;display:grid;place-items:center}
 .fly img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:3px solid var(--navy)}.fly .bag{width:40px}
@@ -254,9 +256,10 @@ body:has(#sheet:not([hidden])) #cartbar{visibility:hidden}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:760px){#cartbar{left:50%;right:auto;width:560px;margin-left:-280px;bottom:20px;border-radius:22px}#ajuda{left:28px;bottom:24px}}
 </style>
-<button id="ajuda" type="button" hidden aria-label="Nuv: toque pra ela escolher um sabor"><span class="ass" id="assAjuda"></span><span class="balao" id="ajudaTxt"></span></button>
-<div id="cartbar" hidden><div class="faixa"><button class="ass" id="assBarra" type="button" aria-label="Nuv: toque pra ela sugerir um sabor"><span id="guideSlot" style="display:block"></span></button><p id="cbH"></p></div><button class="verp" id="verPedido" type="button"><span id="cbT"></span><span class="btn">Ver pedido</span></button></div>
+<button id="ajuda" type="button" hidden aria-label="Nuv: toque pra ela escolher pra você"><span class="ass" id="assAjuda"></span><span class="balao" id="ajudaTxt"></span></button>
+<div id="cartbar" hidden><div class="faixa"><button class="ass" id="assBarra" type="button" aria-label="Nuv: toque pra ela escolher pra você"><span id="guideSlot" style="display:block"></span></button><p id="cbH"></p></div><button class="verp" id="verPedido" type="button"><span id="cbT"></span><span class="btn">Ver pedido</span></button></div>
 <p class="so-voz" id="vozLoja" role="status"></p>
+<svg id="gotas" aria-hidden="true"></svg>
 <div id="toast" role="status"></div>
 
 <style>
@@ -2676,21 +2679,22 @@ const CATS=[
 ];
 // foto: arquivo na pasta fotos/ (ex.: 'fotos/pudim.webp?v=2'), com o dindin inteiro e no meio. Ao trocar uma foto, aumente o número do v=.
 // Sem foto, aparece o desenho do dindin. O Chocotone está assim até ter uma foto no padrão das outras.
-// fala: o que a Nuv diz quando o sabor entra no pedido.
+// fala: o que a Nuv diz quando prova. faz: como ela reage (lista FAZ, mais abaixo). calda: a cor que escorre na cabeça dela.
+// curto: nome menor, pra caber na barra do pedido.
 const ITENS=[
-  {id:'chocotone',cat:'natal',nome:'Chocotone',preco:10,desc:'O gostinho do chocotone da ceia num creme gelado e aveludado.',cor:['#EBD3A6','#4A2C1D'],fala:'Chocotone! Natal em forma de dindin.'},
-  {id:'pave',foto:'fotos/pave.webp?v=2',cat:'natal',nome:'Pavê da Vovó',preco:10,desc:'Creme com biscoito, igualzinho ao pavê da vó, só que gelado.',cor:['#F5E3B8','#8A5A33'],fala:'Pavê da Vovó... ou pavê de comer? Hihi.'},
-  {id:'jack',cat:'halloween',nome:"Jack-O'-Nutella",preco:8,desc:'Especial de Halloween com Nutella.',cor:['#F6A04D','#5B3222']},
-  {id:'teia',cat:'halloween',nome:'Teia de Paçoquita',preco:8,desc:'Cremoso de paçoca, com teia por cima.',cor:['#DDB57F','#2A2430']},
-  {id:'morango-nutella',foto:'fotos/morango-nutella.webp?v=2',cat:'premium',nome:'Morango c/ Nutella',preco:8,desc:'Morango cremoso com Nutella de verdade. O mais caprichado da casa.',cor:['#F28AA6','#5B3222'],fala:'Morango com Nutella? Você tem bom gosto!'},
-  {id:'ninho-nutella',foto:'fotos/ninho-nutella.webp?v=2',cat:'premium',nome:'Ninho c/ Nutella',preco:7,desc:'Creme de Ninho aveludado com Nutella. Combinação que não tem erro.',cor:['#F7ECD6','#5B3222'],fala:'Ninho com Nutella não tem erro!'},
-  {id:'ninho-geleia',foto:'fotos/ninho-geleia.webp?v=2',cat:'premium',nome:'Ninho c/ Geleia de Morango',preco:7,desc:'Creme de Ninho com geleia de morango, docinho e azedinho na medida.',cor:['#F7ECD6','#D94A5C']},
-  {id:'pudim',foto:'fotos/pudim.webp?v=2',cat:'premium',nome:'Pudim',preco:7,desc:'Gostinho de pudim de leite com calda de caramelo, cremoso do começo ao fim.',cor:['#F3C96E','#A85A22'],fala:'Pudim! Cremoso que só.'},
-  {id:'ninho-oreo',foto:'fotos/ninho-oreo.webp?v=2',cat:'galera',nome:'Ninho c/ Oreo',preco:6,desc:'Creme de Ninho com pedaços de Oreo em cada mordida.',cor:['#F7F2EA','#2A2430']},
-  {id:'ovomaltine',foto:'fotos/ovomaltine.webp?v=2',cat:'galera',nome:'Ovomaltine',preco:6,desc:'Creme gelado com Ovomaltine crocante.',cor:['#C99A6B','#5E3B1E'],fala:'Crocante por fora... ops, por dentro!'},
-  {id:'maracuja',foto:'fotos/maracuja.webp?v=2',cat:'galera',nome:'Mousse de Maracujá',preco:6,desc:'Mousse azedinha e leve, perfeita pro calor de Fortaleza.',cor:['#F6D84E','#4A3312'],fala:'Maracujá: leve e refrescante!'},
-  {id:'morango',foto:'fotos/morango.webp?v=2',cat:'trad',nome:'Morango',preco:5,desc:'O clássico de morango, refrescante e leve.',cor:['#F27C95','#C33A58']},
-  {id:'batata',cat:'trad',nome:'Batata',preco:5,desc:'Cremoso e diferente de tudo. Vale provar!',nota:'8 g de proteína',cor:['#EED9B8','#C08A55'],fala:'Esse tem 8 g de proteína, sabia?'}
+  {id:'chocotone',cat:'natal',nome:'Chocotone',preco:10,desc:'O gostinho do chocotone da ceia num creme gelado e aveludado.',cor:['#EBD3A6','#4A2C1D'],calda:'#8A5230',faz:'natal',fala:'Já é Natal aqui dentro!'},
+  {id:'pave',foto:'fotos/pave.webp?v=2',cat:'natal',nome:'Pavê da Vovó',preco:10,desc:'Creme com biscoito, igualzinho ao pavê da vó, só que gelado.',cor:['#F5E3B8','#8A5A33'],calda:'#B98248',faz:'vovo',fala:'É pavê ou pra comer?'},
+  {id:'jack',cat:'halloween',nome:"Jack-O'-Nutella",preco:8,desc:'Especial de Halloween com Nutella.',cor:['#F6A04D','#5B3222'],calda:'#5B3222',faz:'susto',fala:'Buuu! Te assustei?'},
+  {id:'teia',cat:'halloween',nome:'Teia de Paçoquita',preco:8,desc:'Cremoso de paçoca, com teia por cima.',cor:['#DDB57F','#2A2430'],calda:'#C08A55',faz:'teia',fala:'Ih, grudei na teia!'},
+  {id:'morango-nutella',foto:'fotos/morango-nutella.webp?v=2',cat:'premium',nome:'Morango c/ Nutella',preco:8,desc:'Morango cremoso com Nutella de verdade. O mais caprichado da casa.',cor:['#F28AA6','#5B3222'],calda:'#F28AA6',faz:'paixao',fala:'Morango com Nutella? Me apaixonei.'},
+  {id:'ninho-nutella',foto:'fotos/ninho-nutella.webp?v=2',cat:'premium',nome:'Ninho c/ Nutella',preco:7,desc:'Creme de Ninho aveludado com Nutella. Combinação que não tem erro.',cor:['#F7ECD6','#5B3222'],calda:'#7A4530',faz:'lambe',fala:'Lambi até a embalagem.'},
+  {id:'ninho-geleia',foto:'fotos/ninho-geleia.webp?v=2',cat:'premium',nome:'Ninho c/ Geleia de Morango',preco:7,desc:'Creme de Ninho com geleia de morango, docinho e azedinho na medida.',cor:['#F7ECD6','#D94A5C'],curto:'Ninho c/ Geleia',calda:'#D94A5C',faz:'danca',fala:'Docinho e azedinho. Dá vontade de dançar!'},
+  {id:'pudim',foto:'fotos/pudim.webp?v=2',cat:'premium',nome:'Pudim',preco:7,desc:'Gostinho de pudim de leite com calda de caramelo, cremoso do começo ao fim.',cor:['#F3C96E','#A85A22'],calda:'#D08A2E',faz:'treme',fala:'Tremi igual pudim!'},
+  {id:'ninho-oreo',foto:'fotos/ninho-oreo.webp?v=2',cat:'galera',nome:'Ninho c/ Oreo',preco:6,desc:'Creme de Ninho com pedaços de Oreo em cada mordida.',cor:['#F7F2EA','#2A2430'],calda:'#5A5263',faz:'bigode',fala:'Ficou leite no meu bigode?'},
+  {id:'ovomaltine',foto:'fotos/ovomaltine.webp?v=2',cat:'galera',nome:'Ovomaltine',preco:6,desc:'Creme gelado com Ovomaltine crocante.',cor:['#C99A6B','#5E3B1E'],calda:'#7A4B28',faz:'croc',fala:'Croc, croc, croc!'},
+  {id:'maracuja',foto:'fotos/maracuja.webp?v=2',cat:'galera',nome:'Mousse de Maracujá',preco:6,desc:'Mousse azedinha e leve, perfeita pro calor de Fortaleza.',cor:['#F6D84E','#4A3312'],curto:'Maracujá',calda:'#F6D84E',faz:'azeda',fala:'Uiii, azedinho! E agora… deu um soninho.'},
+  {id:'morango',foto:'fotos/morango.webp?v=2',cat:'trad',nome:'Morango',preco:5,desc:'O clássico de morango, refrescante e leve.',cor:['#F27C95','#C33A58'],calda:'#E8607D',faz:'classico',fala:'Clássico é clássico.'},
+  {id:'batata',cat:'trad',nome:'Batata',preco:5,desc:'Cremoso e diferente de tudo. Vale provar!',nota:'8 g de proteína',cor:['#EED9B8','#C08A55'],calda:'#D9A86C',faz:'muque',fala:'8 g de proteína. Olha o muque!'}
 ];
 // Fotos que aparecem no cartão de cada kit. Kit fora da lista ganha um cartãozinho com o valor.
 const KIT_FOTOS={'caixa-natal':['pave','chocotone','ninho-nutella'],confra:['morango-nutella','maracuja','pudim']};
@@ -2726,7 +2730,7 @@ $('.arte').classList.toggle('sem',!CHAPEU);
 function balao(el,t){if(el.textContent===t)return;el.textContent=t;el.classList.remove('novo');void el.offsetWidth;el.classList.add('novo')}
 // volta pro jeito de descanso depois de uma gracinha
 const descanso=(n,pose)=>{let t;return Object.assign((ms=2200)=>{clearTimeout(t);t=setTimeout(()=>{n.veste(null);n.pose(pose());n.cara('feliz')},ms)},{para:()=>clearTimeout(t)})};
-const heroVolta=descanso(hero,()=>'oficial'),guiaVolta=descanso(guide,()=>'pronta');
+const heroVolta=descanso(hero,()=>'oficial'),guiaVolta=descanso(guide,()=>chovido?'joia':'pronta');
 function heroSay(t,boca=1500){balao($('#hbub'),t);if(boca)hero.fala(t,boca)}
 const HR=new Date().getHours(),SAUDA=HR<12?'Bom dia!':HR<18?'Boa tarde!':'Boa noite!';
 const OLA=TEMA==='natal'?`${SAUDA} Feliz Natal! Já escolheu seu dindin?`:`${SAUDA} Bateu vontade de um docinho gelado?`;
@@ -2775,6 +2779,7 @@ if(fechado){cart.i={};cart.k=[]}
 let cupom=null;
 const itemOf=id=>menu.find(f=>f.id===id),kitOf=id=>KITS.find(k=>k.id===id);
 const persist=()=>store.set('nuv.pedido',{t:Date.now(),i:cart.i,k:cart.k});
+const curto=f=>f.curto||f.nome,real=v=>brl(v).replace(',00','');
 // o sabor que a promoção de hoje pede acabou? então ninguém promete o desconto
 const promoSemSabor=()=>!!PROMO.precisa&&!PROMO.precisa.some(id=>itemOf(id)?.disp);
 
@@ -2826,13 +2831,13 @@ async function syncPainel(){if(!PAINEL.url||!PAINEL.chave)return;
       return{...(base||{cor:['#F7ECD6','#8A5A33'],desc:''}),id:base?base.id:'p-'+row.id,cat,nome:base?base.nome:row.name,preco:Number(row.price)||0,disp:!!row.available}})
       .filter(f=>{const c=CATS.find(k=>k.id===f.cat);return!c||!c.tema||c.tema===TEMA});
     for(const id in cart.i)if(!menu.some(f=>f.id===id&&f.disp))delete cart.i[id];
-    $('#live').hidden=false;renderTicket();renderAll();cartUI();if(!$('#sheet').hidden&&view==='itens')renderStep()}catch(e){}}
+    $('#live').hidden=false;renderTicket();renderAll();cartUI();if(!chovendo)arruma();if(!$('#sheet').hidden&&view==='itens')renderStep()}catch(e){}}
 
 /* ---------- contas ---------- */
-function calc(){let subI=0,n=0,subK=0,nk=0;
-  for(const[id,q]of Object.entries(cart.i)){const f=itemOf(id);if(!f){delete cart.i[id];continue}subI+=f.preco*q;n+=q}
-  cart.k=cart.k.filter(x=>kitsAtivos().some(k=>k.id===x.id));for(const x of cart.k){subK+=kitOf(x.id).preco*x.q;nk+=x.q}
-  const p=PROMO,temSabor=!p.precisa||p.precisa.some(id=>cart.i[id]);let promo=0;
+function calc(ped=cart){let subI=0,n=0,subK=0,nk=0;
+  for(const[id,q]of Object.entries(ped.i)){const f=itemOf(id);if(!f){delete ped.i[id];continue}subI+=f.preco*q;n+=q}
+  ped.k=ped.k.filter(x=>kitsAtivos().some(k=>k.id===x.id));for(const x of ped.k){subK+=kitOf(x.id).preco*x.q;nk+=x.q}
+  const p=PROMO,temSabor=!p.precisa||p.precisa.some(id=>ped.i[id]);let promo=0;
   if(!fechado&&n>=p.min&&temSabor)promo=p.escala?p.desc+(n-p.min):p.desc;
   promo=Math.min(promo,subI);
   let cup=0;if(cupom){const c=CUPONS[cupom],base=subI+subK-promo;if(c&&(!c.minimo||base>=c.minimo))cup=c.tipo==='%'?Math.round(base*c.valor)/100:c.valor;cup=Math.min(cup,base)}
@@ -2849,42 +2854,134 @@ function calc(){let subI=0,n=0,subK=0,nk=0;
 /* ---------- a fala da Nuv na página ---------- */
 // Com pedido, ela fala na faixa da barra. Sem pedido, aparece no canto só enquanto fala.
 let falando='',falaT;
-function guideSay(t,ms=3600){clearTimeout(falaT);falando=t;const c=calc();$('#vozLoja').textContent=t;
+function guideSay(t,ms=3600,boca=true){clearTimeout(falaT);falando=t;const c=calc();$('#vozLoja').textContent=t;
   if(c.n+c.nk&&!fechado){$('#assBarra').append(guideSlot);$('#cbH').textContent=t}
   else{$('#assAjuda').append(guideSlot);$('#ajuda').hidden=false;balao($('#ajudaTxt'),t)}
-  guide.fala(t,Math.min(1500,ms-400));falaT=setTimeout(calar,ms)}
-function calar(){clearTimeout(falaT);falando='';$('#ajuda').hidden=true;cartUI()}
-function cartUI(){const c=calc(),n=c.n+c.nk,b=$('#cartbar');b.hidden=!n||fechado;
+  if(boca)guide.fala(t,Math.min(1500,ms-400));falaT=setTimeout(calar,ms)}
+function calar(){clearTimeout(falaT);falando='';$('#ajuda').hidden=true;$('#ajuda').classList.remove('prova');cartUI()}
+// O desconto só aparece na barra depois que ela chove. Com a folha aberta ele já conta, e se o pedido perde a promoção o valor volta na hora.
+let chovido=0;
+// calada: vem uma fala dela em seguida, então o texto da faixa espera
+function cartUI(calada){const c=calc(),n=c.n+c.nk,b=$('#cartbar');b.hidden=!n||fechado;
+  chovido=$('#sheet').hidden?Math.min(chovido,c.promo):c.promo;const vemAi=c.promo-chovido,tot=$('#cbT');
   if(!b.hidden){$('#ajuda').hidden=true;$('#assBarra').append(guideSlot)}
   document.querySelectorAll('.item').forEach(e=>e.classList.toggle('tem',!!cart.i[e.dataset.id]));
   document.querySelectorAll('.kit').forEach(e=>e.classList.toggle('tem',cart.k.some(k=>k.id===e.dataset.k)));
-  $('#cbT').innerHTML=`<small>${n} ${n===1?'item':'itens'}</small><b class="price" style="color:inherit">${brl(c.total)}</b>`;
-  if(!falando)$('#cbH').textContent=c.dica||'Quer mais algum? Se não, toque em Ver pedido.';
+  tot.innerHTML=`<small>${n} ${n===1?'item':'itens'}${chovido?`<s>${brl(c.total+c.promo)}</s>`:''}</small><b class="price" style="color:inherit">${brl(c.total+vemAi)}</b>`;
+  tot.classList.toggle('choveu',!!chovido);tot.classList.remove('agora');
+  if(!falando&&!vemAi&&!calada)$('#cbH').textContent=c.dica||'Quer mais algum? Se não, toque em Ver pedido.';
   b.style.setProperty('--p',c.dica?Math.min(1,Math.max(0,c.prog)):0)}
 
-/* ---------- adicionar com o voo até o pedido ---------- */
+/* ---------- gotas de calda: voam da foto até a cabeça dela e, na promoção, caem em cima do total ---------- */
+const NS='http://www.w3.org/2000/svg',GOTA='M0 -10C4.5 -3.5 7 .5 7 4.2A7 7 0 0 1 -7 4.2C-7 .5 -4.5 -3.5 0 -10Z',CONTORNO='#282655';
+const caldaDe=f=>f?.calda||f?.cor?.[1]||'#D9A86C';
+const anima=(dur,f)=>new Promise(ok=>{const t0=performance.now(),q=t=>{const u=Math.min(1,Math.max(0,(t-t0)/dur));f(u);if(u<1)requestAnimationFrame(q);else ok()};requestAnimationFrame(q)});
+const pingo=html=>{const g=document.createElementNS(NS,'g');g.innerHTML=html;$('#gotas').append(g);return g};
+const gota=cor=>pingo(`<path d="${GOTA}" fill="${cor}" stroke="${CONTORNO}" stroke-width="2.2" stroke-linejoin="round"/>`);
+// o alvo é uma função porque ela se mexe enquanto a gota voa
+async function joga([x0,y0],alvo,cor){const g=gota(cor);
+  await anima(540,u=>{const[x1,y1]=alvo(),v=1-u,topo=Math.min(y0,y1)-54,cx=(x0+x1)/2,cy=2*topo-(y0+y1)/2,dx=2*v*(cx-x0)+2*u*(x1-cx),dy=2*v*(cy-y0)+2*u*(y1-cy);
+    g.setAttribute('transform',`translate(${(v*v*x0+2*v*u*cx+u*u*x1).toFixed(1)} ${(v*v*y0+2*v*u*cy+u*u*y1).toFixed(1)}) rotate(${(Math.atan2(dy,dx)*180/Math.PI-90).toFixed(1)}) scale(${(1.7*Math.min(1,u*7)).toFixed(2)})`)});g.remove()}
+async function respinga([x,y],cor,n=6){const l=Array.from({length:n},(_,i)=>{const a=-Math.PI*(.08+.84*(i+.5)/n);return{g:pingo(`<circle r="${(2.4+Math.random()*1.8).toFixed(1)}" fill="${cor}" stroke="${CONTORNO}" stroke-width="1.6"/>`),vx:Math.cos(a)*(34+Math.random()*26),vy:Math.sin(a)*(60+Math.random()*50)}});
+  await anima(420,u=>l.forEach(q=>q.g.setAttribute('transform',`translate(${(x+q.vx*u).toFixed(1)} ${(y+q.vy*u+120*u*u).toFixed(1)}) scale(${(1-u*u).toFixed(2)})`)));l.forEach(q=>q.g.remove())}
+// chuva: sai da barriga da nuvem e cai em cima do alvo (também função: o total é redesenhado no meio dela)
+const chove=(nuv,alvo,cores,qtd,vale)=>Promise.all(Array.from({length:qtd},async(_,i)=>{await wait(i*30);if(!vale())return;
+  const[x0,y0]=nuv.onde(196+Math.random()*234,384),a=alvo().getBoundingClientRect(),x1=x0+(a.left+a.width*(.03+.94*Math.random())-x0)*.8,y1=a.top+a.height*(.35+.5*Math.random()),cor=cores[i%cores.length],g=gota(cor),tam=.85+Math.random()*.5;
+  await anima(400,u=>g.setAttribute('transform',`translate(${(x0+(x1-x0)*u).toFixed(1)} ${(y0+(y1-y0)*u*u).toFixed(1)}) scale(${(tam*Math.min(1,u*5)).toFixed(2)})`));g.remove();if(i%2===0&&vale())respinga([x1,y1],cor,3)}));
+
+/* ---------- o que ela faz com cada sabor ---------- */
+// pega: a pose de quem está com o dindin na mão ou, na barra, com as mãos perto do corpo. vale(): ainda é a vez desta reação?
+const FAZ={
+  lambe(n,f,pega){n.pose(pega);n.cara('gulosa');n.balanca()},
+  danca(n){n.pose('pronta');n.cara('contente');n.balanca()},
+  treme(n){n.pose('pronta');n.cara('risada');n.gelatina(1.9)},
+  croc(n,f,pega){n.pose(pega);n.cara('mastigando');n.chacoalha(1.2);n.farelo(f.cor[1],12)},
+  bigode(n,f,pega){n.pose(pega);n.cara('contente');n.veste('bigode');n.amassa(.7)},
+  async azeda(n,f,pega,vale){n.pose(pega);n.cara('azeda');n.chacoalha(.8);if(pega!=='segura')return;await wait(1150);if(vale())n.cara('sono');await wait(700);if(vale())n.cara('dorme')},
+  paixao(n){n.pose('bochechas');n.cara('apaixonada');n.brilha(6);n.amassa(.8)},
+  classico(n,f,pega){n.pose(pega==='segura'?'oficial':'joia');n.cara('esperta');n.amassa(.6)},
+  muque(n){n.pose('forca');n.cara('forte');n.amassa(1.1)},
+  vovo(n){n.pose('pronta');n.cara('risada');n.veste('vovo');n.amassa(.7)},
+  natal(n,f,pega){n.pose(pega);n.cara('risada');n.pula(46);if(n.temAcessorio)n.opaGorro()},
+  susto(n){n.pose('vibra');n.cara('surpresa');n.pula(60)},
+  teia(n,f,pega){n.pose(pega);n.cara('curiosa');n.chacoalha(1.6)}
+};
+const reage=(f,pega,vale)=>(FAZ[f.faz]||FAZ.lambe)(guide,f,pega,vale);
+// tocar na foto: ela prova o sabor e conta o que achou
+const COMENTA=f=>f.fala||pick([`${f.nome}: cremoso que só!`,`Já provou o de ${f.nome}?`,`${f.nome} é sucesso, viu?`,`Esse ${f.nome} tá geladinho te esperando.`]);
+let vez=0;   // cada reação nova cancela a que estava no meio
+async function prova(f){if(chovendo)return;const v=++vez,vale=()=>v===vez&&$('#sheet').hidden;track('reacao',f.id);guiaVolta.para();guide.veste(null);
+  // ela aparece embaixo, à esquerda: se for cair em cima do sabor tocado, a página sobe um pouco
+  const passa=document.querySelector(`.item[data-id="${CSS.escape(f.id)}"]`).getBoundingClientRect().bottom+18-(innerHeight-($('#cartbar').hidden?150:$('#cartbar').offsetHeight+44));
+  if(passa>0)scrollBy({top:passa,behavior:calm?'auto':'smooth'});
+  $('#ajuda').classList.add('prova');guide.sabor(f.cor,0);guide.pose('segura');guide.cara('gulosa');guide.direcao(1,.1);guideSay(`${f.nome}…`,7000,false);await wait(calm?500:520);if(!vale())return;
+  guide.pose('morde');guide.boca('a');guide.direcao(.4,.7);await wait(calm?0:300);if(!vale())return;
+  guide.mordida(1);guide.farelo(f.cor[0],8);guide.cara('mastigando');guide.amassa(.5);await wait(calm?0:620);if(!vale())return;
+  guide.frente();guideSay(COMENTA(f),4600,false);reage(f,'segura',vale);guiaVolta(4300);
+  const b=document.querySelector(`.item[data-id="${CSS.escape(f.id)}"] .add`);if(b){b.classList.add('aponta');setTimeout(()=>b.classList.remove('aponta'),4300)}}
+
+/* ---------- chuva de desconto ---------- */
+// Cada dindin derrama a calda dele na cabeça da Nuv. Quando o pedido chega na promoção do dia, ela chove o desconto no total.
+let ordem=Object.entries(cart.i).flatMap(([id,q])=>Array(q).fill(id));   // sabores na ordem em que entraram
+let chovendo=false,nuvem=0,voando=0;
+const camadas=()=>chovido?[]:ordem.filter(id=>cart.i[id]).slice(-Math.min(4,PROMO.min)).map((id,i,l)=>({cor:caldaDe(itemOf(id)),n:Math.min(3,l.length-i)}));
+// jeito de ficar quando nada está acontecendo: com calda ela tira o gorro, depois da chuva põe de volta
+function arruma(){const l=camadas(),quer=l.length?null:CHAPEU;guide.calda(l);guide.vai({y:0,ex:1,ey:1,mur:l.length>2?7:l.length>1?3:0});if(!!quer!==guide.temAcessorio)guide.acessorio(quer,{quieto:true})}
+function quantoFalta(c){if(!c.n||promoSemSabor())return'';if(c.promo)return PROMO.escala?`Com mais 1, chove mais ${real(1)}!`:'';
+  const s=c.precisaFalta[0]&&curto(itemOf(c.precisaFalta[0]));
+  if(c.falta>1)return s?`Com mais ${c.falta} (1 de ${s}), chove ${real(PROMO.desc)}.`:`Com mais ${c.falta}, chove ${real(PROMO.desc)} de desconto.`;
+  if(c.falta)return s?`Só mais 1, e tem que ser ${s}.`:`Só mais 1 e chove ${real(PROMO.desc)}!`;
+  return`Coloca 1 de ${s} que eu chovo!`}
+async function pinga(f,de,primeiro){const v=++vez,vale=()=>v===vez&&!chovendo&&$('#sheet').hidden,cor=caldaDe(f);
+  const garantido=chovido>0&&calc().promo<=chovido;   // desconto já no bolso: ela come em vez de juntar mais calda
+  guiaVolta.para();guide.veste(null);voando++;
+  if(!calm&&de){if(!garantido&&!chovendo&&guide.temAcessorio)guide.tiraAcessorio();
+    if(!chovendo){guide.cara('surpresa');guide.olha(...de,900)}
+    await joga(de,()=>guide.onde(313,garantido?290:142),cor)}
+  voando--;if(chovendo||!$('#sheet').hidden)return;   // no meio da chuva, o fim dela acerta tudo
+  if(!garantido){if(calm)arruma();else{guide.despeja(cor);guide.amassa(.9);respinga(guide.onde(313,146),cor,7)}}
+  guide.frente();if(voando)return;
+  const c=calc();if(c.promo>chovido)return chuva();if(!vale())return;
+  const falta=quantoFalta(c);guideSay(garantido||!falta?COMENTA(f):c.precisaFalta.length?falta:`${curto(f)}! ${falta}`,garantido?3000:4200);reage(f,'pronta',vale);guiaVolta(1900);
+  if(primeiro&&!store.get('nuv.dicaPedido',false))setTimeout(()=>{if(!vale()||$('#cartbar').hidden)return;store.set('nuv.dicaPedido',true);
+    guideSay('Quando terminar de escolher, toque em Ver pedido.',4200);guide.pose('apontaBaixo');guiaVolta(4000);const b=$('#verPedido .btn');b.classList.add('aponta');setTimeout(()=>b.classList.remove('aponta'),4500)},4300)}
+async function chuva(){const v=++nuvem,vale=()=>v===nuvem,mais=chovido>0,cores=guide.camadas.length?guide.camadas.map(x=>x.cor):ordem.slice(-3).map(id=>caldaDe(itemOf(id)));
+  const cai=()=>{const ganho=calc().promo-chovido;if(ganho<=0)return 0;chovido+=ganho;cartUI();$('#cbT').classList.add('agora');track('choveu');return ganho};
+  const conta=ganho=>guideSay(mais?`Choveu mais ${real(ganho)}!`:`Choveu ${real(ganho)} de desconto!`,4600,false);
+  vez++;chovendo=true;guiaVolta.para();guide.veste(null);guide.pose('pronta');
+  if(calm){const g=cai();chovendo=false;arruma();guide.pose('joia');guide.cara('risada');if(g)conta(g);return guiaVolta(2600)}
+  guideSay(mais?'Lá vem mais chuva…':'Encheu! Vai chover…',9000,false);await wait(mais?160:420);if(!vale())return;
+  guide.cara('cheia');guide.vai({ex:1.09,ey:1.05});guide.chacoalha(.8);await wait(mais?380:640);if(!vale())return;
+  guide.vai({y:-92,ex:1.05,ey:.95});await wait(360);if(!vale())return;
+  guide.cara('risada');guide.vai({ex:1.12,ey:.88});guide.escorre();await wait(250);if(!vale())return;
+  const agua=chove(guide,()=>$('#cbT b'),cores,mais?18:28,vale);await wait(560);if(!vale())return;
+  const ganho=cai();if(ganho)conta(ganho);await agua;if(!vale())return;
+  guide.vai({y:0,ex:1,ey:1});await wait(300);if(!vale())return;
+  if(ganho){guide.pose('vibra');guide.cara('estrelas');guide.brilha(7);await guide.pula(64);await wait(900);if(!vale())return}
+  chovendo=false;if(calc().promo>chovido)return chuva();   // entrou mais dindin durante a chuva
+  if(!ganho)calar();   // tiraram um dindin no meio: a promoção se foi
+  if(chovido&&CHAPEU&&!guide.temAcessorio)guide.acessorio(CHAPEU);if(!chovido)arruma();
+  guide.pose(chovido?'joia':'pronta');guide.cara('feliz')}
+// abriu o pedido no meio da chuva: o desconto já vale
+function paraChuva(){vez++;if(!chovendo)return;nuvem++;chovendo=false;$('#gotas').replaceChildren();guide.pose('joia');guide.cara('feliz')}
+function tira(){vez++;if(chovendo)return;arruma();guide.veste(null);guide.pose(chovido?'joia':'pronta');guide.cara('calma');guide.amassa(.6);guiaVolta(1200)}
+
+/* ---------- adicionar ---------- */
 function flyToCart(tile){if(calm||!tile)return;const a=tile.getBoundingClientRect(),b=$('#cartbar').getBoundingClientRect(),src=tile.querySelector('img,.bag,.vale');if(!src)return;
   const e=document.createElement('div');e.className='fly';e.append(src.cloneNode(true));document.body.appendChild(e);
   const bx=b.width?b.left+20:innerWidth/2,by=b.height?b.top-10:innerHeight-60,x=a.left+a.width/2-38,y=a.top+a.height/2-38;
   e.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${(x+bx)/2}px,${Math.min(y,by)-90}px) scale(.85) rotate(-14deg)`},{transform:`translate(${bx}px,${by}px) scale(.3) rotate(10deg)`}],{duration:600,easing:'cubic-bezier(.5,0,.5,1)'}).finished.then(()=>e.remove(),()=>e.remove())}
-function setQ(id,d){const f=itemOf(id);if(!f||!f.disp||fechado)return;const before=calc();
+function setQ(id,d){const f=itemOf(id);if(!f||!f.disp||fechado)return;const naLoja=$('#sheet').hidden,primeiro=!Object.keys(cart.i).length&&!cart.k.length;
   cart.i[id]=Math.max(0,(cart.i[id]||0)+d);if(!cart.i[id])delete cart.i[id];persist();
+  if(d>0)ordem.push(id);else if(ordem.includes(id))ordem.splice(ordem.lastIndexOf(id),1);
   const el=document.querySelector(`.item[data-id="${CSS.escape(id)}"]`);if(el)trocar(el.querySelector('.ctl'),ctl(f),`[data-d="${d}"]`);
-  clearTimeout(falaT);falando='';cartUI();
-  if(d>0){track('adicionou',id);if($('#sheet').hidden){flyToCart(el?.querySelector('.tile'));reactAdd(f,before)}}
-  if(!$('#sheet').hidden&&view==='itens')renderStep()}
-let ultimaReacao=0;
-async function reactAdd(f,before){const vez=++ultimaReacao,c=calc();await wait(calm?0:450);if(vez!==ultimaReacao||!$('#sheet').hidden)return;
-  if(c.promo>before.promo){guide.pose('vibra');guide.cara('estrelas');guideSay(before.promo?`Desconto subiu pra ${brl(c.promo)}!`:`Oba! Desconto de ${brl(c.promo)} liberado!`,4200);guide.brilha(7);guide.pula(60);guiaVolta(2600)}
-  else if(!before.n&&!before.nk){guideSay(f.fala||`${f.nome}! Ótima escolha.`,3000);guide.cara('contente');guide.pula(50);guiaVolta();
-    if(!store.get('nuv.dicaPedido',false))setTimeout(()=>{if(!$('#sheet').hidden||$('#cartbar').hidden)return;guideSay('Quando terminar de escolher, toque em Ver pedido.',4200);guide.pose('apontaBaixo');guiaVolta(4000);const cb=$('#verPedido .btn');cb.classList.add('aponta');setTimeout(()=>cb.classList.remove('aponta'),4500);store.set('nuv.dicaPedido',true)},3400)}
-  else if(c.falta===1&&!promoSemSabor()){guideSay('Só mais 1 e o desconto é seu!');guide.cara('risada');guide.pula(46);guiaVolta()}
-  else if(c.precisaFalta.length&&c.falta===0){guideSay(`Coloca 1 ${itemOf(c.precisaFalta[0]).nome} que eu libero o desconto!`);guide.cara('esperta');guide.amassa(.6);guiaVolta()}
-  else{guideSay(f.fala||pick([`${f.nome}! Boa!`,`Hmm, ${f.nome}...`,'Tá ficando um pedidão!']),2800);guide.cara('contente');pick([()=>guide.pula(46),()=>guide.balanca(),()=>guide.amassa()])();guiaVolta()}}
+  if(!chovendo){clearTimeout(falaT);falando=''}cartUI(d>0&&naLoja&&!primeiro);
+  if(d>0){track('adicionou',id);if(naLoja)pinga(f,el&&center(el.querySelector('.tile')),primeiro)}else if(naLoja)tira();
+  if(!naLoja&&view==='itens')renderStep()}
 function setKit(id,d){const k=kitOf(id),x=cart.k.find(x=>x.id===id&&!x.sab);
   if(x){x.q+=d;if(x.q<=0)cart.k.splice(cart.k.indexOf(x),1)}else if(d>0)cart.k.push({id,q:1});
-  persist();refreshKit(id,d);clearTimeout(falaT);falando='';cartUI();
-  if(d>0){track('adicionou','kit:'+id);flyToCart(document.querySelector(`.kit[data-k="${id}"] .tile`));guideSay(`${k.nome} no pedido. Presente bom demais!`);guide.cara('risada');guide.pula(50);guiaVolta()}}
+  persist();refreshKit(id,d);if(!chovendo){clearTimeout(falaT);falando=''}cartUI();
+  if(d>0){track('adicionou','kit:'+id);flyToCart(document.querySelector(`.kit[data-k="${id}"] .tile`));if(chovendo)return;vez++;guideSay(`${k.nome} no pedido. Presente bom demais!`);guide.cara('risada');guide.pula(50);guiaVolta()}}
 const refreshKit=(id,d=1)=>document.querySelectorAll(`.kit[data-k="${id}"] .kctl`).forEach(el=>trocar(el,kctl(kitOf(id)),`[data-kd="${d}"]`));
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)setQ(b.closest('.item').dataset.id,+b.dataset.d)});
 $('#kits').addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(b){setKit(b.closest('.kit').dataset.k,+b.dataset.kd);return}const m=e.target.closest('[data-kit]');if(m)openPick(m.dataset.kit)});
@@ -2914,8 +3011,8 @@ if(cliSalvo.end?.trim()&&cliSalvo.rua===undefined){const p=cliSalvo.end.split(/[
   if(p.length>=3&&/^(n[ºo°.]*\s*)?\d+\s?[a-z]?$|^s\/?n$/i.test(p[1])){cli.rua=p[0];cli.num=p[1];cli.bairro=p[2];cli.ref=p.slice(3).join(', ')}else cli.rua=p.join(', ')}
 const saveCli=()=>store.set('nuv.cliente',cli);
 const fora=()=>[...document.body.children].filter(e=>!['sheet','toast'].includes(e.id));
-function openSheet(v){if(v==='itens')track('abriu_pedido');voltarFoco=document.activeElement;calar();view=v;$('#sheet').hidden=false;fora().forEach(e=>e.inert=true);document.body.style.overflow='hidden';renderStep();$('#panel').scrollTop=0;$('#pt').focus({preventScroll:true})}
-function closeSheet(){$('#sheet').hidden=true;view='itens';fora().forEach(e=>e.inert=false);document.body.style.overflow='';coach.remove();cartUI();if(voltarFoco?.isConnected)voltarFoco.focus({preventScroll:true})}
+function openSheet(v){if(v==='itens')track('abriu_pedido');voltarFoco=document.activeElement;paraChuva();calar();view=v;$('#sheet').hidden=false;cartUI();fora().forEach(e=>e.inert=true);document.body.style.overflow='hidden';renderStep();$('#panel').scrollTop=0;$('#pt').focus({preventScroll:true})}
+function closeSheet(){$('#sheet').hidden=true;view='itens';fora().forEach(e=>e.inert=false);document.body.style.overflow='';coach.remove();cartUI();arruma();if(voltarFoco?.isConnected)voltarFoco.focus({preventScroll:true})}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.x'))closeSheet()});
 addEventListener('keydown',e=>{if($('#sheet').hidden)return;if(e.key==='Escape')return closeSheet();if(e.key!=='Tab')return;
   const f=[...$('#panel').querySelectorAll('button,a[href],input,textarea,summary')].filter(x=>!x.disabled&&x.offsetParent),a=document.activeElement,fim=e.shiftKey?f[0]:f.at(-1);
@@ -2993,7 +3090,7 @@ $('#panel').addEventListener('click',e=>{
   const dc=e.target.closest('[data-coach]');if(dc){dicas=!dicas;store.set('nuv.coach',dicas);dc.textContent=dicas?'Desligar dicas':'Ligar dicas';guiar();return}
   if(e.target.closest('.coach .ass')){cNuv.brilha(5);cNuv.gelatina(1.2);return}
   if(e.target.closest('[data-close]')){closeSheet();$('#sabores').scrollIntoView({behavior:calm?'auto':'smooth'});return}
-  const ad=e.target.closest('[data-add]');if(ad){setQ(ad.dataset.add,1);return}
+  const ad=e.target.closest('[data-add]');if(ad){const tinha=calc().promo;setQ(ad.dataset.add,1);if(calc().promo>tinha)chuvaNaFolha();return}
   const p=e.target.closest('[data-p]');if(p){const id=p.closest('li').dataset.id;pick_.sab[id]=Math.max(0,(pick_.sab[id]||0)+ +p.dataset.p);if(!pick_.sab[id])delete pick_.sab[id];renderStep();return}
   if(e.target.closest('#pickOk')){cart.k.push({id:pick_.id,q:1,sab:pick_.sab});persist();const k=kitOf(pick_.id);refreshKit(k.id);closeSheet();guideSay(`${k.nome} montado!`);guide.cara('risada');guide.pula(50);guiaVolta();return}
   const b=e.target.closest('.lines [data-d]');if(b){setQ(b.closest('li').dataset.id,+b.dataset.d);return}
@@ -3002,7 +3099,7 @@ $('#panel').addEventListener('click',e=>{
     if(!v){cupom=null;renderStep();return}if(!c){$('#cupErr').textContent='Esse cupom não existe ou já acabou.';return}
     cupom=v;if(!calc().cup){cupom=null;renderStep();$('#cupErr').textContent=c.minimo?`Esse cupom vale a partir de ${brl(c.minimo)}.`:'Esse cupom não dá desconto neste pedido.';return}
     renderStep();toast(`Cupom aplicado: ${c.nome}`);return}
-  if(e.target.closest('#again')){cart.i={};cart.k=[];cupom=null;persist();renderAll();closeSheet();return}
+  if(e.target.closest('#again')){cart.i={};cart.k=[];ordem=[];cupom=null;persist();renderAll();closeSheet();return}
   if(e.target.closest('#copy')){const code=$('#pixCode').textContent;navigator.clipboard?.writeText(code).then(()=>{$('#copy').textContent='Código copiado'},()=>{const r=document.createRange();r.selectNodeContents($('#pixCode'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copy').textContent='Selecionado: toque e copie'});return}
 });
 let guiaT;
@@ -3028,6 +3125,8 @@ function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,s
   if(e.bloco)return no('bloco','Qual é?');if(e.apto)return no('apto','E aqui?');
   if(e.rua)return no('rua','Agora a sua rua');if(e.num)return no('num','E o número?','rua');if(e.bairro)return no('bairro','E o bairro?');
   return{t:'Tudo certo! Pode ir pro pagamento.',onde:'fim',festa:true}}
+// o desconto entrou com a folha aberta: quem chove é a Nuv de lá, em cima da linha do desconto
+async function chuvaNaFolha(){track('choveu');const linha=$('#resumo .d');if(calm||!linha||!coach.isConnected)return;cNuv.vai({y:-26});await chove(cNuv,()=>linha,ordem.slice(-3).map(id=>caldaDe(itemOf(id))),22,()=>linha.isConnected);cNuv.vai({y:0})}
 function guiar(){document.querySelectorAll('.vez').forEach(e=>e.classList.remove('vez'));
   if($('#sheet').hidden||view==='ok')return coach.remove();
   const{t,onde,festa,vez,sempre}=proximo();if(!dicas&&!sempre)return coach.remove();
@@ -3082,11 +3181,9 @@ let io;function spy(){io?.disconnect();io=new IntersectionObserver(es=>{for(cons
   ['s-kits','s-promos',...[...document.querySelectorAll('.cat')].map(s=>s.id)].forEach(id=>{const s=document.getElementById(id);if(s&&!s.hidden)io.observe(s)})}
 
 /* ---------- mais interações da Nuv na tela ---------- */
-// tocar na foto do sabor: a Nuv comenta
-const COMENTA=f=>f.fala||pick([`${f.nome}: cremoso que só!`,`Já provou o de ${f.nome}?`,`${f.nome} é sucesso, viu?`,`Esse ${f.nome} tá geladinho te esperando.`]);
 $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const f=itemOf(t.closest('.item').dataset.id);if(!f)return;
   t.classList.remove('wig');void t.offsetWidth;t.classList.add('wig');
-  if(!f.disp){guideSay(`Ahh, o ${f.nome} acabou hoje. Mas os outros tão uma delícia!`)}else{guideSay(COMENTA(f));guide.sabor(f.cor,1);guide.pose('segura');guide.cara('gulosa');guiaVolta(3200)}});
+  if(f.disp)prova(f);else if(!chovendo){vez++;guideSay(`Ahh, o ${f.nome} acabou hoje. Mas os outros tão uma delícia!`);guide.cara('triste');guiaVolta(3000)}});
 // a Nuv balança quando a página rola rápido
 {let ly=scrollY,lt=performance.now(),sw;addEventListener('scroll',()=>{const now=performance.now(),v=(scrollY-ly)/Math.max(16,now-lt);ly=scrollY;lt=now;
   if(calm)return;const g=guideSlot;g.style.transform=`rotate(${Math.max(-18,Math.min(18,v*14))}deg)`;g.style.transition='transform .25s';clearTimeout(sw);sw=setTimeout(()=>g.style.transform='',180)},{passive:true})}
@@ -3099,7 +3196,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
 /* ---------- início ---------- */
 $('#ftel').textContent='WhatsApp '+WHATS_MOSTRAR;$('#ftel').href=waLink();
 $('#help').href=waLink('Oi! Tenho uma dúvida sobre o cardápio.');
-renderTicket();renderDays();renderAll();cartUI();syncPainel();track('visita');
+renderTicket();renderDays();renderAll();chovido=calc().promo;arruma();cartUI();syncPainel();track('visita');
 setTimeout(()=>{heroSay(OLA);hero.pose(innerWidth<760?'oiPerto':'oi');hero.acena(3);heroVolta(2300)},700);
 }
 </script>
