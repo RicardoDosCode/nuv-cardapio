@@ -11,9 +11,11 @@ Site estático: os arquivos ficam em `public/` (o `index.html` é o site inteiro
 - `FERIAS`: período com aviso de férias, sem pedidos.
 - `CUPONS`: cupons de desconto (vazio esconde o campo).
 - `ITENS`: sabores, descrição, preço e `foto` (ex.: `fotos/pudim.jpg`, arquivo em `public/fotos/`).
+- `DESTAQUE`: o sabor com foto grande em cada categoria. No dia de promoção com sabor, ele passa na frente.
+- `FOTO_GRANDE`: sabores que têm também `fotos/<nome>-g.webp` (960 px). `KIT_FOTOS`: fotos no cartão de cada kit.
 - `PAINEL`: endereço do painel interno, para estoque e preço ao vivo.
 
 ## Cloudflare
 - Comando de build: vazio. Comando de deploy: `npx wrangler deploy`. Caminho: `/`.
 - `_headers` faz o `index.html` sempre buscar a versão nova e guarda as fotos em cache por 7 dias.
-- Endereço: https://nuv-cardapio.riclol321.workers.dev. Se mudar (domínio próprio), troque o `og:image` no `public/index.html`.
+- Endereço: https://nuv-cardapio.nuvdindins.workers.dev. Se mudar (domínio próprio), troque o `og:image` no `public/index.html`.
