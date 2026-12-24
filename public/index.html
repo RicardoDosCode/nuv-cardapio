@@ -2700,6 +2700,7 @@ var qrcode = function() {
 </script>
 <script src="nuv.js?v=1"></script>
 <script src="cenas.js?v=1"></script>
+<script src="clube.js?v=1"></script>
 <script>
 {
 /* =====================================================================
@@ -2859,6 +2860,7 @@ const saved=store.get('nuv.pedido',null);
 const cart=saved&&Date.now()-saved.t<72*3600e3&&saved.i&&!saved.enviado?{i:saved.i,k:saved.k||[]}:{i:{},k:[]};
 if(fechado){cart.i={};cart.k=[]}
 let cupom=null;
+let clube=null;   // o Clube da Nuv mora no clube.js. Sem ele, ou com o clube desligado no painel, o pedido funciona igual.
 const itemOf=id=>menu.find(f=>f.id===id),kitOf=id=>KITS.find(k=>k.id===id);
 const persist=()=>store.set('nuv.pedido',{t:Date.now(),i:cart.i,k:cart.k});
 const curto=f=>f.curto||f.nome,real=v=>brl(v).replace(',00','');
@@ -2943,9 +2945,10 @@ function calc(ped=cart){let subI=0,n=0,subK=0,nk=0;
   if(!fechado&&n>=p.min&&temSabor)promo=p.escala?p.desc+(n-p.min):p.desc;
   promo=Math.min(promo,subI);
   let cup=0;if(cupom){const c=CUPONS[cupom],base=subI+subK-promo;if(c&&(!c.minimo||base>=c.minimo))cup=c.tipo==='%'?Math.round(base*c.valor)/100:c.valor;cup=Math.min(cup,base)}
-  const sub=subI+subK,total=Math.round((sub-promo-cup)*100)/100;
+  const leva=n+ped.k.reduce((a,x)=>a+(kitOf(x.id).escolha?.qtd||0)*x.q,0),doClube=ped===cart&&clube?clube.noPedido(leva):null;   // o prêmio do clube vai por fora: não conta pra promoção
+  const sub=subI+subK,total=Math.round((sub-promo-cup+(doClube?.paga||0))*100)/100;
   // o brinde não mexe no total. premio: o que a Nuv chove, em reais de desconto ou em brindes
-  const leva=n+ped.k.reduce((a,x)=>a+(kitOf(x.id).escolha?.qtd||0)*x.q,0),brinde=comBrinde&&!promoSemSabor()?brindesDe(leva):0,premio=comBrinde?brinde:promo;
+  const brinde=comBrinde&&!promoSemSabor()?brindesDe(leva):0,premio=comBrinde?brinde:promo;
   const falta=comBrinde?leva%p.min?p.min-leva%p.min:leva?0:p.min:Math.max(0,p.min-n),semSabor=promoSemSabor(),precisaFalta=n>0&&!temSabor&&!fechado?p.precisa.filter(id=>itemOf(id)?.disp):[];
   let dica='';
   if(comBrinde){if(leva&&!semSabor)dica=!falta?(brinde>1?`${brindeTxt(brinde)} de presente já entraram!`:`Seu ${brindeTxt(1).slice(2)} de presente já entrou!`):`${brinde?`Já ganhou ${brindeTxt(brinde)}. `:''}Falta${falta>1?'m':''} ${falta} pra ${brinde?'mais 1.':`ganhar ${brindeTxt(1)}`}`}
@@ -2954,7 +2957,7 @@ function calc(ped=cart){let subI=0,n=0,subK=0,nk=0;
     else if(p.escala)dica=`Desconto de ${brl(promo)}. Com mais 1, vira ${brl(promo+1)}`;
     else dica=`Desconto de ${brl(promo)} liberado`}
   const prog=comBrinde?(leva%p.min||(leva?p.min:0))/p.min:fechado||!n?0:Math.min(1,(n/p.min)*(temSabor||n<p.min?1:.85));
-  return{n,nk,subI,subK,sub,promo,brinde,premio,cup,total,dica,falta,precisaFalta,prog}}
+  return{n,nk,leva,subI,subK,sub,promo,brinde,premio,cup,total,clube:doClube,dica,falta,precisaFalta,prog}}
 
 /* ---------- a fala da Nuv na página ---------- */
 // Com pedido, ela fala na faixa da barra. Sem pedido, aparece no canto só enquanto fala.
@@ -2972,7 +2975,7 @@ function cartUI(calada){const c=calc(),n=c.n+c.nk,b=$('#cartbar');b.hidden=!n||f
   if(!b.hidden){$('#ajuda').hidden=true;$('#assBarra').append(guideSlot)}
   document.querySelectorAll('.item').forEach(e=>{const q=cart.i[e.dataset.id]||0;e.classList.toggle('tem',!!q);cena?.calda(e,caldaDe(itemOf(e.dataset.id)),q)});
   document.querySelectorAll('.kit').forEach(e=>e.classList.toggle('tem',cart.k.some(k=>k.id===e.dataset.k)));
-  tot.innerHTML=`<small>${n} ${n===1?'item':'itens'}${!chovido?'':comBrinde?` <em>+ ${esc(brindeTxt(chovido))}</em>`:`<s>${brl(c.total+c.promo)}</s>`}</small><b class="price" style="color:inherit">${brl(c.total+(comBrinde?0:vemAi))}</b>`;
+  tot.innerHTML=`<small>${n} ${n===1?'item':'itens'}${clube?.tag(c)||''}${!chovido?'':comBrinde?` <em>+ ${esc(brindeTxt(chovido))}</em>`:`<s>${brl(c.total+c.promo)}</s>`}</small><b class="price" style="color:inherit">${brl(c.total+(comBrinde?0:vemAi))}</b>`;
   if(chegada==='meio')renderVolta();
   tot.classList.toggle('choveu',!!chovido&&!comBrinde);tot.classList.remove('agora');
   if(!falando&&!vemAi&&!calada)$('#cbH').textContent=c.dica||'Quer mais algum? Se não, toque em Ver pedido.';
@@ -3167,22 +3170,24 @@ if(cliSalvo.end?.trim()&&cliSalvo.rua===undefined){const p=cliSalvo.end.split(/[
 const saveCli=()=>store.set('nuv.cliente',cli);
 const fora=()=>[...document.body.children].filter(e=>!['sheet','toast'].includes(e.id));
 function openSheet(v){if(v==='itens'){track('abriu_pedido');cena?.caixa.limpa()}voltarFoco=document.activeElement;paraChuva();calar();view=v;$('#sheet').hidden=false;cartUI();fora().forEach(e=>e.inert=true);document.body.style.overflow='hidden';renderStep();$('#panel').scrollTop=0;$('#pt').focus({preventScroll:true})}
-function closeSheet(){if(view==='ok'){chegada='agora';renderVolta();acabaFesta()}$('#sheet').hidden=true;view='itens';fora().forEach(e=>e.inert=false);document.body.style.overflow='';coach.remove();cartUI();arruma();if(voltarFoco?.isConnected)voltarFoco.focus({preventScroll:true})}
+function closeSheet(){if(view==='ok'){chegada='agora';renderVolta();acabaFesta()}$('#sheet').hidden=true;view='itens';fora().forEach(e=>e.inert=false);document.body.style.overflow='';coach.remove();cartUI();arruma();if(voltarFoco?.isConnected)voltarFoco.focus({preventScroll:true});clube?.fechou()}
+// troca de tela com a folha já aberta (ou abre nela)
+function mostra(v){if($('#sheet').hidden)return openSheet(v);if(view==='ok'){chegada='agora';renderVolta();acabaFesta()}view=v;cartUI();renderStep();$('#panel').scrollTop=0;$('#pt').focus({preventScroll:true})}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.x'))closeSheet()});
 addEventListener('keydown',e=>{if($('#sheet').hidden)return;if(e.key==='Escape')return closeSheet();if(e.key!=='Tab')return;
-  const f=[...$('#panel').querySelectorAll('button,a[href],input,textarea,summary')].filter(x=>!x.disabled&&x.offsetParent),a=document.activeElement,fim=e.shiftKey?f[0]:f.at(-1);
+  const f=[...$('#panel').querySelectorAll('button,a[href],input,select,textarea,summary')].filter(x=>!x.disabled&&x.offsetParent),a=document.activeElement,fim=e.shiftKey?f[0]:f.at(-1);
   if(a===fim||(e.shiftKey&&a===$('#pt'))||!$('#panel').contains(a)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus()}});
 const STEPS=['itens','entrega','pagamento'];
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 const HD=(t,step,fala='')=>`<div class="hd"><div class="r1"><h2 id="pt" tabindex="-1">${t}</h2>${step?`<button class="dicas" data-coach>${dicas?'Desligar dicas':'Ligar dicas'}</button>`:''}<button class="x" aria-label="Fechar">${X}</button></div>${step?`<div class="prog">${['Pedido','Entrega','Pagamento'].map((s,i)=>`<span class="${i<=STEPS.indexOf(step)?'on':''}"${i===STEPS.indexOf(step)?' aria-current="step"':''}>${s}</span>`).join('')}</div>`:''}</div>${step==='entrega'?'':`<div class="fala ${fala}" data-ponto="topo"></div>`}`;
 const saborTxt=sab=>Object.entries(sab).map(([id,q])=>`${q} ${itemOf(id)?.nome||ITENS.find(f=>f.id===id)?.nome||id}`).join(', ');
-const SUM=c=>`<div class="sum" id="resumo"><div><span>Subtotal</span><span>${brl(c.sub)}</span></div>${c.promo?`<div class="d"><span>${esc(PROMO.nome)}</span><span>−${brl(c.promo)}</span></div>`:''}${c.brinde?`<div class="d"><span>${esc(brindeTxt(c.brinde))} de presente</span><span><s>${brl(itemOf(BRINDE.id).preco*c.brinde)}</s> grátis</span></div>`:''}${c.cup?`<div class="d"><span>Cupom ${esc(cupom)}</span><span>−${brl(c.cup)}</span></div>`:''}<div class="tt"><span>Total</span><span>${brl(c.total)}${cli.entrega==='fora'&&view!=='itens'?'<small>mais a taxa de entrega</small>':''}</span></div></div>`;
+const SUM=c=>`<div class="sum" id="resumo"><div><span>Subtotal</span><span>${brl(c.sub)}</span></div>${c.promo?`<div class="d"><span>${esc(PROMO.nome)}</span><span>−${brl(c.promo)}</span></div>`:''}${c.brinde?`<div class="d"><span>${esc(brindeTxt(c.brinde))} de presente</span><span><s>${brl(itemOf(BRINDE.id).preco*c.brinde)}</s> grátis</span></div>`:''}${c.cup?`<div class="d"><span>Cupom ${esc(cupom)}</span><span>−${brl(c.cup)}</span></div>`:''}${clube?.linha(c)||''}<div class="tt"><span>Total</span><span>${brl(c.total)}${cli.entrega==='fora'&&view!=='itens'?'<small>mais a taxa de entrega</small>':''}</span></div></div>`;
 // Os itens do pedido com o contador e, faltando pouco pro desconto, o empurrão.
 function LINHAS(c){const linha=(attr,nome,det,preco,ct)=>`<li ${attr}><span class="nm">${esc(nome)}<small>${det?esc(det)+'<br>':''}${brl(preco)}</small></span>${ct}</li>`;
   const li=[...Object.entries(cart.i).map(([id,q])=>{const f=itemOf(id);return linha(`data-id="${esc(id)}"`,f.nome,q>1?`${brl(f.preco)} cada`:'',f.preco*q,contador(q,'data-d',f.nome))}),
     ...cart.k.map((x,i)=>{const k=kitOf(x.id);return linha(`data-ki="${i}"`,k.nome,x.sab?saborTxt(x.sab):'',k.preco*x.q,contador(x.q,'data-kq',k.nome,!!x.sab))})];
   const sug=promoSemSabor()||c.promo||(c.brinde&&c.falta>1)?null:c.precisaFalta[0]&&c.falta===0?itemOf(c.precisaFalta[0]):c.falta&&c.n?(itemOf(PROMO.precisa?.find(id=>itemOf(id)?.disp&&!cart.i[id]))||itemOf(Object.keys(cart.i)[0])):null;
-  return`<ul class="lines">${li.join('')}</ul>${sug?`<div class="nudge"><span>${esc(c.dica)}</span><button class="add" data-add="${esc(sug.id)}">Mais 1 ${esc(sug.nome)}</button></div>`:''}`}
+  return`<ul class="lines">${li.join('')}</ul>${sug?`<div class="nudge"><span>${esc(c.dica)}</span><button class="add" data-add="${esc(sug.id)}">Mais 1 ${esc(sug.nome)}</button></div>`:''}${clube?.noCarrinho(c)||''}`}
 const PRESENTE='<svg viewBox="-30 -30 60 60"><rect x="-23" y="-12" width="46" height="35" rx="5" fill="#C8283C" stroke="#131736" stroke-width="3"/><rect x="-26" y="-20" width="52" height="13" rx="4" fill="#E0475A" stroke="#131736" stroke-width="3"/><path d="M-5 -20h10V23h-10z" fill="#FFD66B" stroke="#131736" stroke-width="2.4"/><path d="M0 -20c-14 2-17-9-9-9 6 0 9 9 9 9s3-9 9-9c8 0 5 11-9 9z" fill="#FFD66B" stroke="#131736" stroke-width="2.4" stroke-linejoin="round"/></svg>';
 const ONDE=()=>condo(cli.entrega)?`Condomínio ${CONDOS[cli.entrega]}, bloco ${cli.bloco.trim()}, apto ${cli.apto.trim()}`:['rua','num','bairro','comp'].map(k=>cli[k].trim()).filter(Boolean).join(', ');
 const COMOPAGA=()=>{const tr=parseFloat(String(cli.troco).replace(',','.'));return cli.pag==='pix'?'Pix':cli.pag==='cartao'?'Cartão na entrega':'Dinheiro'+(tr>0?` (troco pra ${brl(tr)})`:' (sem troco)')};
@@ -3198,7 +3203,8 @@ function renderStep(){const a=document.activeElement,dentro=a&&$('#panel').conta
   if(sel){const b=$('#panel '+sel);(b&&!b.disabled?b:b?.closest('.stp').querySelector('button:not(:disabled)')||$('#pt')).focus({preventScroll:true})}
   else if(dentro&&!document.contains(a))$('#pt').focus({preventScroll:true})}
 function desenharPasso(){const c=calc(),P=$('#panel');
-  P.classList.toggle('azul',view==='trio');
+  P.classList.toggle('azul',view==='trio');P.classList.toggle('clube',view==='clube');
+  if(view==='clube')return clube.desenha(P);
   if(view==='trio')return telaTrio();
   if(view==='ok')return telaOk();
   if(view==='pick')return renderPick();
@@ -3208,7 +3214,7 @@ function desenharPasso(){const c=calc(),P=$('#panel');
     ${Object.keys(CUPONS).length?`<label class="lbl" for="cupIn">Cupom</label><div class="dois"><input class="in" id="cupIn" placeholder="Ex.: BEMVINDO" autocomplete="off" autocapitalize="characters" value="${esc(cupom||'')}"><button class="btn claro" id="cupOk">Aplicar</button></div><p class="err" id="cupErr" role="alert"></p>`:''}
     ${SUM(c)}<a class="alt" href="${esc(waLink('Oi! Quero fazer um pedido.'))}" target="_blank" rel="noopener">Prefiro pedir conversando</a>
     <div class="nav one"><button class="btn" data-go="entrega">Continuar</button></div>`;
-    if(cena)cena.caixa.mostra($('#lugarCaixa'),[...Object.entries(cart.i).flatMap(([id,q])=>Array.from({length:q},()=>({id,tipo:'d',html:bag(itemOf(id))}))),...Array.from({length:c.brinde},()=>({id:'brinde',tipo:'d',html:bag(itemOf(BRINDE.id))})),...cart.k.flatMap(x=>Array.from({length:x.q},()=>({id:'k:'+x.id,tipo:'k',html:PRESENTE})))]);return}
+    if(cena)cena.caixa.mostra($('#lugarCaixa'),[...Object.entries(cart.i).flatMap(([id,q])=>Array.from({length:q},()=>({id,tipo:'d',html:bag(itemOf(id))}))),...Array.from({length:c.brinde},()=>({id:'brinde',tipo:'d',html:bag(itemOf(BRINDE.id))})),...(c.clube?.vale?c.clube.sabores.map(f=>({id:'clube:'+f.id,tipo:'d',html:bag(f)})):[]),...cart.k.flatMap(x=>Array.from({length:x.q},()=>({id:'k:'+x.id,tipo:'k',html:PRESENTE})))]);return}
   if(view==='entrega'){track('entrega');
     P.innerHTML=HD('Entrega','entrega')+campo('nome','Seu nome','autocomplete="name"','',true)+`
     <div class="linha"><span class="lbl" id="lEnt">Onde entregar?</span><span class="ponto" data-ponto="entrega"></span></div><div class="opts" id="oEnt" role="radiogroup" aria-labelledby="lEnt">
@@ -3347,6 +3353,7 @@ const coach=document.createElement('div');coach.className='coach';coach.innerHTM
 const cNuv=nuvEm(coach.firstChild,{quadro:'perto',pose:'pronta'});let chapeuDela=CHAPEU;
 function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,sempre});
   if(view==='trio')return{...topo(trio.fala,false,true),pose:trio.pose,cara:trio.cara};
+  if(view==='clube')return clube.fala();
   if(view==='pick'){const Q=kitOf(pick_.id).escolha.qtd,f=Q-pickN();return f?topo(f===Q?`Escolha ${Q} dindins. Pode repetir sabor!`:f>1?`Faltam ${f}. Pode repetir sabor!`:'Só mais 1!'):topo('Fechou! Pode colocar no pedido.',true)}
   if(!(c.n+c.nk))return topo('Tá vazio aqui. Bora escolher?');
   if(view==='itens')return c.brinde?topo(`Tem ${brindeTxt(c.brinde)} de presente aí!`,true,true):c.promo?topo(`Seu desconto de ${brl(c.promo)} já entrou!`,true,true):topo('Confere se está tudo certo.');
@@ -3385,19 +3392,22 @@ function mensagem(c){const L=[`*Pedido Nuv Dindins* #${pedidoId}`,''];
   if(its.length){if(cart.k.length)L.push('*Dindins*');for(const[id,q]of its){const f=itemOf(id);L.push(`${q}x ${f.nome} — ${brl(f.preco*q)}`)}}
   if(cart.k.length){if(its.length)L.push('','*Kits*');for(const x of cart.k){const k=kitOf(x.id);L.push(`${x.q}x ${k.nome} — ${brl(k.preco*x.q)}`);if(x.sab)L.push(`   Sabores: ${saborTxt(x.sab)}`)}}
   if(c.brinde)L.push(`${c.brinde}x ${itemOf(BRINDE.id).nome} — de presente`);
+  if(c.clube?.vale)L.push(clube.naMensagem(c));
   L.push('',`Subtotal: ${brl(c.sub)}`);
   if(c.promo)L.push(`${PROMO.nome}: −${brl(c.promo)}`);
   if(c.cup)L.push(`Cupom ${cupom}: −${brl(c.cup)}`);
+  if(c.clube?.paga)L.push(`Prêmio do clube: ${brl(c.clube.paga)}`);
   L.push(`*Total: ${brl(c.total)}*${cli.entrega==='fora'?' + taxa de entrega':''}`,'');
   L.push(`*Nome:* ${cli.nome.trim()}`);
   L.push(`*Entrega:* ${ONDE()}${condo(cli.entrega)?'':' (taxa a combinar)'}`);
   if(cli.entrega==='fora'&&cli.ref.trim())L.push(`*Referência:* ${cli.ref.trim()}`);
   L.push(`*Pagamento:* ${COMOPAGA()}`);
   if(cli.obs.trim())L.push(`*Obs.:* ${cli.obs.trim()}`);
+  const fim=clube?.noFim();if(fim)L.push('',fim);
   return L.join('\n')}
 $('#panel').addEventListener('click',e=>{const a=e.target.closest('#send');if(!a)return;
   pedidoId=Math.random().toString(36).slice(2,6).toUpperCase();track('enviou');
-  const c=calc(),url=waLink(mensagem(c)),i={...cart.i},k=cart.k.map(x=>({...x}));a.href=url;
+  const c=calc(),url=waLink(mensagem(c)),i={...cart.i},k=cart.k.map(x=>({...x}));a.href=url;clube?.enviou(c,pedidoId);
   ultimo={t:Date.now(),id:pedidoId,total:c.total,url,pag:cli.pag,ent:cli.entrega,i,k};store.set('nuv.ultimo',ultimo);store.set('nuv.pedido',{t:Date.now(),i,k,enviado:true});
   setTimeout(()=>{view='ok';renderStep();$('#panel').scrollTop=0;$('#pt').focus({preventScroll:true})},300)});
 
@@ -3419,7 +3429,7 @@ function telaOk(){acabaFesta();const{id,total,url,pag,ent}=ultimo,pix=pag==='pix
   <h3>Falta só enviar no WhatsApp</h3><p>O pedido #${id} já está escrito lá. Toque em enviar e aguarde a gente confirmar.</p>
   ${pix?(comValor?`<div class="pixbox"><b>Pix de ${brl(total)}</b><p>Copie o código e cole no app do banco, em Pix › Copia e cola. Depois mande o comprovante no WhatsApp.</p><div class="code" id="pixCode">${esc(code)}</div><button class="btn" id="copy">Copiar código Pix</button><details><summary>Mostrar QR Code</summary>${qrSVG(code)}</details></div>`
     :`<div class="pixbox"><b>Pix depois da taxa</b><p>Como a entrega é em outro endereço, a gente confirma o valor com a taxa no WhatsApp. A chave Pix é o celular <strong>${esc(PIX.mostrar)}</strong> (${esc(PIX.nome)}).</p></div>`):''}
-  <a class="btn claro" href="${esc(url)}" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+  <a class="btn claro" href="${esc(url)}" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>${clube?.depois(ultimo)||''}
   <section class="viz" aria-labelledby="vzt"><h3 id="vzt">A nuvem de hoje</h3><div class="slot" id="vizSlot"></div><p>${esc(oQueFoi())}</p>
   <a class="btn zap" href="${esc(convite())}" target="_blank" rel="noopener" data-convida>${condo(ent)?'Mandar no grupo do prédio':'Mandar pra um amigo'}</a><small>Vai sem o seu nome e sem o seu endereço.</small></section>
   <button class="alt" id="again">Fazer outro pedido</button></div>`;
@@ -3446,16 +3456,20 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
     const add=[...document.querySelectorAll('.item .add')].find(b=>{const r=b.getBoundingClientRect();return r.top>80&&r.bottom<innerHeight-130});if(add&&!calc().n){add.classList.add('aponta');setTimeout(()=>add.classList.remove('aponta'),5000)}},16000)};
   ['pointerdown','scroll','keydown'].forEach(k=>addEventListener(k,arm,{passive:true}));arm()}
 
+/* ---------- Clube da Nuv: o clube.js usa estas peças e devolve os ganchos ---------- */
+clube=window.criaClube?criaClube({$,esc,brl,store,calm,track,toast,waLink,cli,saveCli,cart,calc,cartUI,itemOf,ITENS,PAINEL,SITE,CONDOS,WHATS_MOSTRAR,X,art,bag,curto,contador,fechado,renderStep,mostra,
+  menu:()=>menu,view:()=>view,fecha:closeSheet,fala:t=>guideSay(t,6000),poe:id=>setQ(id,1)}):null;
+
 /* ---------- início ---------- */
 $('#ftel').textContent='WhatsApp '+WHATS_MOSTRAR;$('#ftel').href=waLink();
 $('#help').href=waLink('Oi! Tenho uma dúvida sobre o cardápio.');
-chegada=quemChega();renderVolta();renderTicket();renderDays();renderAll();chovido=calc().premio;arruma();cartUI();syncPainel();track('visita');if(QUEM)track('veio_convite',QUEM);
+chegada=quemChega();renderVolta();renderTicket();renderDays();renderAll();chovido=calc().premio;arruma();cartUI();syncPainel();clube?.liga();track('visita');if(QUEM)track('veio_convite',QUEM);
 if(cena){cena.borda($('#s-kits'),'#4A388E');cena.borda($('#s-promos'),'#CDC6E4');
   $('.ctas a').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();cena.mergulha(()=>{const s=$('#sabores');if(location.hash!=='#sabores')try{history.pushState(null,'','#sabores')}catch(e){}s.tabIndex=-1;s.focus({preventScroll:true});s.scrollIntoView()})})}
 const oi=()=>{heroSay(ola());if(chegada==='meio'){hero.pose('segura');hero.cara('esperta')}else{hero.pose(innerWidth<760?'oiPerto':'oi');hero.acena(3)}heroVolta(2300)};
 // na primeira vez ela chega voando; quem só recarregou a página já encontra ela no lugar
 const jaChegou=(()=>{try{const v=sessionStorage.getItem('nuv.chegou');sessionStorage.setItem('nuv.chegou','1');return v}catch(e){return''}})();
-if(cena&&!jaChegou&&scrollY<innerHeight*.4&&!location.hash)cena.chega().then(oi);else setTimeout(oi,700);
+if(cena&&!jaChegou&&!clube?.quer&&scrollY<innerHeight*.4&&!location.hash)cena.chega().then(oi);else setTimeout(oi,700);
 // abertura parada: ela dá uma volta pelo céu (até duas vezes)
 if(cena){let voltas=0,parou;const arma=()=>{clearTimeout(parou);if(voltas<2)parou=setTimeout(async()=>{if(scrollY>innerHeight*.25||!$('#sheet').hidden||document.hidden||cena.voando||$('.arte').contains(document.activeElement))return arma();
     voltas++;heroVolta.para();await cena.volta();heroSay(pick(['Voltei! Fui ver se o seu tá gelado.','Tava dando uma volta. Já escolheu?','Dei uma volta no quarteirão. Tá um calor!']));hero.pose('oiPerto');hero.acena(2);heroVolta(2200);arma()},14000)};
