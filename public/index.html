@@ -101,6 +101,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .ticket::before,.ticket::after{content:"";position:absolute;z-index:1;right:89px;width:24px;height:13px;border:3px solid var(--navy)}
 .ticket::before{top:0;border-top:0;border-radius:0 0 13px 13px;background:var(--sky)}
 .ticket::after{bottom:0;border-bottom:0;border-radius:13px 13px 0 0;background:var(--navy)}
+.ticket .bd{display:block;height:62px}.ticket .bd svg,.ticket .bd img{display:block;height:100%;width:auto;margin:auto;overflow:visible;transform:rotate(7deg)}
 .ticket.off{--tk:var(--lilac)}
 /* o canhoto é um botão: rasgar leva até o sabor do dia (o desconto entra sozinho, com ou sem rasgar) */
 .ticket button.r{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -259,7 +260,7 @@ footer p{flex-basis:100%;margin:4px 0 0;max-width:60ch}
 .verp{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;width:100%;padding:11px 18px calc(15px + env(safe-area-inset-bottom));text-align:left}
 body:has(#sheet:not([hidden])) #cartbar{visibility:hidden}
 #cbT small{display:block;font:500 14px/1.3 var(--fb);white-space:nowrap}#cbT s{margin-left:7px;color:var(--lilac)}#cbT b{display:inline-block;font:700 23px/1.1 var(--fd)}
-#cbT.choveu b{color:var(--gold)!important}#cbT.agora b{animation:brotar .4s cubic-bezier(.3,1.9,.5,1)}
+#cbT em{color:var(--gold);font-style:normal;font-weight:700}@media (max-width:345px){#cbT em{display:block}}#cbT.agora em{display:inline-block;animation:brotar .4s cubic-bezier(.3,1.9,.5,1)}#cbT.choveu b{color:var(--gold)!important}#cbT.agora b{animation:brotar .4s cubic-bezier(.3,1.9,.5,1)}
 #gotas{position:fixed;inset:0;width:100%;height:100%;z-index:61;pointer-events:none}
 #cartbar .btn{min-height:50px;box-shadow:none;border-color:var(--cream)}
 #cartbar .btn.aponta{box-shadow:0 0 0 4px var(--gold)}
@@ -323,7 +324,7 @@ body:has(#sheet:not([hidden])) #cartbar{visibility:hidden}
 .nudge .add{flex:none;width:auto;max-width:54%;padding:4px 12px}
 .sum{display:grid;gap:7px;padding:18px 2px 6px;font:500 16px var(--fb);font-variant-numeric:tabular-nums}
 .sum div{display:flex;justify-content:space-between;gap:12px}
-.sum .d{color:#0F6B3B;font-weight:700}
+.sum .d{color:#0F6B3B;font-weight:700}.sum .d s{margin-right:4px;font-weight:500;color:var(--soft);text-decoration-color:var(--red)}
 .sum .tt{font:700 25px var(--fd);margin-top:3px}.sum .tt small{display:block;font:500 14px var(--fb);color:var(--soft);text-align:right}
 .lbl{display:block;font:700 17px/1.3 var(--fd);margin:16px 0 7px}.lbl small{font:500 14px var(--fb);color:var(--soft)}
 .opts{display:grid;gap:11px}
@@ -2723,12 +2724,16 @@ const SEMANA=[
   {nome:'Sexta geral',regra:'Leve 4 dindins de qualquer sabor e ganhe R$ 2.',min:4,desc:2},
   {nome:'Sábado',regra:'Leve 3 dindins de qualquer sabor e ganhe R$ 1.',min:3,desc:1}
 ];
+// Brinde com data: enquanto vale, toma o lugar da promoção do dia. A cada "cada" dindins, vai 1 do sabor "id" de presente.
+// Contam os dindins avulsos e os dos pacotes que o cliente monta. Ele não precisa colocar o brinde no pedido.
+// Acabou o brinde antes da hora? Mude o "ate" pra ontem, e a promoção de cada dia volta sozinha.
+const BRINDE={de:'2026-12-24',ate:'2026-12-27',id:'chocotone',cada:4,regra:'O dindin mais caro do cardápio vai de presente a cada 4 que você levar.'};
 // Kits com data: aparecem de "de" até "ate" (inclusive). escolha: o cliente monta os sabores.
 const KITS=[
   {id:'caixa-natal',nome:'Caixa de Natal Nuv',desc:'6 dindins numa caixinha de Natal: 2 Pavê da Vovó, 2 Chocotone e 2 Ninho c/ Nutella. Entrega dia 23 ou 24.',preco:48,antes:54,ate:'2026-12-23',poucas:true},
   {id:'confra',nome:'Pacote Confraternização',desc:'20 dindins pra firma, clínica, academia ou ceia de família grande. Os sabores a gente combina no WhatsApp.',preco:110,ate:'2026-12-23'},
   {id:'vale-25',nome:'Vale-Dindin R$ 25',desc:'Vale 4 dindins à escolha, pra usar em janeiro. Vai como cartãozinho ou arte no WhatsApp.',preco:25,ate:'2026-12-27'},
-  {id:'vale-50',nome:'Vale-Dindin R$ 50',desc:'Vale uma Caixa de Natal ou 8 dindins à escolha, pra usar em janeiro.',preco:50,ate:'2026-12-27'},
+  {id:'vale-50',nome:'Vale-Dindin R$ 50',desc:'Vale 8 dindins à escolha, pra usar em janeiro.',preco:50,ate:'2026-12-27'},
   {id:'ferias',nome:'Pacote Férias',desc:'10 dindins à sua escolha, entre os sabores de até R$ 7. Os últimos antes de janeiro!',preco:60,de:'2026-12-26',ate:'2026-12-27',escolha:{qtd:10,ate:7}}
 ];
 const FERIAS={de:'2026-12-28',ate:'2026-12-31',texto:'A Nuv está de férias e volta em janeiro.'};
@@ -2785,8 +2790,11 @@ const HOJE=window.__HOJE?new Date(window.__HOJE+'T12:00:00'):new Date();
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const hoje=ymd(HOJE),mes=HOJE.getMonth()+1,dia=HOJE.getDate();
 const TEMA=(mes===12||(mes===1&&dia<=6))?'natal':(mes===10&&dia>=15)?'halloween':'';
-const PROMO=SEMANA[HOJE.getDay()];
 const fechado=!!FERIAS&&hoje>=FERIAS.de&&hoje<=FERIAS.ate;
+const comBrinde=!!BRINDE&&!fechado&&hoje>=BRINDE.de&&hoje<=BRINDE.ate;
+const brindeTxt=q=>`${q} ${ITENS.find(f=>f.id===BRINDE.id).nome}${q>1?'s':''}`;
+const ateQuando=()=>BRINDE.ate===hoje?'Só até hoje.':`Só até ${['domingo','segunda','terça','quarta','quinta','sexta','sábado'][new Date(BRINDE.ate+'T12:00:00').getDay()]}.`;
+const PROMO=comBrinde?{nome:`Leva ${BRINDE.cada}, ganha ${brindeTxt(1)}`,regra:`${BRINDE.regra} ${ateQuando()}`,min:BRINDE.cada,desc:0}:SEMANA[HOJE.getDay()];
 const kitsAtivos=()=>fechado?[]:KITS.filter(k=>(!k.de||hoje>=k.de)&&(!k.ate||hoje<=k.ate));
 const diasAte=d=>Math.round((new Date(d+'T12:00:00')-new Date(hoje+'T12:00:00'))/864e5);
 let toastT;function toast(t){$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),2600)}
@@ -2855,7 +2863,7 @@ const itemOf=id=>menu.find(f=>f.id===id),kitOf=id=>KITS.find(k=>k.id===id);
 const persist=()=>store.set('nuv.pedido',{t:Date.now(),i:cart.i,k:cart.k});
 const curto=f=>f.curto||f.nome,real=v=>brl(v).replace(',00','');
 // o sabor que a promoção de hoje pede acabou? então ninguém promete o desconto
-const promoSemSabor=()=>!!PROMO.precisa&&!PROMO.precisa.some(id=>itemOf(id)?.disp);
+const promoSemSabor=()=>comBrinde?!itemOf(BRINDE.id)?.disp:!!PROMO.precisa&&!PROMO.precisa.some(id=>itemOf(id)?.disp);
 
 /* ---------- telas ---------- */
 const rs=t=>esc(t).replace(/R\$ /g,'R$\u00a0');   // o valor não se separa do R$
@@ -2863,24 +2871,30 @@ const rs=t=>esc(t).replace(/R\$ /g,'R$\u00a0');   // o valor não se separa do R
 function trocar(el,html,sel){const tinha=el.contains(document.activeElement);el.innerHTML=html;if(tinha)(el.querySelector(sel)||el.querySelector('button'))?.focus({preventScroll:true})}
 function renderTicket(){const el=$('#ticket');el.classList.toggle('off',fechado||promoSemSabor());
   if(fechado){el.innerHTML=`<div class="l"><h2>A Nuv tá de férias no fim de ano</h2><p>${esc(FERIAS.texto)} Dá uma olhada nos sabores pra já ir escolhendo!</p></div><div class="r">Volta em<b>jan</b></div>`;return}
+  if(comBrinde&&promoSemSabor()){el.innerHTML=`<div class="l"><h2>O ${esc(brindeTxt(1).slice(2))} de presente acabou</h2><p>Os outros sabores continuam no freezer, esperando você.</p></div><div class="r">Por hoje<b style="font-size:23px">acabou</b></div>`;return}
   if(promoSemSabor()){const am=new Date(HOJE);am.setDate(am.getDate()+1);const a=ymd(am),fer=FERIAS&&a>=FERIAS.de&&a<=FERIAS.ate;
     el.innerHTML=`<div class="l"><h2>${esc(PROMO.nome)}</h2><p>${esc(ITENS.find(f=>f.id===PROMO.precisa[0])?.nome||'O sabor de hoje')} acabou, e a promoção de hoje foi junto.${fer?'':` Amanhã tem ${esc(SEMANA[am.getDay()].nome)}!`}</p></div><div class="r">Por hoje<b style="font-size:23px">acabou</b></div>`;return}
-  const hh=23-new Date().getHours(),vale=`${PROMO.escala?'a partir de':'desconto de'}<b>R$ ${PROMO.desc}</b>`,foi=!!cena&&temCupom();el.classList.toggle('foi',foi);
-  const canhoto=!cena?`<div class="r">${vale}${hh<=3?'Acaba já já!':'Só hoje'}</div>`:foi?'<div class="r na">Cupom<b>na mão!</b></div>':`<button class="r" type="button" aria-label="Rasgar o cupom de hoje: desconto de R$ ${PROMO.desc}">${vale}<u>Puxe e rasgue</u></button>`;
-  el.innerHTML=`<div class="l"><h2>Hoje: ${esc(PROMO.nome)}</h2><p>${rs(PROMO.regra)}</p></div>${canhoto}`;
+  const hh=23-new Date().getHours(),vale=comBrinde?`<i class="bd">${bag(itemOf(BRINDE.id))}</i>de presente`:`${PROMO.escala?'a partir de':'desconto de'}<b>R$ ${PROMO.desc}</b>`,foi=!!cena&&temCupom();el.classList.toggle('foi',foi);
+  const canhoto=!cena?`<div class="r">${vale}${comBrinde?'':hh<=3?'Acaba já já!':'Só hoje'}</div>`:foi?'<div class="r na">Cupom<b>na mão!</b></div>':`<button class="r" type="button" aria-label="Rasgar o cupom de hoje: ${comBrinde?esc(PROMO.nome):`desconto de R$ ${PROMO.desc}`}">${vale}<u>Puxe e rasgue</u></button>`;
+  el.innerHTML=`<div class="l"><h2>${comBrinde?'':'Hoje: '}${esc(PROMO.nome)}</h2><p>${rs(PROMO.regra)}</p></div>${canhoto}`;
   if(cena&&!foi)ligaCupom(el.querySelector('.r'))}
 /* rasgar o cupom leva até o sabor do dia e cola o canhoto nele. É só um empurrão: o desconto é o mesmo de sempre e entra sozinho no pedido. */
 const temCupom=()=>{try{return sessionStorage.getItem('nuv.cupom')===hoje}catch(e){return cupomNaMao}};let cupomNaMao=false;
 const cartaoDoDia=()=>{const f=menu.find(daPromo);return f&&document.querySelector(`.item[data-id="${CSS.escape(f.id)}"]`)};
 const SELO=`<span class="selo" aria-hidden="true">R$ ${PROMO.desc}</span>`;
 function ligaCupom(bt){let alvo=null,jaTem=false;
-  cena.cupom(bt,{rasgou(){jaTem=calc().promo>0;alvo=jaTem?null:cartaoDoDia();cupomNaMao=true;try{sessionStorage.setItem('nuv.cupom',hoje)}catch(e){}track('cupom');calar();renderTicket();if(alvo){alvo.insertAdjacentHTML('beforeend',SELO);alvo.lastChild.classList.add('vem')}return!jaTem},
+  cena.cupom(bt,{rasgou(){jaTem=calc().premio>0;alvo=jaTem?null:cartaoDoDia();cupomNaMao=true;try{sessionStorage.setItem('nuv.cupom',hoje)}catch(e){}track('cupom');calar();renderTicket();if(alvo){alvo.insertAdjacentHTML('beforeend',SELO);alvo.lastChild.classList.add('vem')}return!jaTem},
     salto:()=>{if(jaTem)return;if(alvo)scrollTo(0,alvo.getBoundingClientRect().top+scrollY-Math.max(90,innerHeight*.3));else $('#sabores').scrollIntoView();if(!alvo){guideSay('Vem cá, cupom!',4000,false);guide.pose('comemora')}},
     destino:()=>alvo?alvo.querySelector('.selo'):$('#cartbar').hidden&&$('#ajuda').hidden?null:guideSlot,
     grudou(){const c=calc(),s=PROMO.precisa&&curto(itemOf(PROMO.precisa.find(id=>itemOf(id)?.disp)));alvo?.querySelector('.selo')?.classList.remove('vem');
-      guideSay(c.promo?'Esse já choveu no seu pedido!':c.n?`Cupom na mão! ${quantoFalta(c)}`:`Cupom na mão! Leva ${PROMO.min}${s?`, com 1 de ${s},`:''} que chove ${real(PROMO.desc)}.`,6500);guide.pose('joia');guide.cara('estrelas');guide.pula(56);guide.brilha(7);guiaVolta(3000);
+      guideSay(c.premio?'Esse já choveu no seu pedido!':c.n?`Cupom na mão! ${quantoFalta(c)}`:comBrinde?`Cupom na mão! Leva ${BRINDE.cada} que vai ${brindeTxt(1)} de presente.`:`Cupom na mão! Leva ${PROMO.min}${s?`, com 1 de ${s},`:''} que chove ${real(PROMO.desc)}.`,6500);guide.pose('joia');guide.cara('estrelas');guide.pula(56);guide.brilha(7);guiaVolta(3000);
       const b=alvo?.querySelector('.add');if(b){b.focus({preventScroll:true});b.classList.add('aponta');setTimeout(()=>b.classList.remove('aponta'),5000)}}})}
 function renderDays(){if(fechado){$('#s-promos').hidden=true;return}
+  if(comBrinde){const acabou=promoSemSabor();$('#s-promos').hidden=acabou;if(acabou)return;
+    $('#s-promos h2').textContent=PROMO.nome;$('#s-promos p').textContent=`O presente entra sozinho no seu pedido. ${ateQuando()}`;
+    const linha=(n,t,d)=>`<div class="day"><b>${n}</b><span><strong>${esc(t)}</strong>${rs(d)}</span></div>`,q=BRINDE.cada;
+    $('#days').innerHTML=linha(q,`${brindeTxt(1)} de presente`,`Qualquer sabor. Leva ${q}, chegam ${q+1}.`)+linha(q*2,`${brindeTxt(2)} de presente`,`Pra dividir com a casa toda. Leva ${q*2}, chegam ${q*2+2}.`)
+      +kitsAtivos().filter(k=>k.escolha&&!(k.de>hoje)).map(k=>linha(k.escolha.qtd,`${k.nome}, ${real(k.preco)}`,`Com ${brindeTxt(brindesDe(k.escolha.qtd))} de presente.`)).join('');return}
   const N=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
   $('#days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="day${d===HOJE.getDay()?' on':''}"><b>${d===HOJE.getDay()?'Hoje':N[d]}</b><span><strong>${esc(SEMANA[d].nome)}</strong>${rs(SEMANA[d].regra)}</span></div>`).join('')}
 // o sabor da promoção de hoje abre a categoria dele; os esgotados e os sem foto vão pro fim
@@ -2890,16 +2904,16 @@ function renderAll(){
   $('#s-kits').hidden=!ks.length;
   $('#kits').innerHTML=ks.map(k=>{const dd=diasAte(k.ate),left=k.de&&hoje<k.de?'':dd===0?'Último dia!':dd===1?'Termina amanhã':`Faltam ${dd} dias`;
     const av=[left,k.poucas?(left?'poucas unidades':'Poucas unidades'):''].filter(Boolean).join(' e ');
-    return`<article class="kit" data-k="${k.id}">${arteKit(k)}<div class="ib"><h3>${esc(k.nome).replace(/\S+-\S+/,'<span style="white-space:nowrap">$&</span>')}</h3><p class="desc">${esc(k.desc)}</p>${av?`<p class="aviso${dd<=1||k.poucas?' hot':''}">${av}</p>`:''}<div class="pe"><p class="price">${k.antes?`<s>${brl(k.antes)}</s>`:''}${brl(k.preco)}${k.antes?`<span class="save">economize ${brl(k.antes-k.preco)}</span>`:''}</p><div class="kctl">${kctl(k)}</div></div></div></article>`}).join('');
+    return`<article class="kit" data-k="${k.id}">${arteKit(k)}<div class="ib"><h3>${esc(k.nome).replace(/\S+-\S+/,'<span style="white-space:nowrap">$&</span>')}</h3><p class="desc">${esc(k.desc)}${comBrinde&&k.escolha&&!promoSemSabor()?` Vai com ${esc(brindeTxt(brindesDe(k.escolha.qtd)))} de presente.`:''}</p>${av?`<p class="aviso${dd<=1||k.poucas?' hot':''}">${av}</p>`:''}<div class="pe"><p class="price">${k.antes?`<s>${brl(k.antes)}</s>`:''}${brl(k.preco)}${k.antes?`<span class="save">economize ${brl(k.antes-k.preco)}</span>`:''}</p><div class="kctl">${kctl(k)}</div></div></div></article>`}).join('');
   $('#tabs').innerHTML=[...(ks.length?[['s-kits','Presentes']]:[]),...cats.map(c=>['c-'+c.id,c.tema?c.nome.replace('Especial de ',''):c.nome]),...(fechado?[]:[['s-promos','Promoções']])].map(([id,n])=>`<a href="#${id}" data-s="${id}">${esc(n)}</a>`).join('');
   $('#menu').innerHTML=cats.map(c=>{const l=menu.filter(f=>f.cat===c.id).sort((a,b)=>daPromo(b)-daPromo(a)||b.disp-a.disp||!!b.foto-!!a.foto);
     return`<section class="cat${c.tema?' esp':''}" id="c-${c.id}"><h2>${esc(c.nome)}</h2>${c.sub?`<p>${esc(c.sub)}</p>`:''}<div class="list${l.length%3===0?' tres':''}">${l.map(item).join('')}</div></section>`}).join('');
   spy()}
 function arteKit(k){const fs=(k.escolha?menu.filter(f=>f.disp&&f.foto&&f.preco<=k.escolha.ate).map(f=>f.id):KIT_FOTOS[k.id]||[]).map(id=>ITENS.find(f=>f.id===id)).filter(Boolean).slice(0,3);
   return fs.length?`<div class="tile trio">${fs.map(f=>`<span class="mini" aria-hidden="true">${art(f)}</span>`).join('')}</div>`:`<div class="tile"><span class="vale" aria-hidden="true">Vale-Dindin<b>${brl(k.preco).replace(',00','')}</b></span></div>`}
-function item(f){const hot=daPromo(f);return`<article class="item${f.disp?'':' out'}" data-id="${esc(f.id)}">
+function item(f){const hot=daPromo(f),dado=comBrinde&&f.id===BRINDE.id&&f.disp;return`<article class="item${f.disp?'':' out'}" data-id="${esc(f.id)}">
   <button class="tile" type="button" aria-label="O que a Nuv acha de ${esc(f.nome)}">${art(f)}</button>
-  <div class="ib">${hot||f.nota?`<div class="tags">${hot?'<span class="tag day">Promoção de hoje</span>':''}${f.nota?`<span class="tag">${esc(f.nota)}</span>`:''}</div>`:''}<h3>${esc(f.nome)}</h3>${f.desc?`<p class="desc">${esc(f.desc)}</p>`:''}
+  <div class="ib">${hot||dado||f.nota?`<div class="tags">${hot?'<span class="tag day">Promoção de hoje</span>':''}${dado?`<span class="tag day">De presente a cada ${BRINDE.cada}</span>`:''}${f.nota?`<span class="tag">${esc(f.nota)}</span>`:''}</div>`:''}<h3>${esc(f.nome)}</h3>${f.desc?`<p class="desc">${esc(f.desc)}</p>`:''}
   <div class="pe"><p class="price">${brl(f.preco)}</p><div class="ctl">${ctl(f)}</div></div></div>${hot&&cena&&temCupom()?SELO:''}</article>`}
 const contador=(q,attr,nome,max)=>`<span class="stp"><button ${attr}="-1" aria-label="Tirar um ${esc(nome)}"${q?'':' disabled'}>−</button><b>${q}</b><button ${attr}="1" aria-label="Mais um ${esc(nome)}"${max?' disabled':''}>+</button></span>`;
 function ctl(f){if(!f.disp)return'<span class="soldout">Acabou por hoje</span>';if(fechado)return'';const q=cart.i[f.id]||0;
@@ -2921,6 +2935,7 @@ async function syncPainel(){if(!PAINEL.url||!PAINEL.chave)return;
     $('#live').hidden=false;renderTicket();renderAll();cartUI();if(chegada!=='agora')renderVolta();if(!chovendo)arruma();if(!$('#sheet').hidden&&(view==='itens'||view==='rever'))renderStep()}catch(e){}}
 
 /* ---------- contas ---------- */
+const brindesDe=q=>Math.floor(q/BRINDE.cada);
 function calc(ped=cart){let subI=0,n=0,subK=0,nk=0;
   for(const[id,q]of Object.entries(ped.i)){const f=itemOf(id);if(!f){delete ped.i[id];continue}subI+=f.preco*q;n+=q}
   ped.k=ped.k.filter(x=>kitsAtivos().some(k=>k.id===x.id));for(const x of ped.k){subK+=kitOf(x.id).preco*x.q;nk+=x.q}
@@ -2929,14 +2944,17 @@ function calc(ped=cart){let subI=0,n=0,subK=0,nk=0;
   promo=Math.min(promo,subI);
   let cup=0;if(cupom){const c=CUPONS[cupom],base=subI+subK-promo;if(c&&(!c.minimo||base>=c.minimo))cup=c.tipo==='%'?Math.round(base*c.valor)/100:c.valor;cup=Math.min(cup,base)}
   const sub=subI+subK,total=Math.round((sub-promo-cup)*100)/100;
-  const falta=Math.max(0,p.min-n),semSabor=promoSemSabor(),precisaFalta=n>0&&!temSabor&&!fechado?p.precisa.filter(id=>itemOf(id)?.disp):[];
+  // o brinde não mexe no total. premio: o que a Nuv chove, em reais de desconto ou em brindes
+  const leva=n+ped.k.reduce((a,x)=>a+(kitOf(x.id).escolha?.qtd||0)*x.q,0),brinde=comBrinde&&!promoSemSabor()?brindesDe(leva):0,premio=comBrinde?brinde:promo;
+  const falta=comBrinde?leva%p.min?p.min-leva%p.min:leva?0:p.min:Math.max(0,p.min-n),semSabor=promoSemSabor(),precisaFalta=n>0&&!temSabor&&!fechado?p.precisa.filter(id=>itemOf(id)?.disp):[];
   let dica='';
-  if(!fechado&&n&&!semSabor){if(falta)dica=`Falta${falta>1?'m':''} ${falta} dindin${falta>1?'s':''} pro desconto de hoje`;
+  if(comBrinde){if(leva&&!semSabor)dica=!falta?(brinde>1?`${brindeTxt(brinde)} de presente já entraram!`:`Seu ${brindeTxt(1).slice(2)} de presente já entrou!`):`${brinde?`Já ganhou ${brindeTxt(brinde)}. `:''}Falta${falta>1?'m':''} ${falta} pra ${brinde?'mais 1.':`ganhar ${brindeTxt(1)}`}`}
+  else if(!fechado&&n&&!semSabor){if(falta)dica=`Falta${falta>1?'m':''} ${falta} dindin${falta>1?'s':''} pro desconto de hoje`;
     else if(!temSabor)dica=`Coloque 1 ${itemOf(precisaFalta[0]).nome} e ganhe ${brl(p.desc)}`;
     else if(p.escala)dica=`Desconto de ${brl(promo)}. Com mais 1, vira ${brl(promo+1)}`;
     else dica=`Desconto de ${brl(promo)} liberado`}
-  const prog=fechado||!n?0:Math.min(1,(n/p.min)*(temSabor||n<p.min?1:.85));
-  return{n,nk,subI,subK,sub,promo,cup,total,dica,falta,precisaFalta,prog}}
+  const prog=comBrinde?(leva%p.min||(leva?p.min:0))/p.min:fechado||!n?0:Math.min(1,(n/p.min)*(temSabor||n<p.min?1:.85));
+  return{n,nk,subI,subK,sub,promo,brinde,premio,cup,total,dica,falta,precisaFalta,prog}}
 
 /* ---------- a fala da Nuv na página ---------- */
 // Com pedido, ela fala na faixa da barra. Sem pedido, aparece no canto só enquanto fala.
@@ -2950,13 +2968,13 @@ function calar(){clearTimeout(falaT);falando='';$('#ajuda').hidden=true;$('#ajud
 let chovido=0;
 // calada: vem uma fala dela em seguida, então o texto da faixa espera
 function cartUI(calada){const c=calc(),n=c.n+c.nk,b=$('#cartbar');b.hidden=!n||fechado;
-  chovido=$('#sheet').hidden?Math.min(chovido,c.promo):c.promo;const vemAi=c.promo-chovido,tot=$('#cbT');
+  chovido=$('#sheet').hidden?Math.min(chovido,c.premio):c.premio;const vemAi=c.premio-chovido,tot=$('#cbT');
   if(!b.hidden){$('#ajuda').hidden=true;$('#assBarra').append(guideSlot)}
   document.querySelectorAll('.item').forEach(e=>{const q=cart.i[e.dataset.id]||0;e.classList.toggle('tem',!!q);cena?.calda(e,caldaDe(itemOf(e.dataset.id)),q)});
   document.querySelectorAll('.kit').forEach(e=>e.classList.toggle('tem',cart.k.some(k=>k.id===e.dataset.k)));
-  tot.innerHTML=`<small>${n} ${n===1?'item':'itens'}${chovido?`<s>${brl(c.total+c.promo)}</s>`:''}</small><b class="price" style="color:inherit">${brl(c.total+vemAi)}</b>`;
+  tot.innerHTML=`<small>${n} ${n===1?'item':'itens'}${!chovido?'':comBrinde?` <em>+ ${esc(brindeTxt(chovido))}</em>`:`<s>${brl(c.total+c.promo)}</s>`}</small><b class="price" style="color:inherit">${brl(c.total+(comBrinde?0:vemAi))}</b>`;
   if(chegada==='meio')renderVolta();
-  tot.classList.toggle('choveu',!!chovido);tot.classList.remove('agora');
+  tot.classList.toggle('choveu',!!chovido&&!comBrinde);tot.classList.remove('agora');
   if(!falando&&!vemAi&&!calada)$('#cbH').textContent=c.dica||'Quer mais algum? Se não, toque em Ver pedido.';
   b.style.setProperty('--p',c.dica?Math.min(1,Math.max(0,c.prog)):0)}
 
@@ -3017,13 +3035,15 @@ let chovendo=false,nuvem=0,voando=0;
 const camadas=()=>chovido?[]:ordem.filter(id=>cart.i[id]).slice(-Math.min(4,PROMO.min)).map((id,i,l)=>({cor:caldaDe(itemOf(id)),n:Math.min(3,l.length-i)}));
 // jeito de ficar quando nada está acontecendo: com calda ela tira o gorro, depois da chuva põe de volta
 function arruma(){const l=camadas(),quer=l.length?null:CHAPEU;guide.calda(l);guide.vai({y:0,ex:1,ey:1,mur:l.length>2?7:l.length>1?3:0});if(!!quer!==guide.temAcessorio)guide.acessorio(quer,{quieto:true})}
-function quantoFalta(c){if(!c.n||promoSemSabor())return'';if(c.promo)return PROMO.escala?`Com mais 1, chove mais ${real(1)}!`:'';
+function quantoFalta(c){if(!c.n||promoSemSabor())return'';
+  if(comBrinde)return c.brinde?(c.falta===1?`Só mais 1 e vai outro ${brindeTxt(1).slice(2)}!`:''):c.falta>1?`Com mais ${c.falta}, vai ${brindeTxt(1)} de presente.`:`Só mais 1 e o ${brindeTxt(1).slice(2)} é seu!`;
+  if(c.promo)return PROMO.escala?`Com mais 1, chove mais ${real(1)}!`:'';
   const s=c.precisaFalta[0]&&curto(itemOf(c.precisaFalta[0]));
   if(c.falta>1)return s?`Com mais ${c.falta} (1 de ${s}), chove ${real(PROMO.desc)}.`:`Com mais ${c.falta}, chove ${real(PROMO.desc)} de desconto.`;
   if(c.falta)return s?`Só mais 1, e tem que ser ${s}.`:`Só mais 1 e chove ${real(PROMO.desc)}!`;
   return`Coloca 1 de ${s} que eu chovo!`}
 async function pinga(f,de,primeiro,atraso=0){const v=++vez,vale=()=>v===vez&&!chovendo&&$('#sheet').hidden,cor=caldaDe(f);
-  const garantido=chovido>0&&calc().promo<=chovido;   // desconto já no bolso: ela come em vez de juntar mais calda
+  const garantido=chovido>0&&calc().premio<=chovido;   // desconto já no bolso: ela come em vez de juntar mais calda
   guiaVolta.para();guide.veste(null);voando++;if(atraso)await wait(atraso);
   if(!calm&&de){if(!garantido&&!chovendo&&guide.temAcessorio)guide.tiraAcessorio();
     if(!chovendo){guide.cara('surpresa');guide.olha(...de,900)}
@@ -3031,15 +3051,15 @@ async function pinga(f,de,primeiro,atraso=0){const v=++vez,vale=()=>v===vez&&!ch
   voando--;if(chovendo||!$('#sheet').hidden)return;   // no meio da chuva, o fim dela acerta tudo
   if(!garantido){if(calm)arruma();else{guide.despeja(cor);guide.amassa(.9);respinga(guide.onde(313,146),cor,7)}}
   guide.frente();if(voando)return;
-  const c=calc();if(c.promo>chovido)return chuva();if(!vale())return;
-  const falta=quantoFalta(c);guideSay(garantido||!falta?COMENTA(f):c.precisaFalta.length?falta:`${curto(f)}! ${falta}`,garantido?3000:4200);reage(f,'pronta',vale);guiaVolta(1900);
+  const c=calc();if(c.premio>chovido)return chuva();if(!vale())return;
+  const falta=quantoFalta(c);guideSay((garantido&&!comBrinde)||!falta?COMENTA(f):c.precisaFalta.length?falta:`${curto(f)}! ${falta}`,garantido?3000:4200);reage(f,'pronta',vale);guiaVolta(1900);
   if(primeiro)dicaPedido()}
 // uma vez só: onde toca quando terminar
 function dicaPedido(){const v=vez;if(store.get('nuv.dicaPedido',false))return;setTimeout(()=>{if(v!==vez||chovendo||!$('#sheet').hidden||$('#cartbar').hidden)return;store.set('nuv.dicaPedido',true);
   guideSay('Quando terminar de escolher, toque em Ver pedido.',4200);guide.pose('apontaBaixo');guiaVolta(4000);const b=$('#verPedido .btn');b.classList.add('aponta');setTimeout(()=>b.classList.remove('aponta'),4500)},4300)}
-async function chuva(){const v=++nuvem,vale=()=>v===nuvem,mais=chovido>0,cores=guide.camadas.length?guide.camadas.map(x=>x.cor):ordem.slice(-3).map(id=>caldaDe(itemOf(id)));
-  const cai=()=>{const ganho=calc().promo-chovido;if(ganho<=0)return 0;chovido+=ganho;cartUI();$('#cbT').classList.add('agora');track('choveu');return ganho};
-  const conta=ganho=>guideSay(mais?`Choveu mais ${real(ganho)}!`:`Choveu ${real(ganho)} de desconto!`,4600,false);
+async function chuva(){const v=++nuvem,vale=()=>v===nuvem,mais=chovido>0,cores=guide.camadas.length?guide.camadas.map(x=>x.cor):[...cart.k.flatMap(x=>Object.keys(x.sab||{})),...ordem].slice(-3).map(id=>caldaDe(itemOf(id)));
+  const cai=()=>{const ganho=calc().premio-chovido;if(ganho<=0)return 0;chovido+=ganho;cartUI();$('#cbT').classList.add('agora');track('choveu');return ganho};
+  const conta=ganho=>guideSay(comBrinde?`Chove${ganho>1?'ram':'u'} ${mais?'mais ':''}${brindeTxt(ganho)}${mais?'':' de presente'}!`:mais?`Choveu mais ${real(ganho)}!`:`Choveu ${real(ganho)} de desconto!`,4600,false);
   vez++;chovendo=true;guiaVolta.para();guide.veste(null);guide.pose('pronta');
   if(calm){const g=cai();chovendo=false;arruma();guide.pose('joia');guide.cara('risada');if(g)conta(g);return guiaVolta(2600)}
   guideSay(mais?'Lá vem mais chuva…':'Encheu! Vai chover…',9000,false);await wait(mais?160:420);if(!vale())return;
@@ -3050,7 +3070,7 @@ async function chuva(){const v=++nuvem,vale=()=>v===nuvem,mais=chovido>0,cores=g
   const ganho=cai();if(ganho)conta(ganho);await agua;if(!vale())return;
   guide.vai({y:0,ex:1,ey:1});await wait(300);if(!vale())return;
   if(ganho){guide.pose('vibra');guide.cara('estrelas');guide.brilha(7);await guide.pula(64);await wait(900);if(!vale())return}
-  chovendo=false;if(calc().promo>chovido)return chuva();   // entrou mais dindin durante a chuva
+  chovendo=false;if(calc().premio>chovido)return chuva();   // entrou mais dindin durante a chuva
   if(!ganho)calar();   // tiraram um dindin no meio: a promoção se foi
   if(chovido&&CHAPEU&&!guide.temAcessorio)guide.acessorio(CHAPEU);if(!chovido)arruma();
   guide.pose(chovido?'joia':'pronta');guide.cara('feliz');dicaPedido()}
@@ -3086,10 +3106,10 @@ const comMais=sabores=>{const i={...cart.i};for(const f of sabores)i[f.id]=(i[f.
 function abreTrio(){if(fechado)return nuvEscolhe();
   if(!menu.some(f=>f.disp)){guideSay('Hoje acabou tudo! Amanhã tem mais.');return}
   const c=calc();   // pedido vazio: monta a promoção inteira; começado: só o que falta; com desconto: mais um
-  trio={vagas:!c.n?PROMO.min:c.promo||promoSemSabor()?1:Math.max(1,c.falta)};perguntaTrio();openSheet('trio')}
+  trio={vagas:!c.n?PROMO.min:c.premio||promoSemSabor()?1:Math.max(1,c.falta)};perguntaTrio();openSheet('trio')}
 function perguntaTrio(){const n=calc().n;Object.assign(trio,{fase:'pergunta',fala:n?(trio.vagas>1?`Escolho ${trio.vagas} pra você. Qual é a vontade?`:'Mais um? Qual é a vontade?'):'Qual é a vontade de hoje?',pose:'pensa',cara:'pensando'})}
-function sorteiaTrio(v){const tem=menu.filter(f=>f.disp),precisa=!promoSemSabor()&&PROMO.precisa&&!PROMO.precisa.some(id=>cart.i[id]);
-  const fila=[...new Set([...v.sabores.map(itemOf).filter(f=>f?.disp),...tem])].sort((a,b)=>!!cart.i[a.id]-!!cart.i[b.id]);   // novidade primeiro
+function sorteiaTrio(v){const pode=f=>f?.disp&&!(comBrinde&&f.id===BRINDE.id),tem=menu.filter(pode),precisa=!promoSemSabor()&&PROMO.precisa&&!PROMO.precisa.some(id=>cart.i[id]);
+  const fila=[...new Set([...v.sabores.map(itemOf).filter(pode),...tem])].sort((a,b)=>!!cart.i[a.id]-!!cart.i[b.id]);   // novidade primeiro
   const solto=f=>v.sabores.includes(f.id)&&!cart.i[f.id];for(let i=0;i<fila.length-1;i++)if(solto(fila[i])&&solto(fila[i+1])&&Math.random()<.5)[fila[i],fila[i+1]]=[fila[i+1],fila[i]];
   const dia=precisa&&tem.find(f=>PROMO.precisa.includes(f.id));if(dia){fila.splice(fila.indexOf(dia),1);fila.unshift(dia)}
   const sabores=fila.splice(0,trio.vagas);for(let i=0;sabores.length<trio.vagas;i++)sabores.push(sabores[i]);
@@ -3099,7 +3119,7 @@ async function montaTrio(v){const t=trio;sorteiaTrio(v);Object.assign(t,{fase:'p
   Object.assign(t,{fase:'pronto',fala:cena&&v.segredo?'Tá congelado! Esfrega o gelo pra descobrir.':v.fala,pose:'joia',cara:'risada',gelo:null,aberto:!cena||!v.segredo});renderStep();cNuv.pula(50);cNuv.brilha(5)}
 const cartaTrio=(f,i,atraso)=>`<button class="t3c vira" type="button" data-troca="${i}" style="animation-delay:${atraso}ms" aria-label="Trocar ${esc(f.nome)} por outro sabor"><span>${art(f)}</span>${daPromo(f)?'<em>Do dia</em>':''}<b>${esc(curto(f))}</b><i>${brl(f.preco)}</i></button>`;
 function contaTrio(){const n=trio.sabores.length,c=calc(),com=comMais(trio.sabores),ganho=com.promo-c.promo,soma=trio.sabores.reduce((a,f)=>a+f.preco,0);
-  const nota=ganho>0?(c.n?`Com ${n>1?'eles':'ele'}, chove ${real(ganho)} de desconto.`:`Já com ${real(ganho)} de desconto: ${PROMO.nome}.`):com.precisaFalta.length&&!com.falta?`Sem ${curto(itemOf(com.precisaFalta[0]))}, o desconto de hoje não entra.`:'';
+  const nota=com.brinde>c.brinde?`Com ${n>1?'eles':'ele'}, vai ${brindeTxt(com.brinde-c.brinde)} de presente.`:ganho>0?(c.n?`Com ${n>1?'eles':'ele'}, chove ${real(ganho)} de desconto.`:`Já com ${real(ganho)} de desconto: ${PROMO.nome}.`):com.precisaFalta.length&&!com.falta?`Sem ${curto(itemOf(com.precisaFalta[0]))}, o desconto de hoje não entra.`:'';
   return`${ganho>0?`<s>${brl(soma)}</s> `:''}${brl(soma-ganho)}${n>1?[' os dois',' os três',' os quatro'][n-2]||` os ${n}`:''}${nota?`<small>${esc(nota)}</small>`:''}`}
 function telaTrio(){const t=trio,topo=HD('Escolhe pra mim','','grande'),P=$('#panel');
   if(t.fase==='pergunta'){const ops=VONTADES.map(v=>({v,l:v.sabores.map(itemOf).filter(f=>f?.disp)})).filter(o=>o.l.length);
@@ -3156,12 +3176,12 @@ const STEPS=['itens','entrega','pagamento'];
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 const HD=(t,step,fala='')=>`<div class="hd"><div class="r1"><h2 id="pt" tabindex="-1">${t}</h2>${step?`<button class="dicas" data-coach>${dicas?'Desligar dicas':'Ligar dicas'}</button>`:''}<button class="x" aria-label="Fechar">${X}</button></div>${step?`<div class="prog">${['Pedido','Entrega','Pagamento'].map((s,i)=>`<span class="${i<=STEPS.indexOf(step)?'on':''}"${i===STEPS.indexOf(step)?' aria-current="step"':''}>${s}</span>`).join('')}</div>`:''}</div>${step==='entrega'?'':`<div class="fala ${fala}" data-ponto="topo"></div>`}`;
 const saborTxt=sab=>Object.entries(sab).map(([id,q])=>`${q} ${itemOf(id)?.nome||ITENS.find(f=>f.id===id)?.nome||id}`).join(', ');
-const SUM=c=>`<div class="sum" id="resumo"><div><span>Subtotal</span><span>${brl(c.sub)}</span></div>${c.promo?`<div class="d"><span>${esc(PROMO.nome)}</span><span>−${brl(c.promo)}</span></div>`:''}${c.cup?`<div class="d"><span>Cupom ${esc(cupom)}</span><span>−${brl(c.cup)}</span></div>`:''}<div class="tt"><span>Total</span><span>${brl(c.total)}${cli.entrega==='fora'&&view!=='itens'?'<small>mais a taxa de entrega</small>':''}</span></div></div>`;
+const SUM=c=>`<div class="sum" id="resumo"><div><span>Subtotal</span><span>${brl(c.sub)}</span></div>${c.promo?`<div class="d"><span>${esc(PROMO.nome)}</span><span>−${brl(c.promo)}</span></div>`:''}${c.brinde?`<div class="d"><span>${esc(brindeTxt(c.brinde))} de presente</span><span><s>${brl(itemOf(BRINDE.id).preco*c.brinde)}</s> grátis</span></div>`:''}${c.cup?`<div class="d"><span>Cupom ${esc(cupom)}</span><span>−${brl(c.cup)}</span></div>`:''}<div class="tt"><span>Total</span><span>${brl(c.total)}${cli.entrega==='fora'&&view!=='itens'?'<small>mais a taxa de entrega</small>':''}</span></div></div>`;
 // Os itens do pedido com o contador e, faltando pouco pro desconto, o empurrão.
 function LINHAS(c){const linha=(attr,nome,det,preco,ct)=>`<li ${attr}><span class="nm">${esc(nome)}<small>${det?esc(det)+'<br>':''}${brl(preco)}</small></span>${ct}</li>`;
   const li=[...Object.entries(cart.i).map(([id,q])=>{const f=itemOf(id);return linha(`data-id="${esc(id)}"`,f.nome,q>1?`${brl(f.preco)} cada`:'',f.preco*q,contador(q,'data-d',f.nome))}),
     ...cart.k.map((x,i)=>{const k=kitOf(x.id);return linha(`data-ki="${i}"`,k.nome,x.sab?saborTxt(x.sab):'',k.preco*x.q,contador(x.q,'data-kq',k.nome,!!x.sab))})];
-  const sug=promoSemSabor()||c.promo?null:c.precisaFalta[0]&&c.falta===0?itemOf(c.precisaFalta[0]):c.falta&&c.n?(itemOf(PROMO.precisa?.find(id=>itemOf(id)?.disp&&!cart.i[id]))||itemOf(Object.keys(cart.i)[0])):null;
+  const sug=promoSemSabor()||c.promo||(c.brinde&&c.falta>1)?null:c.precisaFalta[0]&&c.falta===0?itemOf(c.precisaFalta[0]):c.falta&&c.n?(itemOf(PROMO.precisa?.find(id=>itemOf(id)?.disp&&!cart.i[id]))||itemOf(Object.keys(cart.i)[0])):null;
   return`<ul class="lines">${li.join('')}</ul>${sug?`<div class="nudge"><span>${esc(c.dica)}</span><button class="add" data-add="${esc(sug.id)}">Mais 1 ${esc(sug.nome)}</button></div>`:''}`}
 const PRESENTE='<svg viewBox="-30 -30 60 60"><rect x="-23" y="-12" width="46" height="35" rx="5" fill="#C8283C" stroke="#131736" stroke-width="3"/><rect x="-26" y="-20" width="52" height="13" rx="4" fill="#E0475A" stroke="#131736" stroke-width="3"/><path d="M-5 -20h10V23h-10z" fill="#FFD66B" stroke="#131736" stroke-width="2.4"/><path d="M0 -20c-14 2-17-9-9-9 6 0 9 9 9 9s3-9 9-9c8 0 5 11-9 9z" fill="#FFD66B" stroke="#131736" stroke-width="2.4" stroke-linejoin="round"/></svg>';
 const ONDE=()=>condo(cli.entrega)?`Condomínio ${CONDOS[cli.entrega]}, bloco ${cli.bloco.trim()}, apto ${cli.apto.trim()}`:['rua','num','bairro','comp'].map(k=>cli[k].trim()).filter(Boolean).join(', ');
@@ -3188,7 +3208,7 @@ function desenharPasso(){const c=calc(),P=$('#panel');
     ${Object.keys(CUPONS).length?`<label class="lbl" for="cupIn">Cupom</label><div class="dois"><input class="in" id="cupIn" placeholder="Ex.: BEMVINDO" autocomplete="off" autocapitalize="characters" value="${esc(cupom||'')}"><button class="btn claro" id="cupOk">Aplicar</button></div><p class="err" id="cupErr" role="alert"></p>`:''}
     ${SUM(c)}<a class="alt" href="${esc(waLink('Oi! Quero fazer um pedido.'))}" target="_blank" rel="noopener">Prefiro pedir conversando</a>
     <div class="nav one"><button class="btn" data-go="entrega">Continuar</button></div>`;
-    if(cena)cena.caixa.mostra($('#lugarCaixa'),[...Object.entries(cart.i).flatMap(([id,q])=>Array.from({length:q},()=>({id,tipo:'d',html:bag(itemOf(id))}))),...cart.k.flatMap(x=>Array.from({length:x.q},()=>({id:'k:'+x.id,tipo:'k',html:PRESENTE})))]);return}
+    if(cena)cena.caixa.mostra($('#lugarCaixa'),[...Object.entries(cart.i).flatMap(([id,q])=>Array.from({length:q},()=>({id,tipo:'d',html:bag(itemOf(id))}))),...Array.from({length:c.brinde},()=>({id:'brinde',tipo:'d',html:bag(itemOf(BRINDE.id))})),...cart.k.flatMap(x=>Array.from({length:x.q},()=>({id:'k:'+x.id,tipo:'k',html:PRESENTE})))]);return}
   if(view==='entrega'){track('entrega');
     P.innerHTML=HD('Entrega','entrega')+campo('nome','Seu nome','autocomplete="name"','',true)+`
     <div class="linha"><span class="lbl" id="lEnt">Onde entregar?</span><span class="ponto" data-ponto="entrega"></span></div><div class="opts" id="oEnt" role="radiogroup" aria-labelledby="lEnt">
@@ -3205,7 +3225,7 @@ function desenharPasso(){const c=calc(),P=$('#panel');
       <label class="opt"><input type="radio" name="pag" value="dinheiro"${cli.pag==='dinheiro'?' checked':''}><span>Dinheiro<small>Na entrega</small></span></label>
       <label class="opt"><input type="radio" name="pag" value="cartao"${cli.pag==='cartao'?' checked':''}><span>Cartão<small>Na entrega</small></span></label></div>
     <div id="mTroco">${campo('troco','Troco pra quanto?'+OPC,'autocomplete="off" inputmode="decimal" placeholder="Ex.: 50"')}</div>
-    <label class="lbl" for="f-obs">Quer avisar algo?${OPC}</label><textarea class="in" id="f-obs" name="obs" data-c="obs" autocomplete="off" placeholder="Ex.: entregar depois das 18h">${esc(cli.obs)}</textarea>
+    <label class="lbl" for="f-obs">Quer avisar algo?${OPC}</label><textarea class="in" id="f-obs" name="obs" data-c="obs" autocomplete="off" placeholder="${comBrinde?'Ex.: é presente pro apê 302. Recado: Feliz Natal!':'Ex.: entregar depois das 18h'}">${esc(cli.obs)}</textarea>
     ${SUM(c)}${CONFIRMA}<div class="nav"><button class="btn claro" data-go="entrega">Voltar</button>${ENVIAR}</div>`;syncMore();return}
   // quem repete o último pedido cai direto aqui: o endereço e o pagamento já estão salvos
   if(view==='rever'){track('entrega');track('pagamento');
@@ -3265,7 +3285,7 @@ function renderVolta(){const el=$('#volta');if(chegada==='meio'&&!(calc().n+calc
   const quais=[...Object.entries(p.i).map(([id,q])=>`${q} ${curto(saborDe(id)||{nome:id})}`),...p.k.map(x=>`${x.q} ${kitOf(x.id)?.nome||'kit'}`)];if(quais.length>4)quais.splice(3,99,`mais ${quais.length-3}`);
   const pix=agora&&ultimo.pag==='pix'&&condo(ultimo.ent),fotos=saboresDe(p).slice(0,3);
   const[h,nota,sim,faz,nao]=agora?['Pedido montado',`Pedido #${ultimo.id}, ${brl(ultimo.total)}`,pix?'Ver o código Pix':'Ver o pedido','ok','Fazer outro']
-    :[chegada==='meio'?'Você parou aqui':'Seu último pedido',brl(c.total)+(c.promo?', já com o desconto de hoje':'')+(p.sem.length?`. Hoje não tem ${emFrase(p.sem)}`:''),...(chegada==='meio'?['Continuar pedido','continua','Começar outro']:['Quero o de sempre','sempre','Quero outro'])];
+    :[chegada==='meio'?'Você parou aqui':'Seu último pedido',brl(c.total)+(c.brinde?`, com ${brindeTxt(c.brinde)} de presente`:c.promo?', já com o desconto de hoje':'')+(p.sem.length?`. Hoje não tem ${emFrase(p.sem)}`:''),...(chegada==='meio'?['Continuar pedido','continua','Começar outro']:['Quero o de sempre','sempre','Quero outro'])];
   el.innerHTML=`<span class="vf" aria-hidden="true">${fotos.map(f=>`<i>${art(f)}</i>`).join('')}</span><div><h2 id="vt">${h}</h2><p>${esc(emFrase(quais))}</p><small>${esc(nota)}</small></div><div class="va"><button class="btn" type="button" data-volta="${faz}">${sim}</button><button class="alt" type="button" data-volta="outro">${nao}</button></div>`}
 function zera(){cart.i={};cart.k=[];ordem=[];cupom=null;chegada='';persist();renderVolta();renderAll();arruma();cartUI()}
 function deSempre(){const u=deNovo(ultimo);track('repetiu');track('abriu_pedido');
@@ -3298,9 +3318,9 @@ $('#panel').addEventListener('click',e=>{
   if(e.target.closest('[data-outra]')){trio.parado=false;perguntaTrio();renderStep();return}
   if(e.target.closest('[data-leva]')){levaTrio();return}
   if(e.target.closest('[data-close]')){closeSheet();$('#sabores').scrollIntoView({behavior:calm?'auto':'smooth'});return}
-  const ad=e.target.closest('[data-add]');if(ad){const tinha=calc().promo;setQ(ad.dataset.add,1);if(calc().promo>tinha)chuvaNaFolha();return}
+  const ad=e.target.closest('[data-add]');if(ad){const tinha=calc().premio;setQ(ad.dataset.add,1);if(calc().premio>tinha)chuvaNaFolha();return}
   const p=e.target.closest('[data-p]');if(p){const id=p.closest('li').dataset.id;pick_.sab[id]=Math.max(0,(pick_.sab[id]||0)+ +p.dataset.p);if(!pick_.sab[id])delete pick_.sab[id];renderStep();return}
-  if(e.target.closest('#pickOk')){cart.k.push({id:pick_.id,q:1,sab:pick_.sab});persist();const k=kitOf(pick_.id);refreshKit(k.id);closeSheet();guideSay(`${k.nome} montado!`);guide.cara('risada');guide.pula(50);guiaVolta();return}
+  if(e.target.closest('#pickOk')){cart.k.push({id:pick_.id,q:1,sab:pick_.sab});persist();const k=kitOf(pick_.id);refreshKit(k.id);closeSheet();if(calc().premio>chovido){chuva();return}guideSay(`${k.nome} montado!`);guide.cara('risada');guide.pula(50);guiaVolta();return}
   const b=e.target.closest('.lines [data-d]');if(b){setQ(b.closest('li').dataset.id,+b.dataset.d);return}
   const kq=e.target.closest('[data-kq]');if(kq){const i=+kq.closest('li').dataset.ki,x=cart.k[i];x.q+=+kq.dataset.kq;if(x.q<=0)cart.k.splice(i,1);persist();refreshKit(x.id);cartUI();renderStep();return}
   if(e.target.closest('#cupOk')){const v=$('#cupIn').value.trim().toUpperCase(),c=Object.hasOwn(CUPONS,v)&&CUPONS[v];
@@ -3329,9 +3349,9 @@ function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,s
   if(view==='trio')return{...topo(trio.fala,false,true),pose:trio.pose,cara:trio.cara};
   if(view==='pick'){const Q=kitOf(pick_.id).escolha.qtd,f=Q-pickN();return f?topo(f===Q?`Escolha ${Q} dindins. Pode repetir sabor!`:f>1?`Faltam ${f}. Pode repetir sabor!`:'Só mais 1!'):topo('Fechou! Pode colocar no pedido.',true)}
   if(!(c.n+c.nk))return topo('Tá vazio aqui. Bora escolher?');
-  if(view==='itens')return c.promo?topo(`Seu desconto de ${brl(c.promo)} já entrou!`,true,true):topo('Confere se está tudo certo.');
+  if(view==='itens')return c.brinde?topo(`Tem ${brindeTxt(c.brinde)} de presente aí!`,true,true):c.promo?topo(`Seu desconto de ${brl(c.promo)} já entrou!`,true,true):topo('Confere se está tudo certo.');
   if(view==='pagamento')return{...topo(`${cli.nome.trim().split(/\s+/)[0]}, é só escolher como pagar e enviar!`),pose:'celular'};
-  if(view==='rever')return topo(c.promo?`Já choveu ${real(c.promo)}! É só mandar.`:'Tudo pronto! É só mandar.',true);
+  if(view==='rever')return topo(c.brinde?`Vai com ${brindeTxt(c.brinde)} de presente! É só mandar.`:c.promo?`Já choveu ${real(c.promo)}! É só mandar.`:'Tudo pronto! É só mandar.',true);
   const e=errosEntrega(),no=(k,t,onde=k)=>({t,onde,vez:k});
   if(e.nome)return no('nome','Comece por aqui');
   if(e.entrega)return no('entrega','Escolha um');
@@ -3364,6 +3384,7 @@ function mensagem(c){const L=[`*Pedido Nuv Dindins* #${pedidoId}`,''];
   const its=Object.entries(cart.i);
   if(its.length){if(cart.k.length)L.push('*Dindins*');for(const[id,q]of its){const f=itemOf(id);L.push(`${q}x ${f.nome} — ${brl(f.preco*q)}`)}}
   if(cart.k.length){if(its.length)L.push('','*Kits*');for(const x of cart.k){const k=kitOf(x.id);L.push(`${x.q}x ${k.nome} — ${brl(k.preco*x.q)}`);if(x.sab)L.push(`   Sabores: ${saborTxt(x.sab)}`)}}
+  if(c.brinde)L.push(`${c.brinde}x ${itemOf(BRINDE.id).nome} — de presente`);
   L.push('',`Subtotal: ${brl(c.sub)}`);
   if(c.promo)L.push(`${PROMO.nome}: −${brl(c.promo)}`);
   if(c.cup)L.push(`Cupom ${cupom}: −${brl(c.cup)}`);
@@ -3392,7 +3413,7 @@ const acabaFesta=()=>{festa.forEach(n=>n.morre());festa=[]};
 function oQueFoi(){let l=saboresDe(ultimo).map(curto);if(!l.length)l=ultimo.k.map(x=>kitOf(x.id)?.nome).filter(Boolean);return emFrase(l.length>4?[...l.slice(0,3),`mais ${l.length-3} sabores`]:l)}
 /** Convite pro grupo do prédio. Só leva os sabores e o condomínio: nada de nome, bloco, apto ou telefone. */
 function convite(){const perto=condo(ultimo.ent),gostos=oQueFoi();
-  return`https://wa.me/?text=${encodeURIComponent(`Acabei de pedir dindin na Nuv${gostos?`: ${gostos}`:''}. ${perto?`Ela entrega aqui no ${CONDOS[ultimo.ent]} sem taxa. Quer aproveitar?`:'Olha o cardápio:'} ${SITE}?de=${perto?'vizinho':'amigo'}`)}`}
+  return`https://wa.me/?text=${encodeURIComponent(`Acabei de pedir dindin na Nuv${gostos?`: ${gostos}`:''}. ${perto?`Ela entrega aqui no ${CONDOS[ultimo.ent]} sem taxa${comBrinde&&!promoSemSabor()?`, e levando ${BRINDE.cada} vem ${brindeTxt(1)} de presente`:''}. Quer aproveitar?`:'Olha o cardápio:'} ${SITE}?de=${perto?'vizinho':'amigo'}`)}`}
 function telaOk(){acabaFesta();const{id,total,url,pag,ent}=ultimo,pix=pag==='pix',comValor=pix&&condo(ent),code=comValor?pixPayload(total,'NUV'+id):'';
   $('#panel').innerHTML=HD('Pedido montado')+`<div class="done"><div class="slot" id="doneSlot"></div>
   <h3>Falta só enviar no WhatsApp</h3><p>O pedido #${id} já está escrito lá. Toque em enviar e aguarde a gente confirmar.</p>
@@ -3420,7 +3441,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
 {let ly=scrollY,lt=performance.now(),sw;addEventListener('scroll',()=>{const now=performance.now(),v=(scrollY-ly)/Math.max(16,now-lt);ly=scrollY;lt=now;
   if(calm)return;const g=guideSlot;g.style.transform=`rotate(${Math.max(-18,Math.min(18,v*14))}deg)`;g.style.transition='transform .25s';clearTimeout(sw);sw=setTimeout(()=>g.style.transform='',180)},{passive:true})}
 // parada há um tempo? a Nuv aparece com uma dica (uma vez)
-{let idle,shown=false;const IDEIAS=()=>[...(promoSemSabor()?[]:[`Hoje é ${PROMO.nome}! ${PROMO.regra}`]),'Psiu! Em dúvida? Toca em mim que eu escolho pra você.','Toca na foto de um sabor que eu te conto dele.'];
+{let idle,shown=false;const IDEIAS=()=>[...(promoSemSabor()?[]:[comBrinde?`Leva ${BRINDE.cada} dindins que eu mando ${brindeTxt(1)} de presente!`:`Hoje é ${PROMO.nome}! ${PROMO.regra}`]),'Psiu! Em dúvida? Toca em mim que eu escolho pra você.','Toca na foto de um sabor que eu te conto dele.'];
   const arm=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(shown||!$('#sheet').hidden||fechado||scrollY<200)return arm();shown=true;guideSay(pick(IDEIAS()),6000);guide.pose('aceno');guide.acena(3);guiaVolta(2600);
     const add=[...document.querySelectorAll('.item .add')].find(b=>{const r=b.getBoundingClientRect();return r.top>80&&r.bottom<innerHeight-130});if(add&&!calc().n){add.classList.add('aponta');setTimeout(()=>add.classList.remove('aponta'),5000)}},16000)};
   ['pointerdown','scroll','keydown'].forEach(k=>addEventListener(k,arm,{passive:true}));arm()}
@@ -3428,7 +3449,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
 /* ---------- início ---------- */
 $('#ftel').textContent='WhatsApp '+WHATS_MOSTRAR;$('#ftel').href=waLink();
 $('#help').href=waLink('Oi! Tenho uma dúvida sobre o cardápio.');
-chegada=quemChega();renderVolta();renderTicket();renderDays();renderAll();chovido=calc().promo;arruma();cartUI();syncPainel();track('visita');if(QUEM)track('veio_convite',QUEM);
+chegada=quemChega();renderVolta();renderTicket();renderDays();renderAll();chovido=calc().premio;arruma();cartUI();syncPainel();track('visita');if(QUEM)track('veio_convite',QUEM);
 if(cena){cena.borda($('#s-kits'),'#4A388E');cena.borda($('#s-promos'),'#CDC6E4');
   $('.ctas a').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();cena.mergulha(()=>{const s=$('#sabores');if(location.hash!=='#sabores')try{history.pushState(null,'','#sabores')}catch(e){}s.tabIndex=-1;s.focus({preventScroll:true});s.scrollIntoView()})})}
 const oi=()=>{heroSay(ola());if(chegada==='meio'){hero.pose('segura');hero.cara('esperta')}else{hero.pose(innerWidth<760?'oiPerto':'oi');hero.acena(3)}heroVolta(2300)};

@@ -7,6 +7,7 @@ Site estático: os arquivos ficam em `public/`. O `index.html` é o cardápio in
 ## Onde mexer (começo do `<script>` no `index.html`)
 - `WHATS`: número que recebe os pedidos.
 - `SEMANA`: promoção de cada dia (0 = domingo).
+- `BRINDE`: presente com data (ex.: leva 4, ganha 1 Chocotone). De `de` até `ate`, ele toma o lugar da promoção do dia e entra sozinho no pedido, no resumo e na mensagem do WhatsApp. Dindin de pacote conta, Vale-Dindin não. Se o sabor acabar antes, troque o `ate` pela data de ontem. `null` desliga.
 - `KITS`: kits com data de início e fim.
 - `FERIAS`: período com aviso de férias, sem pedidos.
 - `CUPONS`: cupons de desconto (vazio esconde o campo).
