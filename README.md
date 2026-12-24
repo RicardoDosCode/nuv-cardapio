@@ -36,21 +36,25 @@ Em cada sabor de `ITENS`, a Nuv usa:
 - Quem pede menos movimento, ou não conseguiu baixar o arquivo, vê o cardápio parado, com tudo funcionando.
 
 ## O Clube da Nuv (`clube.js`)
-Login, página do cliente (nuvens, prêmios, extrato, ajuda) e o prêmio dentro do pedido.
+Conta do cliente, página dele (nuvens, prêmios, extrato e regras) e o prêmio dentro do pedido.
+- **É opcional.** Quem só quer pedir pede sem conta, pelo mesmo caminho e com a mesma mensagem no WhatsApp. A nuvenzinha do topo, a faixa e o pedido só convidam.
 - **Liga e desliga no painel**, na aba Clube. Desligado, ou se o arquivo não carregar, o cardápio fica igual, só que sem o clube.
-- O site não vê venda nem cadastro de ninguém. Ele pergunta ao banco pela conta de quem entrou (funções `club_*`, na migration `0013_club.sql` do painel), e quem conta as nuvens é o painel.
-- As regras (`PREMIOS`, `REGRAS`, `ALBUM`) são as mesmas do painel, em `src/lib/club-rules.ts`. Mudou num lugar? Mude no outro e em `testes/clube.test.mjs`.
-- O prêmio vai por fora: não conta pra promoção do dia, e precisa de 2 dindins pagos no mesmo pedido.
-- Mexeu no `clube.js`? Aumente o `?v=` na linha `<script src="clube.js?v=1">`.
-- Endereços: `?clube` abre a página, `?clube=CÓDIGO` é o link que o painel manda pra criar a senha, `?amigo=CÓDIGO` é o convite de um vizinho.
+- **A conta é do próprio cliente**: nome, WhatsApp, e-mail e senha. O WhatsApp e o e-mail não se repetem, e quem confere isso é o banco.
+- **O site não dá nuvem.** Com o clube ligado, todo pedido mandado também cai na tela Pedidos do painel (`club_order`, com o que a função `ficha` monta). A nuvem só entra quando a Nuv aprova a venda lá. Sem sinal, o pedido espera no aparelho e vai depois.
+- Nada é retroativo: conta a partir do dia em que a pessoa cria a conta. Só o pedido que acabou de sair do mesmo aparelho (até 24 horas) entra junto.
+- O site não vê venda nem cadastro de ninguém. Ele pergunta ao banco pela conta de quem entrou (funções `club_*`, na migration `0013_club.sql` do painel).
+- As regras (`PREMIOS`, `REGRAS`, `ALBUM`) são as mesmas do painel, em `src/lib/club-rules.ts`. Mudou num lugar? Mude no outro e em `testes/clube.test.mjs`. Os textos que o cliente lê ficam logo abaixo delas (`PASSOS`, `DA`, `NAO_DA`, `RESUMO`, `REGULAMENTO`, `PERGUNTAS`).
+- O prêmio vai por fora: não conta pra promoção do dia, e precisa dos dindins pagos que cada um pede (2, 2, 3 e 4).
+- Mexeu no `clube.js`? Aumente o `?v=` na linha `<script src="clube.js?v=2">`.
+- Endereços: `?clube` abre a página, `?senha=CÓDIGO` é o link que o painel manda pra criar outra senha, `?amigo=CÓDIGO` é o convite de um vizinho.
 - Testes das regras, sem instalar nada: `node --test testes/*.mjs`.
 
 ## O que fica guardado no aparelho do cliente
 - `nuv.pedido`: pedido em andamento, por 3 dias.
 - `nuv.ultimo`: último pedido enviado, pro "Quero o de sempre" e pra reabrir o código Pix.
 - `nuv.cliente`: nome, endereço e forma de pagamento.
-- Do clube: `nuv.clube` (a chave da conta e o último resumo dela), `nuv.premio` (o prêmio escolhido, por 3 dias), `nuv.usou` (o prêmio que já foi num pedido e o painel ainda não registrou), `nuv.nuvens` (quantas nuvens a pessoa já viu), `nuv.amigo` (convite de vizinho, por 60 dias) e `nuv.clubeOn` (se o clube estava ligado na última visita). A senha não fica guardada.
-- Só até fechar a aba: `nuv.chegou` (a Nuv já fez a entrada) e `nuv.cupom` (o cupom de hoje foi rasgado).
+- Do clube: `nuv.clube` (a chave da conta e o último resumo dela), `nuv.premio` (o prêmio escolhido, por 3 dias), `nuv.fila` (pedidos que ainda não chegaram no painel, por 2 dias), `nuv.meuPedido` (o último pedido mandado, pra ele entrar na conta criada logo depois), `nuv.nuvens` (quantas nuvens a pessoa já viu), `nuv.amigo` (convite de vizinho, por 60 dias), `nuv.semOi` (fechou o convite do topo, que descansa 30 dias) e `nuv.clubeOn` (se o clube estava ligado na última visita). A senha não fica guardada.
+- Só até fechar a aba: `nuv.chegou` (a Nuv já fez a entrada), `nuv.cupom` (o cupom de hoje foi rasgado) e `nuv.oi` (o último recado do clube nesta visita).
 
 Num aparelho usado por várias pessoas (totem, balcão), isso precisa ser desligado.
 

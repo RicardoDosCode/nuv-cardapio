@@ -2700,7 +2700,7 @@ var qrcode = function() {
 </script>
 <script src="nuv.js?v=1"></script>
 <script src="cenas.js?v=1"></script>
-<script src="clube.js?v=1"></script>
+<script src="clube.js?v=2"></script>
 <script>
 {
 /* =====================================================================
@@ -2931,7 +2931,7 @@ async function syncPainel(){if(!PAINEL.url||!PAINEL.chave)return;
     if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
     menu=rows.map(row=>{const base=ITENS.find(f=>f.id===row.id)||ITENS.find(f=>norm(f.nome)===norm(row.name))||ITENS.find(f=>norm(row.name).includes(norm(f.nome))||norm(f.nome).includes(norm(row.name)));
       const cat=base?base.cat:(row.is_seasonal&&TEMA?TEMA:'outros');
-      return{...(base||{cor:['#F7ECD6','#8A5A33'],desc:''}),id:base?base.id:'p-'+row.id,cat,nome:base?base.nome:row.name,preco:Number(row.price)||0,disp:!!row.available}})
+      return{...(base||{cor:['#F7ECD6','#8A5A33'],desc:''}),id:base?base.id:'p-'+row.id,cat,nome:base?base.nome:row.name,preco:Number(row.price)||0,disp:!!row.available,painel:row.id}})
       .filter(f=>{const c=CATS.find(k=>k.id===f.cat);return!c||!c.tema||c.tema===TEMA});
     for(const id in cart.i)if(!menu.some(f=>f.id===id&&f.disp))delete cart.i[id];
     $('#live').hidden=false;renderTicket();renderAll();cartUI();if(chegada!=='agora')renderVolta();if(!chovendo)arruma();if(!$('#sheet').hidden&&(view==='itens'||view==='rever'))renderStep()}catch(e){}}
@@ -3155,7 +3155,7 @@ async function nuvEscolhe(){const ok=menu.filter(f=>f.disp&&!cart.i[f.id]);if(!o
   await wait(calm?0:700);guideSay(`Hoje eu iria de ${f.nome}!${!fechado&&PROMO.precisa?.includes(f.id)?' E ainda é o sabor da promoção.':''}`,5000);guide.pose('segura');guide.sabor(f.cor,0);guide.cara('esperta');guiaVolta(4400)}
 $('#pickForMe').onclick=abreTrio;
 $('#assBarra').onclick=abreTrio;
-$('#ajuda').onclick=()=>{calar();abreTrio()};
+$('#ajuda').onclick=()=>{const doClube=falando&&falando===clube?.ideia();calar();if(doClube)clube.abre();else abreTrio()};
 
 /* ---------- folha do pedido em 3 passos ---------- */
 let view='itens',dicas=store.get('nuv.coach',true),voltarFoco=null;
@@ -3191,7 +3191,7 @@ function LINHAS(c){const linha=(attr,nome,det,preco,ct)=>`<li ${attr}><span clas
 const PRESENTE='<svg viewBox="-30 -30 60 60"><rect x="-23" y="-12" width="46" height="35" rx="5" fill="#C8283C" stroke="#131736" stroke-width="3"/><rect x="-26" y="-20" width="52" height="13" rx="4" fill="#E0475A" stroke="#131736" stroke-width="3"/><path d="M-5 -20h10V23h-10z" fill="#FFD66B" stroke="#131736" stroke-width="2.4"/><path d="M0 -20c-14 2-17-9-9-9 6 0 9 9 9 9s3-9 9-9c8 0 5 11-9 9z" fill="#FFD66B" stroke="#131736" stroke-width="2.4" stroke-linejoin="round"/></svg>';
 const ONDE=()=>condo(cli.entrega)?`Condomínio ${CONDOS[cli.entrega]}, bloco ${cli.bloco.trim()}, apto ${cli.apto.trim()}`:['rua','num','bairro','comp'].map(k=>cli[k].trim()).filter(Boolean).join(', ');
 const COMOPAGA=()=>{const tr=parseFloat(String(cli.troco).replace(',','.'));return cli.pag==='pix'?'Pix':cli.pag==='cartao'?'Cartão na entrega':'Dinheiro'+(tr>0?` (troco pra ${brl(tr)})`:' (sem troco)')};
-const ENVIAR='<a class="btn zap" id="send" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>',CONFIRMA='<p class="sure">O pedido abre escrito no WhatsApp da Nuv. Você confirma tudo com a gente antes de pagar.</p>';
+const ENVIAR='<a class="btn zap" id="send" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>',CONFIRMA=()=>`<p class="sure">O pedido abre escrito no WhatsApp da Nuv. Você confirma tudo com a gente antes de pagar.${clube?.aviso()||''}</p>`;
 // Com "guiado", sobra lugar na linha do nome do campo pra Nuv parar ali.
 const campo=(k,rotulo,attrs='',cls='',guiado)=>`<div class="${cls}">${guiado?'<div class="linha">':''}<label class="lbl" for="f-${k}">${rotulo}</label>${guiado?`<span class="ponto" data-ponto="${k}"></span></div>`:''}<input class="in" id="f-${k}" name="${k}" data-c="${k}" ${attrs} value="${esc(cli[k])}" aria-describedby="e-${k}"><p class="err" id="e-${k}" role="alert"></p></div>`;
 const OPC=' <small>(opcional)</small>';
@@ -3232,12 +3232,12 @@ function desenharPasso(){const c=calc(),P=$('#panel');
       <label class="opt"><input type="radio" name="pag" value="cartao"${cli.pag==='cartao'?' checked':''}><span>Cartão<small>Na entrega</small></span></label></div>
     <div id="mTroco">${campo('troco','Troco pra quanto?'+OPC,'autocomplete="off" inputmode="decimal" placeholder="Ex.: 50"')}</div>
     <label class="lbl" for="f-obs">Quer avisar algo?${OPC}</label><textarea class="in" id="f-obs" name="obs" data-c="obs" autocomplete="off" placeholder="${comBrinde?'Ex.: é presente pro apê 302. Recado: Feliz Natal!':'Ex.: entregar depois das 18h'}">${esc(cli.obs)}</textarea>
-    ${SUM(c)}${CONFIRMA}<div class="nav"><button class="btn claro" data-go="entrega">Voltar</button>${ENVIAR}</div>`;syncMore();return}
+    ${SUM(c)}${CONFIRMA()}<div class="nav"><button class="btn claro" data-go="entrega">Voltar</button>${ENVIAR}</div>`;syncMore();return}
   // quem repete o último pedido cai direto aqui: o endereço e o pagamento já estão salvos
   if(view==='rever'){track('entrega');track('pagamento');
     const rv=(t,v,ir,o)=>`<li><span class="nm">${t}<small>${esc(v)}</small></span><button class="alt" data-go="${ir}" aria-label="Mudar ${o}">Mudar</button></li>`;
     P.innerHTML=HD('Confere aí','pagamento')+LINHAS(c)+`<ul class="lines rv">${rv(esc(cli.nome.trim()),ONDE(),'entrega','a entrega')}${rv('Pagamento',COMOPAGA(),'pagamento','o pagamento')}${cli.obs.trim()?rv('Seu recado',cli.obs.trim(),'pagamento','o recado'):''}</ul>
-    ${SUM(c)}${CONFIRMA}<div class="nav one">${ENVIAR}</div>`}}
+    ${SUM(c)}${CONFIRMA()}<div class="nav one">${ENVIAR}</div>`}}
 // A cena da entrega: prédio com a placa do condomínio, a luz da porta (bloco) e a janela do apê.
 const JANELA=(a,c)=>`<g transform="translate(${46+c*40} ${166-a*33})"><rect class="jan" data-j="${a}-${c}" width="28" height="24" rx="4" stroke="#282655" stroke-width="3"/><path d="M14 1V23" stroke="#282655" stroke-width="2.4"/></g>`;
 const CENA=()=>`<div class="cena${HR>17||HR<5?' noite':''}" id="mCena" data-ponto="cena" hidden><svg class="predio" viewBox="0 0 200 232" aria-hidden="true"><path d="M30 44H170V226H30Z" fill="#7C69BE" stroke="#282655" stroke-width="5" stroke-linejoin="round"/><path d="M146 47H167V223H146Z" fill="#6654A8"/><path d="M22 34H178V48H22Z" fill="#CDC6E4" stroke="#282655" stroke-width="5" stroke-linejoin="round"/>
@@ -3403,11 +3403,17 @@ function mensagem(c){const L=[`*Pedido Nuv Dindins* #${pedidoId}`,''];
   if(cli.entrega==='fora'&&cli.ref.trim())L.push(`*Referência:* ${cli.ref.trim()}`);
   L.push(`*Pagamento:* ${COMOPAGA()}`);
   if(cli.obs.trim())L.push(`*Obs.:* ${cli.obs.trim()}`);
-  const fim=clube?.noFim();if(fim)L.push('',fim);
   return L.join('\n')}
+/** O mesmo pedido em dados, pra tela em que a Nuv diz se ele virou compra. Só sai daqui com o clube ligado. */
+function ficha(c){const um=(f,qtd)=>({id:f.id,painel:f.painel,nome:f.nome,qtd,preco:f.preco}),perto=condo(cli.entrega);
+  return{v:1,itens:Object.entries(cart.i).map(([id,q])=>um(itemOf(id),q)),
+    kits:cart.k.map(x=>{const k=kitOf(x.id);return{nome:k.nome,qtd:x.q,preco:k.preco,sabores:Object.entries(x.sab||{}).map(([id,q])=>um(itemOf(id)||{id,nome:id},q))}}),
+    brinde:c.brinde?um(itemOf(BRINDE.id),c.brinde):undefined,promo:c.promo?{nome:PROMO.nome,valor:c.promo}:undefined,cupom:c.cup?{nome:cupom,valor:c.cup}:undefined,
+    premio:c.clube?.vale?{id:c.clube.p.id,nuvens:c.clube.p.nuvens,paga:c.clube.paga,sabores:c.clube.sabores.map(f=>um(f,1))}:undefined,
+    subtotal:c.sub,total:c.total,pagos:c.leva,nome:cli.nome.trim(),lugar:ONDE(),fora:!perto,ref:perto?'':cli.ref.trim(),pagamento:cli.pag,troco:cli.pag==='dinheiro'?String(cli.troco).trim():'',obs:cli.obs.trim()}}
 $('#panel').addEventListener('click',e=>{const a=e.target.closest('#send');if(!a)return;
   pedidoId=Math.random().toString(36).slice(2,6).toUpperCase();track('enviou');
-  const c=calc(),url=waLink(mensagem(c)),i={...cart.i},k=cart.k.map(x=>({...x}));a.href=url;clube?.enviou(c,pedidoId);
+  const c=calc(),url=waLink(mensagem(c)),i={...cart.i},k=cart.k.map(x=>({...x}));a.href=url;clube?.enviou(c,pedidoId,ficha(c));
   ultimo={t:Date.now(),id:pedidoId,total:c.total,url,pag:cli.pag,ent:cli.entrega,i,k};store.set('nuv.ultimo',ultimo);store.set('nuv.pedido',{t:Date.now(),i,k,enviado:true});
   setTimeout(()=>{view='ok';renderStep();$('#panel').scrollTop=0;$('#pt').focus({preventScroll:true})},300)});
 
@@ -3451,7 +3457,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
 {let ly=scrollY,lt=performance.now(),sw;addEventListener('scroll',()=>{const now=performance.now(),v=(scrollY-ly)/Math.max(16,now-lt);ly=scrollY;lt=now;
   if(calm)return;const g=guideSlot;g.style.transform=`rotate(${Math.max(-18,Math.min(18,v*14))}deg)`;g.style.transition='transform .25s';clearTimeout(sw);sw=setTimeout(()=>g.style.transform='',180)},{passive:true})}
 // parada há um tempo? a Nuv aparece com uma dica (uma vez)
-{let idle,shown=false;const IDEIAS=()=>[...(promoSemSabor()?[]:[comBrinde?`Leva ${BRINDE.cada} dindins que eu mando ${brindeTxt(1)} de presente!`:`Hoje é ${PROMO.nome}! ${PROMO.regra}`]),'Psiu! Em dúvida? Toca em mim que eu escolho pra você.','Toca na foto de um sabor que eu te conto dele.'];
+{let idle,shown=false;const IDEIAS=()=>[...(promoSemSabor()?[]:[comBrinde?`Leva ${BRINDE.cada} dindins que eu mando ${brindeTxt(1)} de presente!`:`Hoje é ${PROMO.nome}! ${PROMO.regra}`]),'Psiu! Em dúvida? Toca em mim que eu escolho pra você.','Toca na foto de um sabor que eu te conto dele.',...(clube?.ideia()?[clube.ideia()]:[])];
   const arm=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(shown||!$('#sheet').hidden||fechado||scrollY<200)return arm();shown=true;guideSay(pick(IDEIAS()),6000);guide.pose('aceno');guide.acena(3);guiaVolta(2600);
     const add=[...document.querySelectorAll('.item .add')].find(b=>{const r=b.getBoundingClientRect();return r.top>80&&r.bottom<innerHeight-130});if(add&&!calc().n){add.classList.add('aponta');setTimeout(()=>add.classList.remove('aponta'),5000)}},16000)};
   ['pointerdown','scroll','keydown'].forEach(k=>addEventListener(k,arm,{passive:true}));arm()}
