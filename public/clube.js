@@ -390,10 +390,10 @@ const modo=([n,t,x])=>`<li>${custo('+'+n)}<div><b>${t}</b>${x}</div></li>`;
 
 const TELAS={
 abrindo:()=>topo('Clube da Nuv',false,true)+ONDA+'</div>',
-desligado:()=>topo('Clube da Nuv',false,true)+`<h3 class="cb-tit">O clube ainda não abriu</h3><p class="cb-sub">Assim que abrir, a gente avisa por aqui.</p>${ONDA}</div><div class="nav one"><button class="btn" type="button" data-clube="pedir">Ver os sabores</button></div>`,
+desligado:()=>topo('Clube da Nuv',false,true)+`<h3 class="cb-tit">O clube não está aberto agora</h3><p class="cb-sub">Assim que abrir, a gente avisa por aqui.</p>${ONDA}</div><div class="nav one"><button class="btn" type="button" data-clube="pedir">Ver os sabores</button></div>`,
 inicio:()=>!eu?visita():novo()?quase():pagina(),
 cadastro:()=>topo('Entrar no clube',true)+ONDA+`</div><form class="cb-form" data-form="cadastro" novalidate>
-  <label class="lbl" for="c-nome">Seu nome</label><input class="in" id="c-nome" data-cf="nome" autocomplete="name" value="${esc(f.nome)}" aria-describedby="ce-nome">${err('nome')}
+  <label class="lbl" for="c-nome">Seu nome</label><input class="in" id="c-nome" data-cf="nome" autocomplete="name" autocapitalize="words" value="${esc(f.nome)}" aria-describedby="ce-nome">${err('nome')}
   <label class="lbl" for="c-fone">Seu WhatsApp</label><input class="in" id="c-fone" data-cf="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 90000-0000" value="${esc(f.fone)}" aria-describedby="ce-fone">${err('fone')}
   <span class="lbl" id="cOnde">Onde você mora</span><div class="cb-onde" role="radiogroup" aria-labelledby="cOnde">${[...Object.entries(d.CONDOS),['fora','Outro lugar']].map(([k,n])=>`<label><input type="radio" name="c-onde" data-cf="onde" value="${k}"${f.onde===k?' checked':''}><span>${esc(n)}</span></label>`).join('')}</div>${err('onde')}
   <div class="campos meio" id="cCondo"><div><label class="lbl" for="c-bloco">Bloco</label><input class="in" id="c-bloco" data-cf="bloco" autocomplete="off" placeholder="Ex.: 3" value="${esc(f.bloco)}">${err('bloco')}</div><div><label class="lbl" for="c-apto">Apto</label><input class="in" id="c-apto" data-cf="apto" autocomplete="off" inputmode="numeric" placeholder="Ex.: 202" value="${esc(f.apto)}">${err('apto')}</div></div>
@@ -448,7 +448,13 @@ function pagina(){const c=card(),n=saldo(),x=situacao(n),r=reservado();
   <p>${x.proximo?`${faltam(x.faltam)} pra ${x.proximo.nome}`:'Você chegou no maior prêmio!'}</p>
   ${c.esperando?`<p>Mais ${nuvens(c.esperando)} quando o último pedido for pago.</p>`:''}${r?`<p>${r.nuvens} nuvens separadas pro pedido #${esc(r.pedido)}.</p>${bt('naomandei','Não mandei esse pedido','','alt')}`:''}</section>${ONDA}</div>
   <nav class="cb-abas" aria-label="Partes do clube">${ABAS.map(([k,t])=>`<button type="button" data-clube="aba" data-v="${k}"${k===aba?' class="on" aria-current="true"':''}>${t}</button>`).join('')}</nav>
-  <div class="cb-corpo">${ABA[aba]()}</div>`}
+  <div class="cb-corpo">${ABA[aba]()}</div>
+  ${proximo(x.premio)}`}
+/** O próximo passo fica sempre à vista, embaixo: voltar pro pedido, usar o prêmio que já dá ou pedir. */
+function proximo(premio){const c=d.calc(),um=b=>`<div class="nav one">${b}</div>`;
+  if(origem)return um(bt('voltar','Voltar pro pedido','','btn'));if(d.fechado)return um(bt('pedir','Ver os sabores','','btn'));
+  if(escolhido())return um(bt('verpedido',c.n+c.nk?'Ver o pedido':'Escolher os dindins','','btn'));
+  return premio?`<div class="nav">${bt('pedir','Pedir dindins','','btn claro')}${bt('usar','Usar prêmio',premio.id,'btn')}</div>`:um(bt('pedir','Pedir dindins','','btn'))}
 const ABA={
 premios(){const c=eu.conta;return(c.recado?`<p class="cb-rec">${nvz()}<span>${esc(c.recado)}</span></p>`:'')+premios()+NOTA+enquete(c.enquete)},
 ganhar(){const c=eu.conta,k=card(),provou=new Set(k.album),faltou=ALBUM.filter(id=>!provou.has(id)),hoje=faltou.filter(id=>d.itemOf(id)?.disp);
@@ -537,13 +543,13 @@ usar(v){if(d.fechado)return toast('A Nuv tá de férias. Os prêmios voltam junt
   sab={id:v,q:{}};if(d.view()!=='clube')return abre('sabor');direto=false;vai('sabor')},
 premio(v){sab={id:v,q:{}};pinta()},
 por(v){const p=premioDe(sab.id),l=v?[v]:Object.entries(sab.q).flatMap(([id,q])=>Array(q).fill(id));if(l.length!==p.dindins)return;
-  poePremio({id:p.id,sabores:l,t:Date.now()});desenhaFora();d.cartUI();const x=d.calc().clube;
+  d.novoPedido();poePremio({id:p.id,sabores:l,t:Date.now()});desenhaFora();d.cartUI();const x=d.calc().clube;
   if(x?.vale)return pedido(origem==='rever'?'rever':'itens');
   d.fecha();$('#sabores').scrollIntoView({behavior:calm?'auto':'smooth'});d.fala(`${p.dindins>1?'Prêmios guardados':'Prêmio guardado'}! Agora ponha ${s1(x?.falta||REGRAS.junto)} pra ir junto.`)},
 tirar(){poePremio(null);d.cartUI();d.renderStep()},
 verpedido(){const c=d.calc();if(c.n+c.nk)return pedido('itens');d.fecha();$('#sabores').scrollIntoView({behavior:calm?'auto':'smooth'})},
-pedir(){d.fecha();$('#sabores').scrollIntoView({behavior:calm?'auto':'smooth'})},
-provar(){const provou=new Set(card().album);for(const id of ALBUM.filter(id=>!provou.has(id)&&d.itemOf(id)?.disp).slice(0,3))if(!d.cart.i[id])d.poe(id);pedido('itens')}
+pedir(){d.novoPedido();d.fecha();$('#sabores').scrollIntoView({behavior:calm?'auto':'smooth'})},
+provar(){d.novoPedido();const provou=new Set(card().album);for(const id of ALBUM.filter(id=>!provou.has(id)&&d.itemOf(id)?.disp).slice(0,3))if(!d.cart.i[id])d.poe(id);pedido('itens')}
 };
 function volta1(){const guardado={...f};vai(antes);f=guardado;d.renderStep()}
 $('#sheet').addEventListener('click',e=>{const b=e.target.closest('[data-clube]');if(b){TOQUES[b.dataset.clube]?.(b.dataset.v||'',b);return}

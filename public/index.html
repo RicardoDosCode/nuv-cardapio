@@ -3458,7 +3458,8 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
 
 /* ---------- Clube da Nuv: o clube.js usa estas peças e devolve os ganchos ---------- */
 clube=window.criaClube?criaClube({$,esc,brl,store,calm,track,toast,waLink,cli,saveCli,cart,calc,cartUI,itemOf,ITENS,PAINEL,SITE,CONDOS,WHATS_MOSTRAR,X,art,bag,curto,contador,fechado,renderStep,mostra,
-  menu:()=>menu,view:()=>view,fecha:closeSheet,fala:t=>guideSay(t,6000),poe:id=>setQ(id,1)}):null;
+  menu:()=>menu,view:()=>view,fecha:closeSheet,fala:t=>guideSay(t,6000),poe:id=>setQ(id,1),
+  novoPedido(){if(store.get('nuv.pedido',null)?.enviado)zera()}}):null;   // o que já foi pro WhatsApp não entra no próximo pedido
 
 /* ---------- início ---------- */
 $('#ftel').textContent='WhatsApp '+WHATS_MOSTRAR;$('#ftel').href=waLink();
