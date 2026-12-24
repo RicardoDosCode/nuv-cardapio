@@ -299,7 +299,7 @@ function depois(u){if(!ligado)return'';const n=Object.values(u.i).reduce((a,q)=>
   if(!eu)return ped('',nvz(),`Este pedido vale ${nuvens(valeDoPedido(n))} no clube`,'Entre agora pra ele já contar.',bt('abrir','Entrar'));
   if(novo())return ped('',nvz(),'Seu código foi na mensagem','Quando a gente confirmar, suas nuvens aparecem no clube.',bt('abrir','Ver'));
   const vem=valeDoPedido(n,estreia()===true),depoisDele=situacao(saldo()+vem).premio;
-  return ped('',nvz(),`${nuvens(vem)} a caminho`,`Elas entram em até 1 dia depois do pagamento${depoisDele?`, e aí já dá ${depoisDele.nome}`:''}.`,bt('abrir','Ver'))}
+  return ped('',nvz(),`${nuvens(vem)} a caminho`,`${vem===1?'Ela entra':'Elas entram'} em até 1 dia depois do pagamento${depoisDele?`, e aí já dá ${depoisDele.nome}`:''}.`,bt('abrir','Ver'))}
 
 /* ---------- na página do cardápio: o botão do topo e a faixa ---------- */
 let botao=null,faixa=null;
@@ -444,7 +444,7 @@ function quase(){const c=eu.conta,noPedido=origem==='itens'||origem==='rever',za
 
 const ABAS=[['premios','Prêmios'],['ganhar','Ganhar'],['extrato','Extrato'],['ajuda','Ajuda']];
 function pagina(){const c=card(),n=saldo(),x=situacao(n),r=reservado();
-  return topo('Clube da Nuv',!!origem)+`<section class="cb-card" aria-label="Suas nuvens"><div class="cb-num"><b id="cbN">${n}</b><span>${n===1?'nuvem':'nuvens'}</span>${c.vale&&n?`<small>valem até <strong>${dataCurta(c.vale)}</strong></small>`:''}</div>${lugares(n,caindo)}
+  return topo('Clube da Nuv',!!origem)+`<section class="cb-card" aria-label="Suas nuvens"><div class="cb-num"><b id="cbN">${n}</b><span>${n===1?'nuvem':'nuvens'}</span>${c.vale&&n?`<small>${n===1?'vale':'valem'} até <strong>${dataCurta(c.vale)}</strong></small>`:''}</div>${lugares(n,caindo)}
   <p>${x.proximo?`${faltam(x.faltam)} pra ${x.proximo.nome}`:'Você chegou no maior prêmio!'}</p>
   ${c.esperando?`<p>Mais ${nuvens(c.esperando)} quando o último pedido for pago.</p>`:''}${r?`<p>${r.nuvens} nuvens separadas pro pedido #${esc(r.pedido)}.</p>${bt('naomandei','Não mandei esse pedido','','alt')}`:''}</section>${ONDA}</div>
   <nav class="cb-abas" aria-label="Partes do clube">${ABAS.map(([k,t])=>`<button type="button" data-clube="aba" data-v="${k}"${k===aba?' class="on" aria-current="true"':''}>${t}</button>`).join('')}</nav>
@@ -459,7 +459,7 @@ const ABA={
 premios(){const c=eu.conta;return(c.recado?`<p class="cb-rec">${nvz()}<span>${esc(c.recado)}</span></p>`:'')+premios()+NOTA+enquete(c.enquete)},
 ganhar(){const c=eu.conta,k=card(),provou=new Set(k.album),faltou=ALBUM.filter(id=>!provou.has(id)),hoje=faltou.filter(id=>d.itemOf(id)?.disp);
   return`<p>Cada dindin que você paga vale 1 nuvem. No pedido com ${REGRAS.grande} ou mais, vem 1 extra.</p>
-  <section class="cb-bl"><h3>Chame um vizinho${custo('+'+REGRAS.convite)}</h3><p>Quando ele fizer a primeira compra, entram ${REGRAS.convite} nuvens pra você e ${REGRAS.convite} pra ele.</p><a class="btn zap" href="https://wa.me/?text=${encodeURIComponent(textoDoConvite(c.codigo||'',d.SITE))}" target="_blank" rel="noopener" data-clube="convidou">Convidar no WhatsApp</a><p class="cb-nota">Seu código é <b>${esc(c.codigo)}</b>. Vale pra quem mora em outro apartamento e nunca comprou.${k.convites?` Já vieram ${s(k.convites,'vizinho','vizinhos')} por você.`:''}</p></section>
+  <section class="cb-bl"><h3>Chame um vizinho${custo('+'+REGRAS.convite)}</h3><p>Quando ele fizer a primeira compra, entram ${REGRAS.convite} nuvens pra você e ${REGRAS.convite} pra ele.</p><a class="btn zap" href="https://wa.me/?text=${encodeURIComponent(textoDoConvite(c.codigo||'',d.SITE))}" target="_blank" rel="noopener" data-clube="convidou">Convidar no WhatsApp</a><p class="cb-nota">Seu código é <b>${esc(c.codigo)}</b>. Vale pra quem mora em outro apartamento e nunca comprou.${k.convites?` Já ${k.convites===1?'veio':'vieram'} ${s(k.convites,'vizinho','vizinhos')} por você.`:''}</p></section>
   <section class="cb-bl"><h3>Álbum da Nuv${custo('+'+REGRAS.album)}</h3><p>${faltou.length?`Você provou ${provou.size} dos ${ALBUM.length} sabores da casa. Com todos, ganha ${REGRAS.album} nuvens.`:'Álbum completo! As 5 nuvens já entraram.'}</p>
     <div class="cb-alb">${ALBUM.map(id=>{const x=itemFixo(id);return`<span${provou.has(id)?' class="foi"':''}><i>${d.art(x)}</i>${esc(d.curto(x))}<span class="so-voz">${provou.has(id)?', já provou':', falta provar'}</span></span>`}).join('')}</div>
     ${hoje.length&&!d.fechado?bt('provar',hoje.length>1?`Pedir ${hoje.length>3?3:hoje.length} que faltam`:`Pedir ${esc(d.curto(d.itemOf(hoje[0])))}`,'','btn claro'):''}</section>
