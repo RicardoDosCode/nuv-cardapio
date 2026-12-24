@@ -3428,8 +3428,8 @@ const acabaFesta=()=>{festa.forEach(n=>n.morre());festa=[]};
 // "Ovomaltine, Pudim e Morango"; pedido só de kit leva o nome do kit
 function oQueFoi(){let l=saboresDe(ultimo).map(curto);if(!l.length)l=ultimo.k.map(x=>kitOf(x.id)?.nome).filter(Boolean);return emFrase(l.length>4?[...l.slice(0,3),`mais ${l.length-3} sabores`]:l)}
 /** Convite pro grupo do prédio. Só leva os sabores e o condomínio: nada de nome, bloco, apto ou telefone. */
-function convite(){const perto=condo(ultimo.ent),gostos=oQueFoi();
-  return`https://wa.me/?text=${encodeURIComponent(`Acabei de pedir dindin na Nuv${gostos?`: ${gostos}`:''}. ${perto?`Ela entrega aqui no ${CONDOS[ultimo.ent]} sem taxa${comBrinde&&!promoSemSabor()?`, e levando ${BRINDE.cada} vem ${brindeTxt(1)} de presente`:''}. Quer aproveitar?`:'Olha o cardápio:'} ${SITE}?de=${perto?'vizinho':'amigo'}`)}`}
+function convite(){const perto=condo(ultimo.ent),gostos=oQueFoi(),quem=perto?'vizinho':'amigo',doClube=clube?.convite(quem);
+  return`https://wa.me/?text=${encodeURIComponent(`Acabei de pedir dindin na Nuv${gostos?`: ${gostos}`:''}. ${perto?`Ela entrega aqui no ${CONDOS[ultimo.ent]} sem taxa${comBrinde&&!promoSemSabor()?`, e levando ${BRINDE.cada} vem ${brindeTxt(1)} de presente`:''}. Quer aproveitar?`:`Olha o cardápio${doClube?'.':':'}`} ${doClube?.texto||`${SITE}?de=${quem}`}`)}`}
 function telaOk(){acabaFesta();const{id,total,url,pag,ent}=ultimo,pix=pag==='pix',comValor=pix&&condo(ent),code=comValor?pixPayload(total,'NUV'+id):'';
   $('#panel').innerHTML=HD('Pedido montado')+`<div class="done"><div class="slot" id="doneSlot"></div>
   <h3>Falta só enviar no WhatsApp</h3><p>O pedido #${id} já está escrito lá. Toque em enviar e aguarde a gente confirmar.</p>
@@ -3437,7 +3437,7 @@ function telaOk(){acabaFesta();const{id,total,url,pag,ent}=ultimo,pix=pag==='pix
     :`<div class="pixbox"><b>Pix depois da taxa</b><p>Como a entrega é em outro endereço, a gente confirma o valor com a taxa no WhatsApp. A chave Pix é o celular <strong>${esc(PIX.mostrar)}</strong> (${esc(PIX.nome)}).</p></div>`):''}
   <a class="btn claro" href="${esc(url)}" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>${clube?.depois(ultimo)||''}
   <section class="viz" aria-labelledby="vzt"><h3 id="vzt">A nuvem de hoje</h3><div class="slot" id="vizSlot"></div><p>${esc(oQueFoi())}</p>
-  <a class="btn zap" href="${esc(convite())}" target="_blank" rel="noopener" data-convida>${condo(ent)?'Mandar no grupo do prédio':'Mandar pra um amigo'}</a><small>Vai sem o seu nome e sem o seu endereço.</small></section>
+  <a class="btn zap" href="${esc(convite())}" target="_blank" rel="noopener" data-convida>${condo(ent)?'Mandar no grupo do prédio':'Mandar pra um amigo'}</a><small>${clube?.convite(condo(ent)?'vizinho':'amigo')?.ganha||''} Vai sem o seu nome e sem o seu endereço.</small></section>
   <button class="alt" id="again">Fazer outro pedido</button></div>`;
   const n=nuvEm($('#doneSlot'),{quadro:[90,96,446,316]});n.pose('comemora');n.cara('risada');n.brilha(8);n.pula(70).then(()=>n.batePalma());
   // no convite ela veste a calda do pedido, e pula quando a pessoa chega ali

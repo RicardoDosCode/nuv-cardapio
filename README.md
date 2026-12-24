@@ -47,13 +47,14 @@ Conta do cliente, página dele (nuvens, prêmios, extrato e regras) e o prêmio 
 - O prêmio vai por fora: não conta pra promoção do dia, e precisa dos dindins pagos que cada um pede (2, 2, 3 e 4).
 - Mexeu no `clube.js`? Aumente o `?v=` na linha `<script src="clube.js?v=2">`.
 - Endereços: `?clube` abre a página, `?senha=CÓDIGO` é o link que o painel manda pra criar outra senha, `?amigo=CÓDIGO` é o convite de um vizinho.
+- O recado "Mandar no grupo do prédio", da tela final, leva o convite de quem é do clube (`clube.convite`). Quem não é continua mandando só o cardápio.
 - Testes das regras, sem instalar nada: `node --test testes/*.mjs`.
 
 ## O que fica guardado no aparelho do cliente
 - `nuv.pedido`: pedido em andamento, por 3 dias.
 - `nuv.ultimo`: último pedido enviado, pro "Quero o de sempre" e pra reabrir o código Pix.
 - `nuv.cliente`: nome, endereço e forma de pagamento.
-- Do clube: `nuv.clube` (a chave da conta e o último resumo dela), `nuv.premio` (o prêmio escolhido, por 3 dias), `nuv.fila` (pedidos que ainda não chegaram no painel, por 2 dias), `nuv.meuPedido` (o último pedido mandado, pra ele entrar na conta criada logo depois), `nuv.nuvens` (quantas nuvens a pessoa já viu), `nuv.amigo` (convite de vizinho, por 60 dias), `nuv.semOi` (fechou o convite do topo, que descansa 30 dias) e `nuv.clubeOn` (se o clube estava ligado na última visita). A senha não fica guardada.
+- Do clube: `nuv.clube` (a chave da conta e o último resumo dela), `nuv.premio` (o prêmio escolhido, por 3 dias), `nuv.fila` (pedidos que ainda não chegaram no painel, por 2 dias), `nuv.meuPedido` (o último pedido mandado, pra ele entrar na conta criada logo depois), `nuv.nuvens` (quantas nuvens a pessoa já viu), `nuv.amigo` (convite de vizinho, por 60 dias), `nuv.chamou` (quando o balão lembrou do convite de vizinho, que descansa 14 dias), `nuv.semOi` (fechou o convite do topo, que descansa 30 dias) e `nuv.clubeOn` (se o clube estava ligado na última visita). A senha não fica guardada.
 - Só até fechar a aba: `nuv.chegou` (a Nuv já fez a entrada), `nuv.cupom` (o cupom de hoje foi rasgado) e `nuv.oi` (o último recado do clube nesta visita).
 
 Num aparelho usado por várias pessoas (totem, balcão), isso precisa ser desligado.

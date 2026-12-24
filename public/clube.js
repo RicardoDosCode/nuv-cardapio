@@ -109,7 +109,7 @@ function fraseDoErro(r){if(!r)return'Sem internet agora. Confira o sinal e tente
   return ERROS[r.erro]||'Não deu certo. Tente de novo ou chame a gente no WhatsApp.'}
 
 /** Convite pro vizinho. Só leva o código: nada de nome, telefone ou endereço. */
-const linkDoConvite=(codigo,site)=>`${site}?amigo=${encodeURIComponent(codigo)}&de=vizinho`;
+const linkDoConvite=(codigo,site,quem='vizinho')=>`${site}?amigo=${encodeURIComponent(codigo)}&de=${quem}`;
 const textoDoConvite=(codigo,site)=>`Entra comigo no Clube da Nuv? É de graça: cada dindin vale 1 nuvem, e nuvem vira dindin por R$ 3 ou grátis. Pelo meu convite, a sua primeira compra vem com ${REGRAS.presente+REGRAS.convite} nuvens de presente, e eu ganho ${REGRAS.convite}: ${linkDoConvite(codigo,site)}`;
 
 const reais=v=>'R$ '+v.toFixed(2).replace('.',',');
@@ -399,6 +399,9 @@ const aviso=()=>ligado&&!d.fechado?' Ele também fica anotado com a gente.':'';
 const fotos=l=>`<span class="fotos" aria-hidden="true">${l.map(f=>`<span>${d.art(f)}</span>`).join('')}</span>`;
 const ped=(cls,ini,texto,mais,botao,pe='')=>cola(`<div class="cb-ped ${cls}">${ini}<div${botao?'':' style="grid-column:2/-1"'}>${texto}${mais?`<small>${mais}</small>`:''}</div>${botao}${pe}</div>`);
 const bt=(acao,texto,v='',cls='add')=>`<button class="${cls}" type="button" data-clube="${acao}"${v?` data-v="${v}"`:''}>${texto}</button>`;
+const zapDoConvite=()=>`href="https://wa.me/?text=${encodeURIComponent(textoDoConvite(eu.conta.codigo,d.SITE))}" target="_blank" rel="noopener" data-clube="convidou"`;
+/** O convite de vizinho em uma linha, na primeira aba. Só quem já comprou tem código. */
+const chamaVizinho=()=>eu?.conta.codigo?ped('',nvz('oi'),'Chame um vizinho',`Na primeira compra dele, entram ${REGRAS.convite} nuvens pra cada um.`,`<a class="add" ${zapDoConvite()}>Convidar</a>`):'';
 /** O clube dentro da folha do pedido: quanto ele vale, o prêmio que dá pra usar e o empurrão pro próximo. */
 function noCarrinho(c){if(!ligado||d.fechado)return'';const n=c.leva,v=valeAqui(n),vale=`Este pedido vale ${nuvens(v)}`,x=c.clube;
   const chega=(tem,q=tem+v,y=situacao(q))=>(y.premio&&y.premio!==situacao(tem).premio?`No próximo, já dá ${y.premio.nome}.`:y.proximo?`${tem?`Com ele, você chega a ${q}. `:''}${faltam(y.faltam)} pra ${y.proximo.nome}.`:'');
@@ -415,6 +418,8 @@ function depois(u){if(!ligado)return'';const n=Object.values(u.i).reduce((a,q)=>
     return cola(`<section class="cb-fim"><div>${nvz('oi')}<div><h3>Este pedido vale ${nuvens(v)}</h3><p>${y.premio?`Com elas, o próximo já tem ${y.premio.nome}.`:`Com elas, ${faltam(y.faltam).toLowerCase()} pra ${y.proximo.nome}.`} Crie sua conta grátis${ate?` até amanhã, às ${ate.getHours()}h${String(ate.getMinutes()).padStart(2,'0')},`:''} e ele já conta.</p></div></div>${bt('cadastro','Criar minha conta','','btn')}${bt('entrar','Já tenho conta','','alt')}</section>`)}
   const a=agora(),p=a.esperando.find(p=>p.codigo===u.id);if(!p)return'';const y=situacao(a.livre+a.vem);
   return ped('',nvz('vem'),`${nuvens(p.vale)} esperando`,`${p.vale===1?'Ela entra':'Elas entram'} quando a gente confirmar sua compra, em até 1 dia${y.premio?`. Aí já dá ${y.premio.nome}`:''}.`,bt('abrir','Ver'))}
+/** O recado que o cardápio manda no grupo do prédio leva o convite de quem é do clube. Null pra quem não tem código. */
+const convite=quem=>ligado&&!d.fechado&&eu?.conta.codigo?{texto:`Pelo meu convite, a sua primeira compra vem com ${nuvens(REGRAS.presente+REGRAS.convite)} no Clube da Nuv: ${linkDoConvite(eu.conta.codigo,d.SITE,quem)}`,ganha:`Cada ${quem} que comprar pela primeira vez te dá ${nuvens(REGRAS.convite)}.`}:null;
 
 /* ---------- na página do cardápio: a nuvenzinha que chama e a faixa ---------- */
 let botao=null,faixa=null,oi=null,giro=0,falou='';
@@ -422,19 +427,23 @@ const VANTAGENS=['É de graça, e só entra quem quer.','Cada dindin que você c
 /** Quantas nuvens a pessoa já viu cair neste aparelho. */
 const visto=()=>store.get('nuv.nuvens',0);
 const naSessao=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return''}};
-/** O recado do balão pra quem já é do clube. É um por visita, menos nuvem que caiu, que sempre avisa (o true no fim). */
+const CONVIDE='Chame um vizinho!',QUINZENA=14*24*HORA;
+/** O recado do balão pra quem já é do clube. É um por visita, menos nuvem que caiu, que sempre avisa (o true no fim).
+    Sem novidade nenhuma, lembra do convite de vizinho, e aí descansa 14 dias. */
 function recadinho(){const a=agora(),x=situacao(a.livre),n=levando(a.livre+a.vem,presente(a));
   if(a.livre>visto())return[`Caíram ${nuvens(a.livre-visto())}!`,'Toque pra ver no clube.',true];
   if(x.premio&&!escolhido())return['Já dá prêmio!',`${x.premio.nome}, esperando você.`];
   if(a.esperando.length)return null;
   if(!eu.conta.card)return[`${presente(a)} nuvens pra você`,'Caem na sua primeira compra.'];
-  return n&&n<4?[`Quase lá, ${esc(nome1())}!`,`Leve ${n} e já dá ${situacao(a.livre+a.vem).proximo.nome}.`]:null}
+  if(n&&n<4)return[`Quase lá, ${esc(nome1())}!`,`Leve ${n} e já dá ${situacao(a.livre+a.vem).proximo.nome}.`];
+  return eu.conta.codigo&&(oi||Date.now()-store.get('nuv.chamou',0)>QUINZENA)?[CONVIDE,`Entram ${REGRAS.convite} nuvens pra cada um.`]:null}
 function calaOi(){clearInterval(giro);oi?.remove();oi=null}
 function chama(){const r=ligado&&!d.fechado&&eu&&recadinho(),ja=!oi&&naSessao('nuv.oi'),quer=!ligado||d.fechado?null:eu?!r||ja&&(!r[2]||ja===r[0])?null:r:Date.now()-store.get('nuv.semOi',0)<30*24*HORA?null:amigo?['Um vizinho te chamou!',`Sua 1ª compra vem com ${estreia()} nuvens.`]:['Participe do clube!',VANTAGENS[0]];
   const k=quer?.join('|')||'';if(k===falou&&!!oi===!!quer)return;falou=k;calaOi();if(!quer)return;
   oi=Object.assign(document.createElement('div'),{className:'cb-oi',innerHTML:cola(`<button class="cb-oib" type="button"><b>${quer[0]}</b><span><span class="troca">${quer[1]}</span></span></button><button class="cb-oix" type="button" aria-label="Fechar o recado do clube">${d.X}</button>`)});
+  const convida=quer[0]===CONVIDE;if(convida)store.set('nuv.chamou',Date.now());
   botao.before(oi);ajeita();if(eu)naSessao('nuv.oi',quer[0]);
-  oi.firstChild.onclick=()=>{const p=eu&&!escolhido()&&situacao(saldo()).premio;calaOi();if(p)TOQUES.usar(p.id);else abre()};
+  oi.firstChild.onclick=()=>{const p=eu&&!escolhido()&&situacao(saldo()).premio;calaOi();if(p)return TOQUES.usar(p.id);abre();if(convida){TOQUES.aba('ganhar');$('#convite')?.scrollIntoView({block:'center'})}};
   oi.lastChild.onclick=()=>{if(!eu)store.set('nuv.semOi',Date.now());calaOi();botao.focus({preventScroll:true})};
   // conta uma vantagem de cada vez, uma volta só, e para enquanto a pessoa está lendo
   if(!eu&&!amigo&&!calm){let i=0;const o=oi;giro=setInterval(()=>{if(document.hidden||o.matches(':hover,:focus-within'))return;i++;const x=o.querySelector('.troca'),y=x.cloneNode();y.textContent=cola(VANTAGENS[i%VANTAGENS.length]);x.replaceWith(y);if(i>=VANTAGENS.length)clearInterval(giro)},3800)}}
@@ -610,10 +619,10 @@ function proximo(premio){const c=d.calc(),um=b=>`<div class="nav one">${b}</div>
   if(escolhido())return um(bt('verpedido',c.n+c.nk?'Ver o pedido':'Escolher os dindins','','btn'));
   return premio?`<div class="nav">${bt('pedir','Pedir dindins','','btn claro')}${bt('usar','Usar prêmio',premio.id,'btn')}</div>`:um(bt('pedir','Pedir dindins','','btn'))}
 const ABA={
-premios(a){const c=eu.conta;return(c.recado?`<p class="cb-rec">${nvz()}<span>${esc(c.recado)}</span></p>`:'')+trilha(a)+(a.esperando.length+a.recusados.length?'<h3>Prêmios</h3>':'')+premios()+NOTA+enquete(c.enquete)},
+premios(a){const c=eu.conta;return(c.recado?`<p class="cb-rec">${nvz()}<span>${esc(c.recado)}</span></p>`:'')+trilha(a)+(a.esperando.length+a.recusados.length?'<h3>Prêmios</h3>':'')+premios()+NOTA+chamaVizinho()+enquete(c.enquete)},
 ganhar(){const c=eu.conta,k=c.card||{album:[],convites:0},provou=new Set(k.album),faltou=ALBUM.filter(id=>!provou.has(id)),hoje=faltou.filter(id=>d.itemOf(id)?.disp);
   return`<ul class="cb-lista">${DA.slice(0,c.card?1:2).concat([DA[2]]).map(jeito).join('')}</ul>
-  <section class="cb-bl"><h3>Chame um vizinho${custo('+'+REGRAS.convite)}</h3><p>Quando ele fizer a primeira compra, entram ${REGRAS.convite} nuvens pra você e ${REGRAS.convite} pra ele.</p>${c.codigo?`<a class="btn zap" href="https://wa.me/?text=${encodeURIComponent(textoDoConvite(c.codigo,d.SITE))}" target="_blank" rel="noopener" data-clube="convidou">Convidar no WhatsApp</a><p class="cb-nota">Seu código é <b>${esc(c.codigo)}</b>. Vale pra quem mora em outro apartamento e nunca comprou.${k.convites?` Já ${k.convites===1?'veio':'vieram'} ${s(k.convites,'vizinho','vizinhos')} por você.`:''}</p>`
+  <section class="cb-bl" id="convite"><h3>Chame um vizinho${custo('+'+REGRAS.convite)}</h3><p>Quando ele fizer a primeira compra, entram ${REGRAS.convite} nuvens pra você e ${REGRAS.convite} pra ele.</p>${c.codigo?`<a class="btn zap" ${zapDoConvite()}>Convidar no WhatsApp</a><p class="cb-nota">Seu código é <b>${esc(c.codigo)}</b>. Vale pra quem mora em outro apartamento e nunca comprou.${k.convites?` Já ${k.convites===1?'veio':'vieram'} ${s(k.convites,'vizinho','vizinhos')} por você.`:''}</p>`
     :'<p class="cb-nota">Seu código aparece aqui depois da sua primeira compra.</p>'}</section>
   <section class="cb-bl"><h3>Álbum da Nuv${custo('+'+REGRAS.album)}</h3><p>${faltou.length?`Você provou ${provou.size} dos ${ALBUM.length} sabores da casa. Com todos, ganha ${REGRAS.album} nuvens.`:`Álbum completo! As ${REGRAS.album} nuvens já entraram.`}</p>
     <div class="cb-alb">${ALBUM.map(id=>{const x=itemFixo(id);return`<span${provou.has(id)?' class="foi"':''}><i>${d.art(x)}</i>${esc(d.curto(x))}<span class="so-voz">${provou.has(id)?', já provou':', falta provar'}</span></span>`}).join('')}</div>
@@ -741,6 +750,6 @@ function desenha(P){if(['conta','trocar','apagar','sabor'].includes(tela)&&!eu||
     if(caindo&&!calm){const b=$('#cbN'),de=n-caindo;b.textContent=de;for(let i=1;i<=caindo;i++)setTimeout(()=>{if(b.isConnected)b.textContent=de+i},260+75*i+260)}
     botao?.classList.remove('novas')}}
 
-return{liga,abre,noPedido,linha,tag,naMensagem,aviso,enviou,noCarrinho,depois,desenha,fala,ideia,fechou,quer:quero.has('clube')||quero.has('senha')};
+return{liga,abre,noPedido,linha,tag,naMensagem,aviso,enviou,noCarrinho,depois,convite,desenha,fala,ideia,fechou,quer:quero.has('clube')||quero.has('senha')};
 };
 })(typeof window==='undefined'?globalThis:window);
