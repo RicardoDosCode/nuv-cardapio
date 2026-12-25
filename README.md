@@ -11,7 +11,7 @@ Site estático: os arquivos ficam em `public/`. O `index.html` é o cardápio in
 - `KITS`: kits com data de início e fim.
 - `FERIAS`: período com aviso de férias, sem pedidos.
 - `CUPONS`: cupons de desconto (vazio esconde o campo).
-- `ITENS`: sabores, descrição, preço e `foto` (ex.: `fotos/pudim.jpg`, arquivo em `public/fotos/`).
+- `ITENS`: sabores, descrição, preço, `foto` (ex.: `fotos/pudim.jpg`, arquivo em `public/fotos/`) e `recorte` (o dindin de foto recortado, usado no clube).
 - `KIT_FOTOS`: fotos no cartão de cada kit.
 - `VONTADES`: o "Escolhe pra mim". Cada vontade tem o nome, a fala da Nuv e os sabores na ordem em que ela sugere. O sabor da promoção do dia entra sozinho.
 - `SITE`: endereço que vai no convite pros vizinhos.
@@ -45,6 +45,9 @@ Conta do cliente, página dele (nuvens, prêmios, extrato e regras) e o prêmio 
 - O site não vê venda nem cadastro de ninguém. Ele pergunta ao banco pela conta de quem entrou (funções `club_*`, na migration `0013_club.sql` do painel).
 - As regras (`PREMIOS`, `REGRAS`, `ALBUM`) são as mesmas do painel, em `src/lib/club-rules.ts`. Mudou num lugar? Mude no outro e em `testes/clube.test.mjs`. Os textos que o cliente lê ficam logo abaixo delas (`PASSOS`, `DA`, `NAO_DA`, `RESUMO`, `REGULAMENTO`, `PERGUNTAS`).
 - O prêmio vai por fora: não conta pra promoção do dia, e precisa dos dindins pagos que cada um pede (2, 2, 3 e 4).
+- **Dindin de verdade, não desenho.** Os prêmios (`ARTE`), a faixa, a escolha do sabor, o álbum e a mão da Nuv usam a foto recortada do campo `recorte`, em `public/dindins/<id>.webp`: 240 x 480, fundo transparente, contorno creme e linha marinho, até 25 KB. Sabor sem `recorte` aparece desenhado. As `mao-*.webp` são as mãos que brindam na abertura e no convite de vizinho.
+- Trocou uma dessas fotos? Dê outro nome ao arquivo, porque a antiga fica em cache por 7 dias.
+- Os dindins entram pulando uma vez, quando aparecem na tela (`entrada`). Redesenhar não repete, e quem pede menos movimento no celular vê tudo parado.
 - Mexeu no `clube.js`? Aumente o `?v=` na linha `<script src="clube.js?v=4">`.
 - Endereços: `?clube` abre a página, `?senha=CÓDIGO` é o link que o painel manda pra criar outra senha, `?amigo=CÓDIGO` é o convite de um vizinho.
 - O recado "Mandar no grupo do prédio", da tela final, leva o convite de quem é do clube (`clube.convite`). Quem não é continua mandando só o cardápio.
@@ -64,5 +67,5 @@ visita, adicionou, abriu_pedido, entrega, pagamento, enviou, reacao, choveu, tri
 
 ## Cloudflare
 - Comando de build: vazio. Comando de deploy: `npx wrangler deploy`. Caminho: `/`.
-- `_headers` faz o `index.html` sempre buscar a versão nova e guarda as fotos, o `nuv.js`, o `cenas.js` e o `clube.js` em cache por 7 dias.
+- `_headers` faz o `index.html` sempre buscar a versão nova e guarda as fotos (`fotos/` e `dindins/`), o `nuv.js`, o `cenas.js` e o `clube.js` em cache por 7 dias.
 - Endereço: https://nuv-cardapio.nuvdindins.workers.dev. Se mudar (domínio próprio), troque o `og:image` e o `SITE` no `public/index.html`.

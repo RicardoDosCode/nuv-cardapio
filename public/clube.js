@@ -230,6 +230,8 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .cb-eq .pr i{position:relative}.cb-eq .dd{--h:96px;--r:8deg;flex:none;margin:0 14px -5px 0}.cb-eq .etq{position:absolute;left:calc(50% - 6px);bottom:0}.cb-eq small{grid-column:1/-1;margin-bottom:5px;font:600 15px/1.2 var(--fd);color:var(--ink);text-align:left}
 .etq{padding:3px 7px 4px;background:var(--gold);border:2.5px solid var(--navy);border-radius:10px;font:700 16px/1 var(--fd);white-space:nowrap;transform:rotate(-7deg)}
 .cb-fb{display:flex;align-items:center;gap:10px;margin-top:15px}.cb-fb .btn{flex:1;padding:0 12px}.cb-fb .alt{flex:none;width:auto;min-height:48px;padding:0 6px}
+/* a conta entra somando: as nuvens, as de presente, e o dindin pula com o preço */
+.cb-eq.antes :is(.nvz,.etq){opacity:0}.cb-eq.pula :is(.nvz,.etq){animation:brotar .42s cubic-bezier(.3,1.7,.5,1) calc(.1s + var(--v,0)*.1s) backwards}.cb-eq.pula .nvz+.nvz{--v:1}.cb-eq.pula .nvz.ouro{--v:3}.cb-eq.pula .ouro+.ouro{--v:4}.cb-eq.pula .ouro+.ouro+.ouro{--v:5}.cb-eq.pula .etq{--v:12}.cb-eq.pula .dd{animation-delay:.75s}
 #clubeFaixa.conv .cb-livre{margin-top:11px;text-align:center;font-size:14px}
 @media (max-width:350px){.cb-faixa{grid-template-columns:auto minmax(0,1fr)}.cb-faixa>.nvz{width:48px}.cb-faixa>.add{grid-column:1/-1;width:100%}.cb-ft .nvz{width:54px}.cb-faixa.conv h2{font-size:20px}.cb-eq{padding:11px 10px 9px;font-size:13px;gap:0 3px}.cb-eq>span{width:min-content}.cb-eq .nvz{width:20px}.cb-eq i{gap:2px}.cb-eq>b{margin-bottom:28px}.cb-fb{flex-wrap:wrap;gap:6px 0}.cb-fb>*{flex:1 0 100%!important}#clubeFaixa.conv .cb-livre{margin-top:0}.cb-eq .etq{left:calc(50% - 14px);font-size:15px}}
 @media (min-width:760px){.cb-faixa{padding:18px 24px 20px;gap:20px}.cb-faixa>.nvz{width:84px}.cb-faixa h2{font-size:27px}.cb-faixa p{font-size:17px}.cb-faixa>.add{min-height:52px;padding:0 26px;font-size:18px}
@@ -246,14 +248,14 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .cb-ceu .fala{margin:4px 0 0;position:relative;z-index:1}.cb-ceu .fala .ass{margin-bottom:-9px}.cb-ceu .fala .balao{margin-bottom:26px}
 .cb-ceu .fala.grande{gap:22px;margin:0}.cb-ceu .fala.grande .ass{width:min(150px,44%);margin:0}.cb-ceu .fala.grande .balao{margin:0}
 /* na abertura, duas mãos de verdade brindam com a Nuv */
-.cb-brinde{--m:clamp(150px,50vw,204px);position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cb-brinde{--m:clamp(150px,50vw,204px);--sobra:max(0px,(100vw - 430px)*.45);position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .cb-brinde::before{content:"";position:absolute;left:50%;top:118px;width:560px;height:560px;margin:-280px;background:repeating-conic-gradient(from 5deg,rgba(255,255,255,.13) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent 92%);mask:radial-gradient(closest-side,#000 25%,transparent 92%)}
-.cb-brinde b{position:absolute;top:46px;transform-origin:0 100%;transform:rotate(-3deg);left:calc(var(--m)*-.29)}.cb-brinde b+b{left:auto;right:calc(var(--m)*-.33);transform-origin:100% 100%;transform:rotate(3deg)}
+.cb-brinde b{position:absolute;top:46px;transform-origin:0 100%;transform:rotate(-3deg);left:calc(var(--m)*-.29 + var(--sobra))}.cb-brinde b+b{left:auto;right:calc(var(--m)*-.33 + var(--sobra));transform-origin:100% 100%;transform:rotate(3deg)}
 .cb-brinde img{display:block;height:var(--m);width:auto;transform-origin:0 100%}.cb-brinde b+b img{transform-origin:100% 100%}
 .cb-brinde.antes b{opacity:0}.cb-brinde.pula b{animation:cbmaoE .8s cubic-bezier(.3,1.4,.5,1) .12s backwards}.cb-brinde.pula b+b{animation-name:cbmaoD;animation-delay:.2s}
 .cb-brinde.pula img{animation:cbtimE 1s ease-in-out 1.15s 2,cbvaE 4.6s ease-in-out 3.4s 5}.cb-brinde.pula b+b img{animation-name:cbtimD,cbvaD}
 @keyframes cbmaoE{from{transform:translate(-105%,30%) rotate(-38deg)}}@keyframes cbmaoD{from{transform:translate(105%,30%) rotate(38deg)}}
-@keyframes cbtimE{45%{transform:translate(3px,-9px) rotate(6deg)}}@keyframes cbtimD{45%{transform:translate(-3px,-9px) rotate(-6deg)}}
+@keyframes cbtimE{45%{transform:translate(5px,-11px) rotate(8deg)}}@keyframes cbtimD{45%{transform:translate(-5px,-11px) rotate(-8deg)}}
 @keyframes cbvaE{50%{transform:translateY(-4px) rotate(1.6deg)}}@keyframes cbvaD{50%{transform:translateY(-4px) rotate(-1.6deg)}}
 .cb-tit{position:relative;font:700 30px/1.06 var(--fd);text-align:center}.cb-brinde~.cb-tit{max-width:290px;margin:0 auto}.cb-ceu>.cb-sub{margin:7px auto 0;max-width:36ch;text-align:center;text-wrap:balance;font:500 16px/1.4 var(--fb)}
 .cb-card{position:relative;padding:14px 14px 13px;background:var(--paper);color:var(--navy);border:3px solid var(--navy);border-radius:22px;box-shadow:5px 5px 0 var(--navy)}.cb-sub+.cb-card{margin-top:17px}
@@ -280,15 +282,16 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .cb-pr .lilac{--f:var(--lilac)}.cb-pr .gold{--f:var(--gold)}.cb-pr .purple{--f:var(--purple);--raio:rgba(255,255,255,.1)}.cb-pr .sky{--f:var(--sky);--raio:rgba(255,255,255,.14)}
 .cb-pr .dd{--h:164px;position:absolute;left:calc(50% - var(--h)/4);bottom:-24px;transform-origin:50% 86%}
 /* as estrelinhas da marca piscam em volta */
-.cb-pr>i::before,.cb-pr>i::after{content:"";position:absolute;width:21px;height:21px;left:15%;top:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-48 -48 96 96'%3E%3Cpath d='M0-40C4-12 12-4 40 0C12 4 4 12 0 40C-4 12-12 4-40 0C-12-4-4-12 0-40Z' fill='%23FFF6E6' stroke='%23131736' stroke-width='11' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.cb-pr>i::after{width:15px;height:15px;left:auto;right:15%;top:12px}.cb-pr .q2::before{left:49%;top:7px}.cb-pr .q2::after{right:5%;top:50px}.cb-pr .q3::before{left:7%;top:-17px}.cb-pr .q3::after{right:8%;top:-11px}
+.cb-corpo{--e:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath d='M0-43C5-17 17-5 43 0C17 5 5 17 0 43C-5 17-17 5-43 0C-17-5-5-17 0-43Z' fill='%23FFD66B' stroke='%23131736' stroke-width='9' stroke-linejoin='round'/%3E%3C/svg%3E")}.cb-pr>.gold{--e:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath d='M0-43C5-17 17-5 43 0C17 5 5 17 0 43C-5 17-17 5-43 0C-17-5-5-17 0-43Z' fill='%23FFF6E6' stroke='%23131736' stroke-width='9' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.cb-pr>i::before,.cb-pr>i::after{content:"";position:absolute;width:26px;height:26px;left:14%;top:18px;background:var(--e) center/contain no-repeat}
+.cb-pr>i::after{width:18px;height:18px;left:auto;right:14%;top:11px}.cb-pr .q2::before{left:45%;top:-19px}.cb-pr .q2::after{right:4%;top:52px}.cb-pr .q3::before{left:4%;top:-27px}.cb-pr .q3::after{right:5%;top:-22px}
 .cb-pr.antes>i::before,.cb-pr.antes>i::after{opacity:0}.cb-pr.pula>i::before{animation:cbpisca 2.6s ease-in-out .45s 5 backwards}.cb-pr.pula>i::after{animation:cbpisca 2.6s ease-in-out 1.5s 5 backwards}
 @keyframes cbpisca{0%,82%,to{transform:none}91%{transform:rotate(45deg) scale(.15)}}
 .cb-pr .q1 .dd{--r:8deg}.cb-pr .q2 .dd{--r:-14deg;--x:-17px}.cb-pr .q2 .dd+.dd{--r:12deg;--x:19px}
 .cb-pr .q3 .dd{--h:146px;--r:-19deg;--x:-20px}.cb-pr .q3 .dd+.dd{--h:162px;--r:1deg;--x:0px;z-index:1}.cb-pr .q3 .dd+.dd+.dd{--h:146px;--r:19deg;--x:20px;z-index:0}
 .cb-pr .cb-custo{position:absolute;z-index:2;left:0;bottom:0;padding:5px 9px 4px 7px;background:var(--paper);border:solid var(--navy);border-width:2.5px 2.5px 0 0;border-radius:0 13px 0 0}
 .cb-pr .etq{position:absolute;z-index:2;right:7px;bottom:9px;font-size:18px}
-.cb-pr>b{display:grid;align-content:center;padding:10px 8px 10px;border-top:3px solid var(--navy);font:700 18px/1.12 var(--fd);text-wrap:balance}.cb-pr>b small{display:block;margin-top:4px;font:500 14px/1.25 var(--fb);color:var(--soft)}
+.cb-pr>b{position:relative;margin-top:-1px;display:grid;align-content:center;padding:10px 8px 10px;border-top:3px solid var(--navy);font:700 18px/1.12 var(--fd);text-wrap:balance}.cb-pr>b small{display:block;margin-top:4px;font:500 14px/1.25 var(--fb);color:var(--soft)}
 .cb-usar{display:grid;place-items:center;min-height:44px;border-radius:0 0 17px 17px;background:var(--sky);color:#fff;border-top:var(--traco);font:700 17px/1 var(--fd)}.cb-pr.da:hover .cb-usar{background:#0060CB}.cb-pr.no .cb-usar{background:var(--green)}
 .cb-falta{display:block;padding:0 13px 13px;font:600 15px/1.2 var(--fd);color:var(--soft)}.cb-falta u{display:block;height:8px;margin-bottom:7px;border-radius:8px;background:linear-gradient(90deg,var(--sky) calc(var(--p)*100%),#DCD3E6 0)}
 .cb-prs.so .cb-pr{grid-template-rows:112px 1fr}.cb-prs.so .cb-pr>b{padding-bottom:12px}
@@ -296,12 +299,21 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .cb-bl{margin-top:18px;padding:15px 15px 17px;background:var(--paper);border:3px solid var(--navy);border-radius:20px}
 .cb-bl h3{display:flex;justify-content:space-between;align-items:center;gap:10px}.cb-bl .cb-custo{padding:4px 9px 5px 6px;background:#fff;border:2.5px solid var(--navy);border-radius:12px;font-size:18px}
 .cb-bl>p{margin-top:6px}.cb-bl .btn{width:100%;margin-top:14px;padding:0 12px}.cb-bl b{font-weight:700}
+/* dois vizinhos brindando, em cima do convite */
+#convite{margin-top:70px}.cb-tim{--m:216px;--l:58px;position:relative;display:block;height:126px;margin:-15px -15px 15px;border-radius:17px 17px 0 0;background:repeating-conic-gradient(from 3deg at 50% 26%,rgba(255,255,255,.32) 0 9deg,transparent 9deg 20deg) var(--gold);clip-path:inset(-64px 0 0)}.cb-tim:not(:has(img)){display:none}
+.cb-tim::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--navy)}
+.cb-tim::before{content:"";position:absolute;left:calc(50% - 15px);top:-41px;width:30px;height:30px;background:var(--e) center/contain no-repeat}
+.cb-tim b{position:absolute;bottom:-64px;right:calc(50% + var(--l));transform-origin:50% 100%;transform:rotate(22deg)}.cb-tim b+b{right:auto;left:calc(50% + var(--l));transform:rotate(-22deg)}.cb-tim img{display:block;height:var(--m);width:auto;transform-origin:50% 100%}
+.cb-tim.antes b,.cb-tim.antes::before{opacity:0}.cb-tim.pula b{animation:cbvizE .7s cubic-bezier(.3,1.4,.5,1) .1s backwards}.cb-tim.pula b+b{animation-name:cbvizD;animation-delay:.18s}
+.cb-tim.pula img{animation:cbtocaE .52s ease-in-out .95s 2,cbtocaE 4.4s ease-in-out 3s 5}.cb-tim.pula b+b img{animation-name:cbtocaD,cbtocaD}.cb-tim.pula::before{animation:cbestala .5s cubic-bezier(.3,1.8,.5,1) 1.18s backwards,cbpisca 2.6s ease-in-out 2.2s 5}
+@keyframes cbvizE{from{transform:translate(-80px,150px) rotate(62deg)}}@keyframes cbvizD{from{transform:translate(80px,150px) rotate(-62deg)}}
+@keyframes cbtocaE{50%{transform:rotate(3deg)}}@keyframes cbtocaD{50%{transform:rotate(-3deg)}}@keyframes cbestala{from{opacity:0;transform:rotate(-60deg) scale(.1)}}
 .cb-rec{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;margin-bottom:18px;padding:11px 14px 12px 11px;background:var(--gold);border:3px solid var(--navy);border-radius:18px;font:600 16px/1.3 var(--fd)}
 .cb-ops{display:grid;gap:9px;margin-top:12px}.cb-ops button{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;min-height:52px;padding:6px 13px;border:2.5px solid #9C94B8;border-radius:14px;background:#fff;text-align:left;font:700 17px/1.2 var(--fd)}
 .cb-ops [aria-checked=true]{border-color:var(--navy);background:#E3F0FE;box-shadow:3px 3px 0 var(--navy)}
 .cb-alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:12px 9px;margin-top:14px}
 .cb-alb span{display:block;text-align:center;font:600 13px/1.15 var(--fd);color:var(--soft)}.cb-alb i{display:grid;place-items:center;height:112px;margin-bottom:6px;border:2.5px dashed #8E86AE;border-radius:14px;background:#EDE8F5}
-.cb-alb .dd{--h:98px}.cb-alb :is(img,.bag){filter:brightness(0);opacity:.13}
+.cb-alb .dd{--h:98px}.cb-alb span:not(.foi) b::after{content:none}.cb-alb :is(img,.bag){filter:brightness(0);opacity:.13}
 .cb-alb .foi{color:var(--navy)}.cb-alb .foi i{border:2.5px solid var(--navy);background:repeating-conic-gradient(from 3deg at 50% 60%,rgba(255,255,255,.22) 0 10deg,transparent 10deg 22deg) var(--sky)}.cb-alb .foi :is(img,.bag){filter:none;opacity:1}.cb-alb .foi .dd{--h:112px;--r:-5deg}.cb-alb .foi:nth-child(even) .dd{--r:6deg}
 .cb-data{display:grid;grid-template-columns:84px 1fr;gap:10px;margin-top:12px}.cb-data+.err+.btn{margin-top:12px}
 select.in{appearance:none;-webkit-appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23131736' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 12px center/19px}
@@ -351,8 +363,9 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:38px;background:
 .cb-ped .fotos{margin:-24px 0 -6px}.cb-ped .dd{--h:88px}.cb-ped .dd:not(:only-child){--h:78px}
 .done .cb-ped{margin:0}.cb-fim{display:grid;gap:10px;padding:15px 15px 17px;background:var(--gold);border:3px solid var(--navy);border-radius:18px;text-align:left}.cb-fim>div{display:grid;grid-template-columns:62px 1fr;gap:27px;align-items:center}.done .cb-fim h3{font:700 21px/1.15 var(--fd)}.done .cb-fim p{margin:3px 0 0;font:500 15px/1.4 var(--fb);color:var(--navy)}.cb-fim .btn{width:100%}
 #cbT .cb-mini{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:-4px;font-style:normal;font-weight:700}.cb-mini .nvz{width:21px}
-@media (max-width:350px){.cb-tit{font-size:26px}.cb-num b{font-size:40px}.cb-abas button{font-size:16px;padding:0 2px}.cb-sab .conta{grid-template-columns:54px minmax(0,1fr) 104px;gap:9px;padding-right:7px;font-size:16px}.cb-prs{gap:38px 14px}.cb-pr>b{font-size:16px}.cb-pr .dd{--h:150px}.cb-pr .q2 .dd{--h:140px;--x:-13px}.cb-pr .q2 .dd+.dd{--x:15px}.cb-pr .q3 .dd{--h:120px;--x:-15px}.cb-pr .q3 .dd+.dd{--h:138px;--x:0px}.cb-pr .q3 .dd+.dd+.dd{--h:120px;--x:15px}.cb-ped{gap:9px}.cb-ped>.nvz{width:34px}.cb-simq{grid-template-columns:minmax(0,1fr) 122px}.cb-simq h4{font-size:16px}.cb-tri{font-size:13px}.cb-fim>div{grid-template-columns:50px 1fr;gap:23px}}
-@media (min-width:760px){#panel.clube{height:min(860px,92dvh);max-height:92dvh;border-width:3px;border-radius:24px}#panel.clube .hd{padding-top:14px}.cb-pr{grid-template-rows:150px 1fr auto}.cb-prs.so .cb-pr{grid-template-rows:150px 1fr}.cb-brinde{--m:230px}.cb-brinde b{top:20px;left:-14px}.cb-brinde b+b{left:auto;right:-26px}.cb-pr .dd{--h:206px}.cb-pr .q3 .dd{--h:184px}.cb-pr .q3 .dd+.dd{--h:204px}.cb-pr .q3 .dd+.dd+.dd{--h:184px}}
+@media (max-width:350px){.cb-tit{font-size:26px}.cb-num b{font-size:40px}.cb-abas button{font-size:16px;padding:0 2px}.cb-sab .conta{grid-template-columns:54px minmax(0,1fr) 104px;gap:9px;padding-right:7px;font-size:16px}.cb-prs{gap:38px 14px}.cb-pr>i::after{right:3%}.cb-pr .q2::after{content:none}.cb-pr>b{font-size:16px}.cb-pr .dd{--h:150px}.cb-pr .q2 .dd{--h:140px;--x:-13px}.cb-pr .q2 .dd+.dd{--x:15px}.cb-pr .q3 .dd{--h:120px;--x:-15px}.cb-pr .q3 .dd+.dd{--h:138px;--x:0px}.cb-pr .q3 .dd+.dd+.dd{--h:120px;--x:15px}.cb-ped{gap:9px}.cb-ped>.nvz{width:34px}.cb-simq{grid-template-columns:minmax(0,1fr) 122px}.cb-simq h4{font-size:16px}.cb-tri{font-size:13px}.cb-fim>div{grid-template-columns:50px 1fr;gap:23px}}
+@media (min-width:560px){.cb-brinde{--m:230px}.cb-brinde b{top:20px;left:-14px}.cb-brinde b+b{left:auto;right:-26px}}
+@media (min-width:760px){#panel.clube{height:min(860px,92dvh);max-height:92dvh;border-width:3px;border-radius:24px}#panel.clube .hd{padding-top:14px}.cb-pr{grid-template-rows:150px 1fr auto}.cb-prs.so .cb-pr{grid-template-rows:150px 1fr}.cb-pr .dd{--h:206px}.cb-pr .q3 .dd{--h:184px}.cb-pr .q3 .dd+.dd{--h:204px}.cb-pr .q3 .dd+.dd+.dd{--h:184px}}
 `}));
 
 /* ---------- a página, a conta e o clube dentro do pedido ---------- */
@@ -432,7 +445,7 @@ const aviso=()=>ligado&&!d.fechado?' Ele também fica anotado com a gente.':'';
 /** O dindin de verdade: recortado da foto, com contorno de figurinha. Sabor que ainda não tem recorte mostra o desenho. */
 const din=(f,i=0)=>`<span class="dd" style="--i:${i}"><b${f.recorte?` style="--m:url(${esc(f.recorte)})"`:''}>${f.recorte?`<img src="${esc(f.recorte)}" width="240" height="480" alt="" decoding="async" data-dd="${esc(f.id)}">`:d.bag(f)}</b></span>`;
 // a foto não chegou: no lugar dela vai o desenho
-document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;if(i.dataset.dd){i.parentNode.removeAttribute('style');i.outerHTML=d.bag(itemFixo(i.dataset.dd))}else if(i.closest('.cb-brinde'))i.remove()},true);
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;if(i.dataset.dd){i.parentNode.removeAttribute('style');i.outerHTML=d.bag(itemFixo(i.dataset.dd))}else if(i.closest('.cb-brinde,.cb-tim'))i.remove()},true);
 const fotos=l=>`<span class="fotos" aria-hidden="true">${l.map((f,i)=>din(f,i)).join('')}</span>`;
 const doPremio=p=>ARTE[p.id].sabores.map(itemFixo);
 const ped=(cls,ini,texto,mais,botao,pe='')=>cola(`<div class="cb-ped ${cls}">${ini}<div${botao?'':' style="grid-column:2/-1"'}>${texto}${mais?`<small>${mais}</small>`:''}</div>${botao}${pe}</div>`);
@@ -460,7 +473,7 @@ function depois(u){if(!ligado)return'';const n=Object.values(u.i).reduce((a,q)=>
 const convite=quem=>ligado&&!d.fechado&&eu?.conta.codigo?{texto:`Pelo meu convite, a sua primeira compra vem com ${nuvens(REGRAS.presente+REGRAS.convite)} no Clube da Nuv: ${linkDoConvite(eu.conta.codigo,d.SITE,quem)}`,ganha:`Cada ${quem} que comprar pela primeira vez te dá ${nuvens(REGRAS.convite)}.`}:null;
 
 /* ---------- na página do cardápio: a nuvenzinha que chama e a faixa ---------- */
-let botao=null,faixa=null,oi=null,giro=0,falou='';
+let botao=null,faixa=null,oi=null,giro=0,falou='',dentro='';
 const VANTAGENS=['É de graça, e só entra quem quer.','Comprou 1 dindin, ganhou 1 nuvem.','5 nuvens valem 1 dindin por R$ 3.','Com 9 nuvens, 1 dindin sai grátis.',`Sua 1ª compra vale ${REGRAS.presente} nuvens a mais.`];
 /** Quantas nuvens a pessoa já viu cair neste aparelho. */
 const visto=()=>store.get('nuv.nuvens',0);
@@ -489,18 +502,20 @@ function chama(){const r=ligado&&!d.fechado&&eu&&recadinho(),ja=!oi&&naSessao('n
 function ajeita(){if(!oi)return;const a=oi.getBoundingClientRect(),b=botao.getBoundingClientRect();oi.style.setProperty('--rabo',Math.max(12,Math.min(a.width-30,b.left+b.width/2-a.left-9))+'px')}
 addEventListener('resize',ajeita);document.fonts?.ready.then(ajeita);
 const equacao=()=>`<div class="cb-eq" role="img" aria-label="Na primeira compra, 2 dindins mais ${REGRAS.presente} nuvens de presente: 1 dindin por R$ 3 no próximo pedido"><small>Já na primeira compra:</small><span><i>${nvz().repeat(2)}</i>2 dindins</span><b>+</b><span><i>${nvz('ouro').repeat(REGRAS.presente)}</i>${REGRAS.presente} de presente</span><b>=</b><span class="pr"><i>${din(itemFixo(PRIMEIRO))}<span class="etq">R$ 3</span></i>1 no próximo</span></div>`;
-function desenhaFora(){if(!ligado){calaOi();botao?.remove();faixa?.remove();botao=faixa=null;$('.bar').classList.remove('cb');return}
+function desenhaFora(){if(!ligado){calaOi();botao?.remove();faixa?.remove();botao=faixa=null;dentro='';$('.bar').classList.remove('cb');return}
   if(!botao){$('.bar').classList.add('cb');const h=$('#help');if(!h.children.length)h.innerHTML=`<span class="lg">${esc(h.textContent)}</span><span class="cu">Dúvida?</span>`;
     botao=Object.assign(document.createElement('button'),{type:'button',id:'clubeBt'});h.before(botao);
     faixa=Object.assign(document.createElement('section'),{id:'clubeFaixa'});faixa.setAttribute('aria-label','Clube da Nuv');$('#ticket').after(faixa);
     botao.onclick=()=>abre();faixa.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const p=eu&&!escolhido()&&situacao(saldo()).premio;if(p)TOQUES.usar(p.id);else if(b.dataset.f==='cadastro')abre('cadastro');else abre()})}
   const tipo=(eu?'':'fora')+(eu&&saldo()>visto()?'novas':''),texto=nvz(eu?'':'oi')+`<span>${eu?saldo():'Clube'}</span>`;
   if(botao.className!==tipo||botao.dataset.t!==texto){botao.className=tipo;botao.dataset.t=texto;botao.innerHTML=texto;botao.setAttribute('aria-label',eu?`Clube da Nuv: ${nuvens(saldo())}`:'Clube da Nuv: conhecer')}
-  faixa.className='cb-faixa'+(eu?'':' conv');
-  if(!eu)faixa.innerHTML=`<div class="cb-ft">${nvz('oi')}<div><h2>${amigo?'Um vizinho te chamou pro clube':'Participe do Clube da Nuv'}</h2><p>${amigo?`É de graça, e a sua primeira compra vem com ${estreia()} nuvens de presente.`:'É de graça. Cada dindin que você compra vale 1 nuvem.'}</p></div></div>${equacao()}
+  faixa.className='cb-faixa'+(eu?'':' conv');let h;
+  if(!eu)h=`<div class="cb-ft">${nvz('oi')}<div><h2>${amigo?'Um vizinho te chamou pro clube':'Participe do Clube da Nuv'}</h2><p>${amigo?`É de graça, e a sua primeira compra vem com ${estreia()} nuvens de presente.`:'É de graça. Cada dindin que você compra vale 1 nuvem.'}</p></div></div>${equacao()}
     <div class="cb-fb"><button class="btn" type="button" data-f="cadastro">Quero participar</button><button class="alt" type="button" data-f="ver">Como funciona</button></div><p class="cb-livre">Só quer pedir? Pode, nem precisa de conta.</p>`;
   else{const a=agora(),n=a.livre,x=situacao(n),l=levando(n+a.vem,presente(a)),prox=situacao(n+a.vem).proximo;
-    faixa.innerHTML=cola(`${x.premio?fotos(doPremio(x.premio)):nvz()}<div><h2>${esc(nome1())}, você tem ${nuvens(n)}</h2><p>${x.premio?`Já dá ${x.premio.nome}.`:a.vem?`Mais ${a.vem} esperando a gente confirmar seu pedido.`:prox?`Levando ${s1(l)}, já dá ${prox.nome}.`:''}</p>${x.proximo?`<u class="cb-barra" style="--p:${(n/x.proximo.nuvens).toFixed(3)}"></u>`:''}</div><button class="add" type="button" data-f="ver">${x.premio&&!escolhido()?'Usar':'Ver'}</button>`)}
+    h=cola(`${x.premio?fotos(doPremio(x.premio)):nvz()}<div><h2>${esc(nome1())}, você tem ${nuvens(n)}</h2><p>${x.premio?`Já dá ${x.premio.nome}.`:a.vem?`Mais ${a.vem} esperando a gente confirmar seu pedido.`:prox?`Levando ${s1(l)}, já dá ${prox.nome}.`:''}</p>${x.proximo?`<u class="cb-barra" style="--p:${(n/x.proximo.nuvens).toFixed(3)}"></u>`:''}</div><button class="add" type="button" data-f="ver">${x.premio&&!escolhido()?'Usar':'Ver'}</button>`)}
+  // igual ao que já está lá, não mexe: quem está vendo não perde a animação nem o foco
+  if(h!==dentro){dentro=h;faixa.innerHTML=h;olhoF?.disconnect();if(!somou)olhoF=entrada(faixa.querySelectorAll('.cb-eq,.fotos'),null,'0px 0px -10%',()=>somou=true)}
   chama()}
 
 /* ---------- abrir, fechar e trocar de tela ---------- */
@@ -630,7 +645,7 @@ sabor(){const p=premioDe(sab.id),da=PREMIOS.filter(x=>x.nuvens<=saldo()),l=sabor
 const contaSab=()=>Object.values(sab.q).reduce((a,b)=>a+b,0);
 const regras=()=>`<ol class="cb-regras">${REGULAMENTO.map(([t,x])=>`<li><b>${t}.</b> ${rs(x)}</li>`).join('')}<li><b>Dúvidas.</b> WhatsApp ${esc(d.WHATS_MOSTRAR)}.</li></ol>`;
 
-/** As duas mãos de verdade que brindam com a Nuv na abertura. */
+/** Mãos de verdade segurando dindin: duas brindam com a Nuv na abertura e duas brindam em "Chame um vizinho". */
 const mao=(n,w)=>`<b><img src="dindins/mao-${n}.webp" width="${w}" height="560" alt="" decoding="async"></b>`;
 const BRINDE=`<div class="cb-brinde" aria-hidden="true">${mao('morango-nutella',421)}${mao('ninho-geleia',448)}</div>`;
 function visita(){return topo('Clube da Nuv',!!origem,true)+`${BRINDE}<h3 class="cb-tit">Junte nuvens e troque por dindin</h3><p class="cb-sub">É de graça, e só entra quem quer. Pra pedir, não precisa de conta.</p>${simulador()}${ONDA}</div>
@@ -662,7 +677,7 @@ const ABA={
 premios(a){const c=eu.conta;return(c.recado?`<p class="cb-rec">${nvz()}<span>${esc(c.recado)}</span></p>`:'')+trilha(a)+(a.esperando.length+a.recusados.length?'<h3>Prêmios</h3>':'')+premios()+NOTA+chamaVizinho()+enquete(c.enquete)},
 ganhar(){const c=eu.conta,k=c.card||{album:[],convites:0},provou=new Set(k.album),faltou=ALBUM.filter(id=>!provou.has(id)),hoje=faltou.filter(id=>d.itemOf(id)?.disp);
   return`<ul class="cb-lista">${DA.slice(0,c.card?1:2).concat([DA[2]]).map(jeito).join('')}</ul>
-  <section class="cb-bl" id="convite"><h3>Chame um vizinho${custo('+'+REGRAS.convite)}</h3><p>Quando ele fizer a primeira compra, entram ${REGRAS.convite} nuvens pra você e ${REGRAS.convite} pra ele.</p>${c.codigo?`<a class="btn zap" ${zapDoConvite()}>Convidar no WhatsApp</a><p class="cb-nota">Seu código é <b>${esc(c.codigo)}</b>. Vale pra quem mora em outro apartamento e nunca comprou.${k.convites?` Já ${k.convites===1?'veio':'vieram'} ${s(k.convites,'vizinho','vizinhos')} por você.`:''}</p>`
+  <section class="cb-bl" id="convite"><i class="cb-tim" aria-hidden="true">${mao('pudim',239)}${mao('ninho-oreo',258)}</i><h3>Chame um vizinho${custo('+'+REGRAS.convite)}</h3><p>Quando ele fizer a primeira compra, entram ${REGRAS.convite} nuvens pra você e ${REGRAS.convite} pra ele.</p>${c.codigo?`<a class="btn zap" ${zapDoConvite()}>Convidar no WhatsApp</a><p class="cb-nota">Seu código é <b>${esc(c.codigo)}</b>. Vale pra quem mora em outro apartamento e nunca comprou.${k.convites?` Já ${k.convites===1?'veio':'vieram'} ${s(k.convites,'vizinho','vizinhos')} por você.`:''}</p>`
     :'<p class="cb-nota">Seu código aparece aqui depois da sua primeira compra.</p>'}</section>
   <section class="cb-bl"><h3>Álbum da Nuv${custo('+'+REGRAS.album)}</h3><p>${faltou.length?`Você provou ${provou.size} dos ${ALBUM.length} sabores da casa. Com todos, ganha ${REGRAS.album} nuvens.`:`Álbum completo! As ${REGRAS.album} nuvens já entraram.`}</p>
     <div class="cb-alb">${ALBUM.map(id=>{const x=itemFixo(id);return`<span${provou.has(id)?' class="foi"':''}><i>${din(x)}</i>${esc(d.curto(x))}<span class="so-voz">${provou.has(id)?', já provou':', falta provar'}</span></span>`}).join('')}</div>
@@ -778,25 +793,29 @@ function falas(){const oi=nome1()?`Oi, ${nome1()}! `:'';
   if(a.vem)return[`${oi}Já, já a gente confirma seu pedido.`,'joia','risada'];
   if(!eu.conta.card)return[`${oi}Guardei ${nuvens(presente(a))} pra você.`,'oiPerto','risada'];
   return[`${oi}${x.faltam<3?'Tá quase!':`Você já tem ${nuvens(n)}.`}`,x.faltam<3?'vibra':'oiPerto','risada']}
-const fala=()=>{const[t,pose,cara]=falas();return{t,onde:'topo',sempre:true,pose,cara,foto:itemFixo(PRIMEIRO)?.recorte}};
+const fala=()=>{const[t,pose,cara]=falas();return{t,onde:'topo',sempre:true,pose,cara,foto:naMao()}};
 /** O que a Nuv da página diz quando a visita está parada. Tocar nela abre o clube. */
 const IDEIA='Já conhece o clube? É de graça, e 5 nuvens valem 1 dindin por R$ 3.';
 const ideia=()=>ligado&&!eu&&!d.fechado?IDEIA:'';
 
 /* ---------- o movimento dos dindins ---------- */
-let vista='',olho=null,troca=0;
-/** Cada cartão entra quando aparece, e só na primeira vez que a tela abre: redesenhar não repete. */
-function entram(P){olho?.disconnect();const k=tela+(tela==='inicio'&&eu?aba:''),nova=k!==vista;vista=k;if(!nova||calm||!window.IntersectionObserver)return;
-  olho=new IntersectionObserver((l,o)=>l.forEach(async({target:c,isIntersecting})=>{if(!isIntersecting)return;o.unobserve(c);await Promise.all([...c.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));c.classList.replace('antes','pula')}),{root:P,rootMargin:'-60px 0px -90px',threshold:.25});
-  P.querySelectorAll('.cb-pr,.cb-alb,.cb-brinde').forEach(c=>{c.classList.add('antes');olho.observe(c)})}
+let vista='',olho=null,olhoF=null,troca=0,vez=0,somou=false;
+/** Cada cartão espera escondido e entra pulando quando aparece, já com as fotos carregadas (ou depois de 1,5 s). */
+function entrada(l,raiz,margem,viu){if(calm||!window.IntersectionObserver)return null;
+  const o=new IntersectionObserver(v=>v.forEach(async({target:c,isIntersecting})=>{if(!isIntersecting)return;o.unobserve(c);
+    await Promise.race([Promise.all([...c.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1500))]);c.classList.replace('antes','pula');viu?.()}),{root:raiz,rootMargin:margem,threshold:.25});
+  l.forEach(c=>{c.classList.add('antes');o.observe(c)});return o}
+/** Dentro da folha, só na primeira vez que a tela abre: redesenhar não repete. */
+function entram(P){olho?.disconnect();const k=tela+(tela==='inicio'&&eu?aba:'');if(k===vista)return;vista=k;
+  olho=entrada(P.querySelectorAll('.cb-pr,.cb-alb,.cb-brinde,.cb-tim'),P,'-60px 0px -90px');mostraSabores()}
 /** Na abertura, a Nuv mostra um sabor de cada vez, uma volta só. */
-const NA_MAO=[PRIMEIRO,'ninho-geleia','maracuja','morango-nutella','ovomaltine'];
-function mostraSabores(){clearInterval(troca);if(calm||eu||tela!=='inicio')return;let i=0;
-  troca=setInterval(()=>{if(document.hidden)return;if(!naTela()||tela!=='inicio'||eu)return clearInterval(troca);i++;d.naMao(itemFixo(NA_MAO[i%NA_MAO.length])?.recorte);if(i>=NA_MAO.length)clearInterval(troca)},2600)}
+const NA_MAO=[PRIMEIRO,'ninho-geleia','maracuja','morango-nutella','ovomaltine'],naMao=()=>itemFixo(NA_MAO[vez])?.recorte;
+function mostraSabores(){clearInterval(troca);vez=0;if(calm||eu||tela!=='inicio')return;
+  troca=setInterval(()=>{if(document.hidden)return;if(!naTela()||tela!=='inicio'||eu){vez=0;return clearInterval(troca)}vez=(vez+1)%NA_MAO.length;d.naMao(naMao());if(!vez)clearInterval(troca)},2600)}
 
 /** Desenha a tela da vez dentro do #panel. */
 function desenha(P){if(['conta','trocar','apagar','sabor'].includes(tela)&&!eu||tela==='link'&&!link)tela='inicio';
-  if(tela==='inicio'&&eu&&!caindo)caindo=Math.max(0,saldo()-visto());P.innerHTML=TELAS[tela]();entram(P);mostraSabores();
+  if(tela==='inicio'&&eu&&!caindo)caindo=Math.max(0,saldo()-visto());P.innerHTML=TELAS[tela]();entram(P);
   if(tela==='inicio'&&eu){const era=visto(),n=saldo();if(n!==era)store.set('nuv.nuvens',n);
     if(caindo&&!calm){const b=$('#cbN'),de=n-caindo;b.textContent=de;for(let i=1;i<=caindo;i++)setTimeout(()=>{if(b.isConnected)b.textContent=de+i},260+75*i+260)}
     botao?.classList.remove('novas')}}
