@@ -2698,9 +2698,9 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="nuv.js?v=1"></script>
+<script src="nuv.js?v=2"></script>
 <script src="cenas.js?v=1"></script>
-<script src="clube.js?v=3"></script>
+<script src="clube.js?v=4"></script>
 <script>
 {
 /* =====================================================================
@@ -2751,6 +2751,7 @@ const CATS=[
 ];
 // foto: arquivo na pasta fotos/ (ex.: 'fotos/pudim.webp?v=2'), com o dindin inteiro e no meio. Ao trocar uma foto, aumente o número do v=.
 // Sem foto, aparece o desenho do dindin. O Chocotone está assim até ter uma foto no padrão das outras.
+// recorte: o mesmo dindin recortado da foto, com contorno de figurinha (pasta dindins/, 240 por 480). É ele que aparece no Clube da Nuv. Sem recorte, vai o desenho.
 // fala: o que a Nuv diz quando prova. faz: como ela reage (lista FAZ, mais abaixo). calda: a cor que escorre na cabeça dela.
 // curto: nome menor, pra caber na barra do pedido.
 const ITENS=[
@@ -2758,14 +2759,14 @@ const ITENS=[
   {id:'pave',foto:'fotos/pave.webp?v=2',cat:'natal',nome:'Pavê da Vovó',preco:10,desc:'Creme com biscoito, igualzinho ao pavê da vó, só que gelado.',cor:['#F5E3B8','#8A5A33'],calda:'#B98248',faz:'vovo',fala:'É pavê ou pra comer?'},
   {id:'jack',cat:'halloween',nome:"Jack-O'-Nutella",preco:8,desc:'Especial de Halloween com Nutella.',cor:['#F6A04D','#5B3222'],calda:'#5B3222',faz:'susto',fala:'Buuu! Te assustei?'},
   {id:'teia',cat:'halloween',nome:'Teia de Paçoquita',preco:8,desc:'Cremoso de paçoca, com teia por cima.',cor:['#DDB57F','#2A2430'],calda:'#C08A55',faz:'teia',fala:'Ih, grudei na teia!'},
-  {id:'morango-nutella',foto:'fotos/morango-nutella.webp?v=2',cat:'premium',nome:'Morango c/ Nutella',preco:8,desc:'Morango cremoso com Nutella de verdade. O mais caprichado da casa.',cor:['#F28AA6','#5B3222'],calda:'#F28AA6',faz:'paixao',fala:'Morango com Nutella? Me apaixonei.'},
-  {id:'ninho-nutella',foto:'fotos/ninho-nutella.webp?v=2',cat:'premium',nome:'Ninho c/ Nutella',preco:7,desc:'Creme de Ninho aveludado com Nutella. Combinação que não tem erro.',cor:['#F7ECD6','#5B3222'],calda:'#7A4530',faz:'lambe',fala:'Lambi até a embalagem.'},
-  {id:'ninho-geleia',foto:'fotos/ninho-geleia.webp?v=2',cat:'premium',nome:'Ninho c/ Geleia de Morango',preco:7,desc:'Creme de Ninho com geleia de morango, docinho e azedinho na medida.',cor:['#F7ECD6','#D94A5C'],curto:'Ninho c/ Geleia',calda:'#D94A5C',faz:'danca',fala:'Docinho e azedinho. Dá vontade de dançar!'},
-  {id:'pudim',foto:'fotos/pudim.webp?v=2',cat:'premium',nome:'Pudim',preco:7,desc:'Gostinho de pudim de leite com calda de caramelo, cremoso do começo ao fim.',cor:['#F3C96E','#A85A22'],calda:'#D08A2E',faz:'treme',fala:'Tremi igual pudim!'},
-  {id:'ninho-oreo',foto:'fotos/ninho-oreo.webp?v=2',cat:'galera',nome:'Ninho c/ Oreo',preco:6,desc:'Creme de Ninho com pedaços de Oreo em cada mordida.',cor:['#F7F2EA','#2A2430'],calda:'#5A5263',faz:'bigode',fala:'Ficou leite no meu bigode?'},
-  {id:'ovomaltine',foto:'fotos/ovomaltine.webp?v=2',cat:'galera',nome:'Ovomaltine',preco:6,desc:'Creme gelado com Ovomaltine crocante.',cor:['#C99A6B','#5E3B1E'],calda:'#7A4B28',faz:'croc',fala:'Croc, croc, croc!'},
-  {id:'maracuja',foto:'fotos/maracuja.webp?v=2',cat:'galera',nome:'Mousse de Maracujá',preco:6,desc:'Mousse azedinha e leve, perfeita pro calor de Fortaleza.',cor:['#F6D84E','#4A3312'],curto:'Maracujá',calda:'#F6D84E',faz:'azeda',fala:'Uiii, azedinho! E agora… deu um soninho.'},
-  {id:'morango',foto:'fotos/morango.webp?v=2',cat:'trad',nome:'Morango',preco:5,desc:'O clássico de morango, refrescante e leve.',cor:['#F27C95','#C33A58'],calda:'#E8607D',faz:'classico',fala:'Clássico é clássico.'},
+  {id:'morango-nutella',foto:'fotos/morango-nutella.webp?v=2',recorte:'dindins/morango-nutella.webp',cat:'premium',nome:'Morango c/ Nutella',preco:8,desc:'Morango cremoso com Nutella de verdade. O mais caprichado da casa.',cor:['#F28AA6','#5B3222'],calda:'#F28AA6',faz:'paixao',fala:'Morango com Nutella? Me apaixonei.'},
+  {id:'ninho-nutella',foto:'fotos/ninho-nutella.webp?v=2',recorte:'dindins/ninho-nutella.webp',cat:'premium',nome:'Ninho c/ Nutella',preco:7,desc:'Creme de Ninho aveludado com Nutella. Combinação que não tem erro.',cor:['#F7ECD6','#5B3222'],calda:'#7A4530',faz:'lambe',fala:'Lambi até a embalagem.'},
+  {id:'ninho-geleia',foto:'fotos/ninho-geleia.webp?v=2',recorte:'dindins/ninho-geleia.webp',cat:'premium',nome:'Ninho c/ Geleia de Morango',preco:7,desc:'Creme de Ninho com geleia de morango, docinho e azedinho na medida.',cor:['#F7ECD6','#D94A5C'],curto:'Ninho c/ Geleia',calda:'#D94A5C',faz:'danca',fala:'Docinho e azedinho. Dá vontade de dançar!'},
+  {id:'pudim',foto:'fotos/pudim.webp?v=2',recorte:'dindins/pudim.webp',cat:'premium',nome:'Pudim',preco:7,desc:'Gostinho de pudim de leite com calda de caramelo, cremoso do começo ao fim.',cor:['#F3C96E','#A85A22'],calda:'#D08A2E',faz:'treme',fala:'Tremi igual pudim!'},
+  {id:'ninho-oreo',foto:'fotos/ninho-oreo.webp?v=2',recorte:'dindins/ninho-oreo.webp',cat:'galera',nome:'Ninho c/ Oreo',preco:6,desc:'Creme de Ninho com pedaços de Oreo em cada mordida.',cor:['#F7F2EA','#2A2430'],calda:'#5A5263',faz:'bigode',fala:'Ficou leite no meu bigode?'},
+  {id:'ovomaltine',foto:'fotos/ovomaltine.webp?v=2',recorte:'dindins/ovomaltine.webp',cat:'galera',nome:'Ovomaltine',preco:6,desc:'Creme gelado com Ovomaltine crocante.',cor:['#C99A6B','#5E3B1E'],calda:'#7A4B28',faz:'croc',fala:'Croc, croc, croc!'},
+  {id:'maracuja',foto:'fotos/maracuja.webp?v=2',recorte:'dindins/maracuja.webp',cat:'galera',nome:'Mousse de Maracujá',preco:6,desc:'Mousse azedinha e leve, perfeita pro calor de Fortaleza.',cor:['#F6D84E','#4A3312'],curto:'Maracujá',calda:'#F6D84E',faz:'azeda',fala:'Uiii, azedinho! E agora… deu um soninho.'},
+  {id:'morango',foto:'fotos/morango.webp?v=2',recorte:'dindins/morango.webp',cat:'trad',nome:'Morango',preco:5,desc:'O clássico de morango, refrescante e leve.',cor:['#F27C95','#C33A58'],calda:'#E8607D',faz:'classico',fala:'Clássico é clássico.'},
   {id:'batata',cat:'trad',nome:'Batata',preco:5,desc:'Cremoso e diferente de tudo. Vale provar!',nota:'8 g de proteína',cor:['#EED9B8','#C08A55'],calda:'#D9A86C',faz:'muque',fala:'8 g de proteína. Olha o muque!'}
 ];
 // "Escolhe pra mim": as vontades e, em cada uma, os sabores na ordem em que a Nuv sugere. Os três primeiros aparecem desenhados no botão. fundo: a cor atrás deles.
@@ -3372,7 +3373,7 @@ function proximo(){const c=calc(),topo=(t,festa,sempre)=>({t,onde:'topo',festa,s
 async function chuvaNaFolha(){track('choveu');const linha=$('#resumo .d');if(calm||!linha||!coach.isConnected)return;cNuv.vai({y:-26});await chove(cNuv,()=>linha,ordem.slice(-3).map(id=>caldaDe(itemOf(id))),22,()=>linha.isConnected);cNuv.vai({y:0})}
 function guiar(){document.querySelectorAll('.vez').forEach(e=>e.classList.remove('vez'));
   if($('#sheet').hidden||view==='ok')return coach.remove();
-  const{t,onde,festa,vez,sempre,pose,cara}=proximo();if(!dicas&&!sempre)return coach.remove();
+  const{t,onde,festa,vez,sempre,pose,cara,foto}=proximo();if(!dicas&&!sempre)return coach.remove();cNuv.foto?.(foto);
   const slot=$(`#panel [data-ponto="${onde}"]`),b=coach.lastChild;if(!slot)return coach.remove();
   const mudou=b.textContent!==t,mudouLugar=coach.parentNode!==slot,de=coach.isConnected&&mudouLugar&&cNuv.svg.getBoundingClientRect();
   if(mudouLugar){slot.append(coach);
@@ -3463,7 +3464,7 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)
   ['pointerdown','scroll','keydown'].forEach(k=>addEventListener(k,arm,{passive:true}));arm()}
 
 /* ---------- Clube da Nuv: o clube.js usa estas peças e devolve os ganchos ---------- */
-clube=window.criaClube?criaClube({$,esc,brl,store,calm,track,toast,waLink,cli,saveCli,cart,calc,cartUI,itemOf,ITENS,PAINEL,SITE,CONDOS,WHATS_MOSTRAR,X,art,bag,curto,contador,fechado,renderStep,mostra,
+clube=window.criaClube?criaClube({naMao:f=>cNuv.foto?.(f),$,esc,brl,store,calm,track,toast,waLink,cli,saveCli,cart,calc,cartUI,itemOf,ITENS,PAINEL,SITE,CONDOS,WHATS_MOSTRAR,X,art,bag,curto,contador,fechado,renderStep,mostra,
   menu:()=>menu,view:()=>view,fecha:closeSheet,fala:t=>guideSay(t,6000),poe:id=>setQ(id,1),
   novoPedido(){if(store.get('nuv.pedido',null)?.enviado)zera()}}):null;   // o que já foi pro WhatsApp não entra no próximo pedido
 

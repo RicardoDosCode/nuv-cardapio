@@ -132,6 +132,8 @@ const MIOLO=[
   'M-25.5 -77L25.5 -77L22 62C21.5 74 14 82 -2 82C-16 82 -22 74 -22 62Z',
   'M-26 -77L-1 -77C-4 -68 2 -59.5 8.5 -60.5C8.5 -54 15 -51 22 -54.5L20.6 62C20 74 13 82 -2 82C-16 82 -22 74 -22 62Z',
   'M-24.5 -51C-20 -54 -14 -51 -13 -46C-9 -48 -4 -46 -2 -41C3 -44 8 -42 10 -37C14 -40 19 -39 22 -35L20.6 62C20 74 13 82 -2 82C-16 82 -22 74 -22 62Z'];
+// dindin de verdade: a foto recortada, com contorno de figurinha (arquivo de 1 por 2), e a forma do brilho lilás em volta dela
+const FOTO='M0 -98C23 -98 37 -86 37 -64L34 70C33 92 20 104 0 104C-20 104 -33 92 -34 70L-37 -64C-37 -86 -23 -98 0 -98Z';
 function desenhaDindin(c,mord,id){mord=mord||0;const L=COR.linha,topo=mord===0?-77:mord===1?-77:-55,q=mord===2?26:0;
   return`<path class="n-t10" d="${SACO[mord]}" fill="${L}" stroke="${L}"/><path d="${SACO[mord]}" fill="#D9D1EC"/>
   <clipPath id="${id}"><path d="${MIOLO[mord]}"/></clipPath><path class="n-t8" d="${MIOLO[mord]}" fill="${L}" stroke="${L}"/>
@@ -308,7 +310,7 @@ function criaNuv(alvo,op){op=Object.assign({acessorio:null,quadro:'cheio',vivo:f
   def('esp',0,340,16);def('mur',0,200,20);def('fx',0,320,17);
   const maoN={E:{de:MAO_N.joia,pa:MAO_N.joia},D:{de:MAO_N.segura,pa:MAO_N.segura}};
   const vira={E:false,D:false};
-  let bocaN={de:BOCA_N.sorriso,pa:BOCA_N.sorriso},propTipo='dindin',propCor=null,mord=1,acess=null,olhoEsp=null,extra='',temOlhar=false,camadas=[],cara='feliz',pose='oficial',k=1;
+  let bocaN={de:BOCA_N.sorriso,pa:BOCA_N.sorriso},propTipo='dindin',propCor=null,propFoto=null,mord=1,acess=null,olhoEsp=null,extra='',temOlhar=false,camadas=[],cara='feliz',pose='oficial',k=1;
   const vet=(o,t)=>{if(t>=.999&&t<=1.001)return o.pa;const r=new Array(o.pa.length);for(let i=0;i<r.length;i++)r[i]=o.de[i]+(o.pa[i]-o.de[i])*t;return r};
   const off=n=>O[n]||0;
 
@@ -402,6 +404,9 @@ function criaNuv(alvo,op){op=Object.assign({acessorio:null,quadro:'cheio',vivo:f
       if(troca||T.ps===0){const eraNada=!propTipo||P.ps<.1;propTipo=t;if(t==='dindin')mord=api._mord??1;pintaProp();T.ps=1;if(eraNada)P.ps=.2;else{P.ps=.82}}
       acorda();return api},
     sabor(cor,m){propCor=cor;mord=m??mord;api._mord=mord;if(propTipo!=='dindin'){api.prop('dindin',cor)}else{pintaProp();P.ps=.8;acorda()}return api},
+    /** Põe um dindin de verdade na mão dela: o endereço da foto recortada. null volta pro desenho. Enquanto a foto não chega, fica o que estava. */
+    foto(src){src=src||null;if(api._foto===src)return api;api._foto=src;const poe=()=>{if(api._foto!==src)return;propFoto=src;if(propTipo==='dindin'){pintaProp();P.ps=.8;acorda()}};
+      if(!src)poe();else{const i=new Image();i.onload=poe;i.src=src;if(i.complete&&i.naturalWidth)poe()}return api},
     mordida(m){mord=m;api._mord=m;pintaProp();P.ps=.92;acorda()},
     cara(n,o){const c={...CARA0,...(CARAS[n]||{}),...(o||{})};cara=n;for(const x of['pe','pd','i','p','s','sy','si','sd','c','lam','bo'])T[x]=c[x];if(c.olha){T.lx=c.olha[0];T.ly=c.olha[1]}else if(temOlhar){T.lx=.95;T.ly=-.05}temOlhar=!!c.olha;T.be=c.be??c.b;T.bd=c.bd??c.b;
       if(c.o){olhoEsp=c.o;T.esp=1;if(P.esp>.5)P.esp=.6}else{T.esp=0;P.esp=0;olhoEsp=null}
@@ -444,7 +449,7 @@ function criaNuv(alvo,op){op=Object.assign({acessorio:null,quadro:'cheio',vivo:f
       const f=t=>{const u=(t-t0)/1000;if(u<0){c.setAttribute('transform','scale(0)');return requestAnimationFrame(f)}if(u>.75)return c.remove();c.setAttribute('transform',`translate(${f1(318+vx*u)} ${f1(300+vy*u+520*u*u)}) scale(${u>.5?((.75-u)*4).toFixed(2):1})`);requestAnimationFrame(f)};requestAnimationFrame(f)}return api},
     balanca(){return tween(1500,(u,o)=>{const a=Math.min(1,u*6)*Math.min(1,(1-u)*4);o.inc+=6*a*Math.sin(u*Math.PI*5);o.x+=9*a*Math.sin(u*Math.PI*5)})},
     morre(){clearInterval(piscaT);rodando=false;svg.remove()}};
-  function pintaProp(){const k_='prop'+propLado;htm('pat'+propLado,'');at('hpropp','transform','translate(0 0)');if(propTipo==='dindin'){htm(k_,desenhaDindin(coresDindin(propCor),mord,id+'m'+mord));at('hpropp','d',SACO[mord])}
+  function pintaProp(){const k_='prop'+propLado;htm('pat'+propLado,'');at('hpropp','transform','translate(0 0)');if(propTipo==='dindin'){htm(k_,propFoto?`<image href="${propFoto}" x="-56" y="-112" width="112" height="224"/>`:desenhaDindin(coresDindin(propCor),mord,id+'m'+mord));at('hpropp','d',propFoto?FOTO:SACO[mord])}
     else if(propTipo==='sacola'){htm(k_,'');htm('pat'+propLado,`<g transform="translate(0 27)">${desenhaSacola()}</g>`);at('hpropp','d',SACOLA);at('hpropp','transform','translate(0 27)');return}else if(propTipo==='celular'){htm(k_,desenhaFone());at('hpropp','d',FONE)}else{htm(k_,'');at('hpropp','d','M0 0')}}
 
   // traço engorda quando ela fica pequena, para não sumir
