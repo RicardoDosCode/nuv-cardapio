@@ -45,7 +45,7 @@ Conta do cliente, página dele (nuvens, prêmios, extrato e regras) e o prêmio 
 - O site não vê venda nem cadastro de ninguém. Ele pergunta ao banco pela conta de quem entrou (funções `club_*`, na migration `0013_club.sql` do painel).
 - As regras (`PREMIOS`, `REGRAS`, `ALBUM`) são as mesmas do painel, em `src/lib/club-rules.ts`. Mudou num lugar? Mude no outro e em `testes/clube.test.mjs`. Os textos que o cliente lê ficam logo abaixo delas (`PASSOS`, `DA`, `NAO_DA`, `RESUMO`, `REGULAMENTO`, `PERGUNTAS`).
 - O prêmio vai por fora: não conta pra promoção do dia, e precisa dos dindins pagos que cada um pede (2, 2, 3 e 4).
-- Mexeu no `clube.js`? Aumente o `?v=` na linha `<script src="clube.js?v=2">`.
+- Mexeu no `clube.js`? Aumente o `?v=` na linha `<script src="clube.js?v=3">`.
 - Endereços: `?clube` abre a página, `?senha=CÓDIGO` é o link que o painel manda pra criar outra senha, `?amigo=CÓDIGO` é o convite de um vizinho.
 - O recado "Mandar no grupo do prédio", da tela final, leva o convite de quem é do clube (`clube.convite`). Quem não é continua mandando só o cardápio.
 - Testes das regras, sem instalar nada: `node --test testes/*.mjs`.

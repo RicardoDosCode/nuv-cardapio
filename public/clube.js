@@ -204,8 +204,10 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .cb-oix{position:absolute;right:-4px;top:-6px;width:44px;height:40px;display:grid;place-items:center;padding:0}.cb-oix svg{width:15px}
 @media (max-width:430px){.bar.cb>b{font-size:18px;line-height:.98;width:min-content}.bar.cb .help .lg{display:none}.bar.cb .help .cu{display:inline}}
 @media (max-width:379px){.cb-oi{width:162px}}
+/* no celular o recado fica em cima do balão da Nuv: a abertura guarda o lugar dele, e fechar não faz a página pular */
+@media (max-width:679px){.bar.cb+.palco .txt{padding-bottom:46px}}@media (max-width:350px){.bar.cb+.palco .txt{padding-bottom:56px}}
 @media (max-width:340px){.cb-oi{width:146px}.cb-oib{padding:8px 9px 9px}.cb-oib b{font-size:16px}.cb-oib span{font-size:13px}#clubeBt.fora{gap:12px;padding:0 8px 0 6px;font-size:16px}#clubeBt.fora .nvz{width:26px}}
-@media (min-width:760px){.cb-oi{position:relative;right:auto;top:auto;width:292px;margin-right:9px}.cb-oi::before{left:auto;right:-9px;top:calc(50% - 7px);border-width:2.5px 2.5px 0 0}.cb-oib{padding:7px 14px 9px}.cb-oib span{min-height:1.3em;margin-top:1px}}
+@media (min-width:680px){.cb-oi{position:relative;right:auto;top:auto;width:292px;margin:-8px 9px -8px 0}.cb-oi::before{left:auto;right:-9px;top:calc(50% - 7px);border-width:2.5px 2.5px 0 0}.cb-oib{padding:7px 14px 9px}.cb-oib span{min-height:1.3em;margin-top:1px}}
 /* a faixa depois da promoção do dia */
 .cb-faixa{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:24px;padding:13px 14px 15px 13px;background:var(--lilac);color:var(--navy);border:3px solid var(--navy);border-radius:20px;box-shadow:5px 5px 0 var(--navy)}
 .cb-faixa .nvz{flex:none}.cb-faixa>.nvz{width:58px}.cb-faixa h2{font:700 20px/1.12 var(--fd)}.cb-faixa p{margin:2px 0 0;font:500 15px/1.35 var(--fb);color:var(--ink)}.cb-faixa>.add{width:auto;padding:0 15px}
@@ -423,7 +425,7 @@ const convite=quem=>ligado&&!d.fechado&&eu?.conta.codigo?{texto:`Pelo meu convit
 
 /* ---------- na página do cardápio: a nuvenzinha que chama e a faixa ---------- */
 let botao=null,faixa=null,oi=null,giro=0,falou='';
-const VANTAGENS=['É de graça, e só entra quem quer.','Cada dindin que você compra vale 1 nuvem.','5 nuvens valem 1 dindin por R$ 3.','Com 9 nuvens, 1 dindin sai grátis.',`Na primeira compra, ${REGRAS.presente} nuvens de presente.`];
+const VANTAGENS=['É de graça, e só entra quem quer.','Comprou 1 dindin, ganhou 1 nuvem.','5 nuvens valem 1 dindin por R$ 3.','Com 9 nuvens, 1 dindin sai grátis.',`Sua 1ª compra vale ${REGRAS.presente} nuvens a mais.`];
 /** Quantas nuvens a pessoa já viu cair neste aparelho. */
 const visto=()=>store.get('nuv.nuvens',0);
 const naSessao=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return''}};
