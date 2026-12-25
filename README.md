@@ -47,8 +47,8 @@ Conta do cliente, página dele (nuvens, prêmios, extrato e regras) e o prêmio 
 - O prêmio vai por fora: não conta pra promoção do dia, e precisa dos dindins pagos que cada um pede (2, 2, 3 e 4).
 - **Dindin de verdade, não desenho.** Os prêmios (`ARTE`), a faixa, a escolha do sabor, o álbum e a mão da Nuv usam a foto recortada do campo `recorte`, em `public/dindins/<id>.webp`: 240 x 480, fundo transparente, contorno creme e linha marinho, até 25 KB. Sabor sem `recorte` aparece desenhado. As `mao-*.webp` são as mãos que brindam na abertura e no convite de vizinho.
 - Trocou uma dessas fotos? Dê outro nome ao arquivo, porque a antiga fica em cache por 7 dias.
-- Os dindins entram pulando uma vez, quando aparecem na tela (`entrada`). Redesenhar não repete, e quem pede menos movimento no celular vê tudo parado.
-- Mexeu no `clube.js`? Aumente o `?v=` na linha `<script src="clube.js?v=4">`.
+- Os dindins entram pulando uma vez, quando aparecem na tela (`entram`). Redesenhar não repete, e quem pede menos movimento no celular vê tudo parado.
+- Mexeu no `clube.js`? Aumente o `?v=` na linha `<script src="clube.js?v=5">`.
 - Endereços: `?clube` abre a página, `?senha=CÓDIGO` é o link que o painel manda pra criar outra senha, `?amigo=CÓDIGO` é o convite de um vizinho.
 - O recado "Mandar no grupo do prédio", da tela final, leva o convite de quem é do clube (`clube.convite`). Quem não é continua mandando só o cardápio.
 - Testes das regras, sem instalar nada: `node --test testes/*.mjs`.

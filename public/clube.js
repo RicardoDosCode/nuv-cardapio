@@ -200,7 +200,7 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .dd{display:block;height:var(--h);width:calc(var(--h)/2);transform-origin:50% 90%;transform:translate(var(--x,0px),0) rotate(var(--r,0deg)) scale(1)}.dd b{display:block;height:100%}.dd :is(img,.bag){display:block;width:100%;height:100%;object-fit:contain}
 /* o movimento: ele entra pulando de trás do cartão, uma luz passa, balança umas vezes e para */
 .dd b{position:relative;transform-origin:50% 88%}.dd b::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%) 100% 0/300% 100%;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
-.antes .dd{opacity:0}.pula .dd{animation:cbpula .6s cubic-bezier(.3,1.5,.45,1) calc(var(--i)*.11s) backwards}
+.antes .dd{opacity:0}.pula .dd{animation:cbpula .6s cubic-bezier(.3,1.5,.45,1) calc(.08s + var(--i)*.11s) backwards}
 .pula .dd b{animation:cbginga 3.8s ease-in-out calc(.75s + var(--i)*.3s) 5}.pula .dd b::after{animation:cbluz 1.1s ease-in-out calc(.65s + var(--i)*.16s)}
 @keyframes cbpula{from{opacity:0;transform:translate(var(--x,0px),62%) rotate(calc(var(--r,0deg) - 24deg)) scale(.5)}45%{opacity:1}}
 @keyframes cbginga{0%,to{transform:rotate(0)}25%{transform:rotate(2.8deg)}75%{transform:rotate(-2.8deg)}}
@@ -230,8 +230,11 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .cb-eq .pr i{position:relative}.cb-eq .dd{--h:96px;--r:8deg;flex:none;margin:0 14px -5px 0}.cb-eq .etq{position:absolute;left:calc(50% - 6px);bottom:0}.cb-eq small{grid-column:1/-1;margin-bottom:5px;font:600 15px/1.2 var(--fd);color:var(--ink);text-align:left}
 .etq{padding:3px 7px 4px;background:var(--gold);border:2.5px solid var(--navy);border-radius:10px;font:700 16px/1 var(--fd);white-space:nowrap;transform:rotate(-7deg)}
 .cb-fb{display:flex;align-items:center;gap:10px;margin-top:15px}.cb-fb .btn{flex:1;padding:0 12px}.cb-fb .alt{flex:none;width:auto;min-height:48px;padding:0 6px}
-/* a conta entra somando: as nuvens, as de presente, e o dindin pula com o preço */
-.cb-eq.antes :is(.nvz,.etq){opacity:0}.cb-eq.pula :is(.nvz,.etq){animation:brotar .42s cubic-bezier(.3,1.7,.5,1) calc(.1s + var(--v,0)*.1s) backwards}.cb-eq.pula .nvz+.nvz{--v:1}.cb-eq.pula .nvz.ouro{--v:3}.cb-eq.pula .ouro+.ouro{--v:4}.cb-eq.pula .ouro+.ouro+.ouro{--v:5}.cb-eq.pula .etq{--v:12}.cb-eq.pula .dd{animation-delay:.75s}
+/* quando a faixa aparece, a conta se faz: uma nuvem de cada vez, o dindin pula e o preço carimba. Nada começa escondido */
+.cb-faixa .pula .dd{animation:cbpulo .85s ease-in-out .1s}.cb-eq.pula .nvz{animation:cbconta .5s ease-in-out calc(.1s + var(--v,0)*.12s)}.cb-eq.pula .nvz+.nvz{--v:1}.cb-eq.pula .nvz.ouro{--v:3}.cb-eq.pula .ouro+.ouro{--v:4}.cb-eq.pula .ouro+.ouro+.ouro{--v:5}
+.cb-eq.pula .dd{animation-delay:1s}.cb-eq.pula .dd b{animation-delay:1.9s}.cb-eq.pula .dd b::after{animation-delay:1.7s}.cb-eq.pula .etq{animation:cbcarimba .5s ease-in-out 1.55s}
+@keyframes cbconta{45%{transform:translateY(-9px) scale(1.2)}}@keyframes cbcarimba{45%{transform:rotate(-15deg) scale(1.4)}}
+@keyframes cbpulo{22%{transform:translate(var(--x,0px),5%) rotate(var(--r,0deg)) scale(1.06,.92)}52%{transform:translate(var(--x,0px),-15%) rotate(calc(var(--r,0deg) + 7deg)) scale(.97,1.05)}78%{transform:translate(var(--x,0px),2%) rotate(var(--r,0deg)) scale(1.03,.97)}}
 #clubeFaixa.conv .cb-livre{margin-top:11px;text-align:center;font-size:14px}
 @media (max-width:350px){.cb-faixa{grid-template-columns:auto minmax(0,1fr)}.cb-faixa>.nvz{width:48px}.cb-faixa>.add{grid-column:1/-1;width:100%}.cb-ft .nvz{width:54px}.cb-faixa.conv h2{font-size:20px}.cb-eq{padding:11px 10px 9px;font-size:13px;gap:0 3px}.cb-eq>span{width:min-content}.cb-eq .nvz{width:20px}.cb-eq i{gap:2px}.cb-eq>b{margin-bottom:28px}.cb-fb{flex-wrap:wrap;gap:6px 0}.cb-fb>*{flex:1 0 100%!important}#clubeFaixa.conv .cb-livre{margin-top:0}.cb-eq .etq{left:calc(50% - 14px);font-size:15px}}
 @media (min-width:760px){.cb-faixa{padding:18px 24px 20px;gap:20px}.cb-faixa>.nvz{width:84px}.cb-faixa h2{font-size:27px}.cb-faixa p{font-size:17px}.cb-faixa>.add{min-height:52px;padding:0 26px;font-size:18px}
@@ -515,7 +518,7 @@ function desenhaFora(){if(!ligado){calaOi();botao?.remove();faixa?.remove();bota
   else{const a=agora(),n=a.livre,x=situacao(n),l=levando(n+a.vem,presente(a)),prox=situacao(n+a.vem).proximo;
     h=cola(`${x.premio?fotos(doPremio(x.premio)):nvz()}<div><h2>${esc(nome1())}, você tem ${nuvens(n)}</h2><p>${x.premio?`Já dá ${x.premio.nome}.`:a.vem?`Mais ${a.vem} esperando a gente confirmar seu pedido.`:prox?`Levando ${s1(l)}, já dá ${prox.nome}.`:''}</p>${x.proximo?`<u class="cb-barra" style="--p:${(n/x.proximo.nuvens).toFixed(3)}"></u>`:''}</div><button class="add" type="button" data-f="ver">${x.premio&&!escolhido()?'Usar':'Ver'}</button>`)}
   // igual ao que já está lá, não mexe: quem está vendo não perde a animação nem o foco
-  if(h!==dentro){dentro=h;faixa.innerHTML=h;olhoF?.disconnect();if(!somou)olhoF=entrada(faixa.querySelectorAll('.cb-eq,.fotos'),null,'0px 0px -10%',()=>somou=true)}
+  if(h!==dentro){dentro=h;faixa.innerHTML=h;olhoF?.disconnect();if(!somou&&mexe())olhoF=aoVer(faixa.querySelectorAll('.cb-eq,.fotos'),{threshold:.6},c=>{somou=true;c.classList.add('pula')})}
   chama()}
 
 /* ---------- abrir, fechar e trocar de tela ---------- */
@@ -800,14 +803,17 @@ const ideia=()=>ligado&&!eu&&!d.fechado?IDEIA:'';
 
 /* ---------- o movimento dos dindins ---------- */
 let vista='',olho=null,olhoF=null,troca=0,vez=0,somou=false;
-/** Cada cartão espera escondido e entra pulando quando aparece, já com as fotos carregadas (ou depois de 1,5 s). */
-function entrada(l,raiz,margem,viu){if(calm||!window.IntersectionObserver)return null;
-  const o=new IntersectionObserver(v=>v.forEach(async({target:c,isIntersecting})=>{if(!isIntersecting)return;o.unobserve(c);
-    await Promise.race([Promise.all([...c.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1500))]);c.classList.replace('antes','pula');viu?.()}),{root:raiz,rootMargin:margem,threshold:.25});
-  l.forEach(c=>{c.classList.add('antes');o.observe(c)});return o}
-/** Dentro da folha, só na primeira vez que a tela abre: redesenhar não repete. */
+/** Chama `faz` uma vez por elemento, quando ele aparece e as fotos dele já carregaram (ou depois de 1,5 s). */
+const mexe=()=>!calm&&!!window.IntersectionObserver;
+function aoVer(l,onde,faz){const o=new IntersectionObserver(v=>v.forEach(async({target:c,isIntersecting})=>{if(!isIntersecting)return;o.unobserve(c);
+    await Promise.race([Promise.all([...c.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1500))]);faz(c)}),onde);
+  l.forEach(c=>o.observe(c));return o}
+/** Dentro da folha, cada cartão entra pulando na primeira vez que a tela abre: redesenhar não repete.
+    Basta aparecer um pedacinho acima dos botões de baixo, senão ele ficaria vazio na cara de quem não rolou. */
 function entram(P){olho?.disconnect();const k=tela+(tela==='inicio'&&eu?aba:'');if(k===vista)return;vista=k;
-  olho=entrada(P.querySelectorAll('.cb-pr,.cb-alb,.cb-brinde,.cb-tim'),P,'-60px 0px -90px');mostraSabores()}
+  if(mexe()){const l=P.querySelectorAll('.cb-pr,.cb-alb,.cb-brinde,.cb-tim');l.forEach(c=>c.classList.add('antes'));
+    olho=aoVer(l,{root:P,rootMargin:`0px 0px -${P.querySelector('.nav')?.offsetHeight||0}px`},c=>c.classList.replace('antes','pula'))}
+  mostraSabores()}
 /** Na abertura, a Nuv mostra um sabor de cada vez, uma volta só. */
 const NA_MAO=[PRIMEIRO,'ninho-geleia','maracuja','morango-nutella','ovomaltine'],naMao=()=>itemFixo(NA_MAO[vez])?.recorte;
 function mostraSabores(){clearInterval(troca);vez=0;if(calm||eu||tela!=='inicio')return;
