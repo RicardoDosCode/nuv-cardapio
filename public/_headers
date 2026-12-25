@@ -16,3 +16,6 @@
 
 /cenas.js
   Cache-Control: public, max-age=604800
+
+/clube.js
+  Cache-Control: public, max-age=604800
