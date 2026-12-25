@@ -9,7 +9,7 @@
 (raiz=>{
 'use strict';
 /* ---------- regras ---------- */
-const PREMIOS=[   // junto: dindins pagos que o pedido precisa ter, pra nenhum prêmio dar prejuízo
+const PREMIOS=[   // junto: dindins pagos que o pedido precisa ter. No preço médio, eles cobrem os ingredientes do prêmio
   {id:'por3',nuvens:5,dindins:1,paga:3,junto:2,nome:'1 dindin por R$ 3'},
   {id:'um',nuvens:9,dindins:1,paga:0,junto:2,nome:'1 dindin grátis'},
   {id:'dois',nuvens:16,dindins:2,paga:0,junto:3,nome:'2 dindins grátis'},
