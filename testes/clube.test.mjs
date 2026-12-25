@@ -1,6 +1,7 @@
 // Regras do Clube da Nuv no cardápio. Rodar: node --test testes/*.mjs
 // Os números são os mesmos do painel (src/lib/club-rules.ts): mudou lá, mude aqui.
 import assert from 'node:assert/strict';
+import {readFileSync,statSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import test from 'node:test';
 createRequire(import.meta.url)('../public/clube.js');
@@ -51,6 +52,21 @@ test('sabores do prêmio: Pudim na frente, quem passa de R$ 7 no fim, sabor que 
 
 test('levando 2 por vez, o dindin grátis sai no 3º pedido; levando 5, sai no 1º',()=>{
   assert.deepEqual([1,2,3,4,5].map(n=>C.pedidosAte(n,9)),[6,3,2,2,1]);
+});
+
+/* ---------- os dindins de verdade ---------- */
+// os sabores saem do index.html, onde a Nuv edita o cardápio
+const pagina=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+const sabores=Object.fromEntries([...pagina.matchAll(/^ *\{id:'([\w-]+)',(.*?)cat:'.*?preco:([\d.]+)/gm)].map(([,id,ini,preco])=>[id,{preco:+preco,recorte:ini.match(/recorte:'([^']+)'/)?.[1]}]));
+
+test('o cartão de cada prêmio mostra tantos dindins quantos ele dá, só de foto e de sabor que ele cobre inteiro',()=>{
+  for(const p of C.PREMIOS){const l=C.ARTE[p.id].sabores;assert.equal(l.length,p.dindins,p.nome);assert.equal(new Set(l).size,l.length,p.nome);
+    for(const id of l){assert.ok(sabores[id]?.recorte,`${id} sem recorte`);assert.ok(sabores[id].preco<=C.REGRAS.teto,`${id} passa do teto`)}}
+});
+
+test('os 8 sabores do álbum têm o dindin recortado da foto, e cada arquivo é leve',()=>{
+  for(const id of C.ALBUM){assert.ok(sabores[id]?.recorte,`${id} sem recorte`);
+    assert.ok(statSync(new URL('../public/'+sabores[id].recorte.split('?')[0],import.meta.url)).size<25e3,`${id} pesado`)}
 });
 
 /* ---------- a conta da pessoa ---------- */

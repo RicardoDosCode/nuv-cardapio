@@ -11,6 +11,9 @@
 /fotos/*
   Cache-Control: public, max-age=604800
 
+/dindins/*
+  Cache-Control: public, max-age=604800
+
 /nuv.js
   Cache-Control: public, max-age=604800
 
