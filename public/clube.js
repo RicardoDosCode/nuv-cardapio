@@ -658,7 +658,7 @@ const recusa=(r,troca={})=>{const k={...CAMPO,...troca}[r?.erro];erros({[k&&docu
 /** Entrou na conta. No meio de um pedido, volta pra ele; senão, abre a página. */
 function entrou(r,evento){const nova=evento==='clube_cadastro';guarda(r.token,r.conta);for(const x of fila)x.token||=r.token;guardaFila();
   if(semDono())guardaMeu({...meu,dono:r.conta.whatsapp});if(!cli.nome.trim()){cli.nome=r.conta.nome;d.saveCli()}
-  track(evento);f={...VAZIO};link=null;aba='premios';calaOi();
+  track(evento);f={...VAZIO};link=null;aba='premios';calaOi();if(!nova)store.set('nuv.nuvens',saldo());   // o que a conta já tinha não é novidade neste aparelho
   if(origem&&origem!=='ok'){toast(nova?`Conta criada, ${nome1()}! Agora é só terminar o pedido.`:`Oi, ${nome1()}! Você tem ${nuvens(saldo())}.`);desenhaFora();return pedido(origem)}
   caindo=Math.max(0,saldo()-visto());vai('inicio');desenhaFora()}
 /** Antes de entrar, o pedido que acabou de sair tem que estar no banco: é ele que passa a contar. */
