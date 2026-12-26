@@ -304,7 +304,7 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .cb-bl h3{display:flex;justify-content:space-between;align-items:center;gap:10px}.cb-bl .cb-custo{padding:4px 9px 5px 6px;background:#fff;border:2.5px solid var(--navy);border-radius:12px;font-size:18px}
 .cb-bl>p{margin-top:6px}.cb-bl .btn{width:100%;margin-top:14px;padding:0 12px}.cb-bl b{font-weight:700}
 /* dois vizinhos brindando, em cima do convite */
-#convite{margin-top:70px}.cb-tim{--m:216px;--l:58px;position:relative;display:block;height:126px;margin:-15px -15px 15px;border-radius:17px 17px 0 0;background:repeating-conic-gradient(from 3deg at 50% 26%,rgba(255,255,255,.32) 0 9deg,transparent 9deg 20deg) var(--gold);clip-path:inset(-64px 0 0)}.cb-tim:not(:has(img)){display:none}
+#convite{margin-top:70px}.cb-tim{--m:216px;--l:58px;position:relative;display:block;height:126px;margin:-15px -15px 15px;border-radius:17px 17px 0 0;background:repeating-conic-gradient(from 3deg at 50% 26%,rgba(255,255,255,.32) 0 9deg,transparent 9deg 20deg) var(--gold);clip-path:inset(-64px 0 0);overflow-x:clip}.cb-tim:not(:has(img)){display:none}
 .cb-tim::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--navy)}
 .cb-tim::before{content:"";position:absolute;left:calc(50% - 15px);top:-41px;width:30px;height:30px;background:var(--e) center/contain no-repeat}
 .cb-tim b{position:absolute;bottom:-64px;right:calc(50% + var(--l));transform-origin:50% 100%;transform:rotate(22deg)}.cb-tim b+b{right:auto;left:calc(50% + var(--l));transform:rotate(-22deg)}.cb-tim img{display:block;height:var(--m);width:auto;transform-origin:50% 100%}
