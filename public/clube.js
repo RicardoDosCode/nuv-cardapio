@@ -423,7 +423,8 @@ const anota=()=>anotando??=(async()=>{let mudou=false;
   for(const x of[...fila]){const sai=()=>{fila=fila.filter(y=>y!==x&&y.key!==x.key);guardaFila()};
     if(Date.now()-x.t>48*HORA){sai();continue}
     const manda=()=>rpc('club_order',{p_token:x.token||eu?.token||null,p_key:x.key,p_code:x.code,p_order:x.ficha},true);let r=await manda();
-    if(r?.erro==='decidido'){const key=novaChave();if(meu?.key===x.key)guardaMeu({...meu,key,t:x.t});x.key=key;guardaFila();r=await manda()}   // a Nuv já decidiu o anterior: este é outro
+    // já decidido, há r.ha segundos. Se foi depois deste envio, é ele mesmo: o banco anotou e a resposta se perdeu. Se foi antes, este é outro
+    if(r?.erro==='decidido'&&!(r.ha*1000<Date.now()-x.t)){const key=novaChave();if(meu?.key===x.key)guardaMeu({...meu,key,t:x.t});x.key=key;guardaFila();r=await manda()}
     if(!r||r.erro==='muitos')break;
     sai();if(r.conta&&eu){guarda(eu.token,r.conta);mudou=true}}
   anotando=null;if(mudou)tudo()})();
