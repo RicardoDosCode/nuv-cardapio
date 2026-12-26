@@ -216,6 +216,12 @@ test('linhas do pedido no WhatsApp dizem o prêmio, os sabores e o que a pessoa 
   assert.equal(C.linhasDoPremio(premio('dois'),[{nome:'Pudim',preco:7},{nome:'Pudim',preco:7}]),'☁️ Prêmio do Clube da Nuv (16 nuvens): 2 Pudim, grátis');
 });
 
+test('as regras dizem que sair e voltar não repete os presentes',()=>{
+  const r=C.REGULAMENTO.find(([t])=>/sair e voltar/i.test(t));
+  assert.ok(r,'falta a regra de quem sai e volta');
+  for(const p of [/perde/,/primeira compra/,/álbum/,/aniversário/])assert.match(r[1],p);
+});
+
 test('as regras escritas usam os mesmos números das contas',()=>{
   const t=C.REGULAMENTO.map(r=>r.join(' ')).join('\n');
   for(const p of C.PREMIOS)assert.ok(t.includes(`${p.nuvens} nuvens: ${p.nome}, junto de ${p.junto} pagos`),p.id);

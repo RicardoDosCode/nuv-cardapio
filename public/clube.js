@@ -149,6 +149,7 @@ const REGULAMENTO=[
   ['Aniversário',`São ${REGRAS.aniversario} nuvens com a primeira compra do mês, uma vez por ano. Vale pra quem criou a conta e contou a data antes de o mês começar. A data não muda depois de salva.`],
   ['Prêmio não vira dinheiro','E não passa pra outra conta. Se o pedido não virar compra, as nuvens do prêmio voltam.'],
   ['Mudanças','Se uma regra mudar ou o clube acabar, a Nuv avisa 30 dias antes no cardápio. Até lá, dá pra usar as nuvens que você já tem.'],
+  ['Sair e voltar','Quem sai perde as nuvens. Se voltar, começa do zero, e os presentes da primeira compra e do álbum não repetem. O de aniversário só entra um ano depois da volta.'],
   ['Conta repetida ou pedido inventado','Perde as nuvens, depois de uma conversa.'],
   ['Seus dados','A Nuv guarda nome, WhatsApp, e-mail, endereço de entrega, pedidos e, se você quiser dizer, o aniversário. Serve pra contar as nuvens, entregar e avisar dos prêmios. Ninguém mais recebe esses dados, e a senha nem a gente vê. Pra ver ou corrigir, fale no WhatsApp. Pra apagar, toque em “Sair do clube”.']
 ];
