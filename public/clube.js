@@ -396,6 +396,8 @@ let amigo=(a=>a?.c&&Date.now()-a.t<60*24*HORA?a.c:'')(store.get('nuv.amigo',null
 {const c=(quero.get('amigo')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(c){amigo=c;store.set('nuv.amigo',{c,t:Date.now()})}}
 const guarda=(token,conta)=>{eu={token,conta,t:Date.now()};store.set('nuv.clube',eu)};
 const poePremio=e=>{escolha=e;store.set('nuv.premio',e)},guardaFila=()=>store.set('nuv.fila',fila),guardaMeu=m=>{meu=m;store.set('nuv.meuPedido',m)};
+/** A resposta chegou, e a pessoa pode ter saído da conta enquanto esperava. */
+const aindaEh=token=>eu?.token===token;
 function esquece(){eu=null;poePremio(null);for(const k of['nuv.clube','nuv.nuvens'])store.set(k,null)}
 
 /** A conta de quem entrou, já com os pedidos que esperam a Nuv. */
@@ -551,7 +553,7 @@ function tudo(){desenhaFora();d.cartUI();if(naTela()){if(!['cadastro','entrar','
 let lendo=null;
 /** Pergunta ao banco como está a conta, se o que eu sei tem mais de "idade" ms. Devolve a resposta. */
 function atualiza(idade=0){if(!eu||(Date.now()-eu.t<idade))return Promise.resolve();
-  return lendo??=(async()=>{const token=eu.token,r=await rpc('club_me',{p_token:token});lendo=null;if(eu?.token!==token)return r;
+  return lendo??=(async()=>{const token=eu.token,r=await rpc('club_me',{p_token:token});lendo=null;if(!aindaEh(token))return r;
     if(r?.ok){const era=JSON.stringify(eu.conta),tinha=eu.conta.card?.nuvens||0;guarda(token,r.conta);const veio=(r.conta.card?.nuvens||0)-tinha;
       if(JSON.stringify(r.conta)!==era){tudo();if(veio>0&&$('#sheet').hidden)d.fala(`${veio===1?'Caiu 1 nuvem':`Caíram ${veio} nuvens`} na sua conta!`)}}
     else if(r?.erro==='sessao'){esquece();if(naTela()&&!['regras','link'].includes(tela)){tela='entrar';toast(fraseDoErro(r));d.renderStep()}tudo()}
@@ -735,9 +737,9 @@ async entrar(form){const e={};if(!usuario(f.usuario))e.usuario=ERROS.usuario;if(
 async link(form){const senha=erroSenha(f.pass);if(erros(senha?{pass:ERROS[senha]}:{}))return;
   await mandando(form,async()=>{const r=await rpc('club_link_pass',{p_link:link.token,p_pass:f.pass});if(r?.ok)return entrou(r,'clube_entrou');return recusa(r)})},
 async trocar(form){const e={},senha=erroSenha(f.nova,eu.conta.whatsapp,eu.conta.email);if(!f.pass)e.pass='Escreva a senha de agora.';if(senha)e.nova=ERROS[senha];if(erros(e))return;
-  await mandando(form,async()=>{const r=await rpc('club_pass',{p_token:eu.token,p_old:f.pass,p_new:f.nova});if(!r?.ok)return recusa(r,{nao_confere:'pass',senha:'nova',senha_fraca:'nova'});guarda(r.token||eu.token,r.conta);f={...VAZIO};vai('conta');toast('Senha trocada.')})},
+  await mandando(form,async()=>{const t=eu.token,r=await rpc('club_pass',{p_token:t,p_old:f.pass,p_new:f.nova});if(!aindaEh(t))return;if(!r?.ok)return recusa(r,{nao_confere:'pass',senha:'nova',senha_fraca:'nova'});guarda(r.token||t,r.conta);f={...VAZIO};vai('conta');toast('Senha trocada.')})},
 async niver(form){const dia=aniversario(f.dia,f.mes);if(!dia)return erros({niver:ERROS.aniversario});
-  await mandando(form,async()=>{const r=await rpc('club_birthday',{p_token:eu.token,p_birthday:dia});if(!r?.ok)return recusa(r);guarda(eu.token,r.conta);pinta();toast('Data guardada.')})}
+  await mandando(form,async()=>{const t=eu.token,r=await rpc('club_birthday',{p_token:t,p_birthday:dia});if(!aindaEh(t))return;if(!r?.ok)return recusa(r);guarda(t,r.conta);pinta();toast('Data guardada.')})}
 };
 
 /* ---------- toques ---------- */
@@ -754,7 +756,7 @@ conta(){vai('conta')},irtrocar(){vai('trocar')},irapagar(){vai('apagar')},
 mostrar(k,b){const i=$('#c-'+k),ver=i.type==='password';i.type=ver?'text':'password';b.textContent=ver?'Esconder':'Mostrar';i.focus()},
 async sair(){const t=eu.token;esquece();rpc('club_logout',{p_token:t});vai('inicio');tudo();toast('Você saiu. Suas nuvens continuam guardadas.')},
 async apagar(_,b){if(ocupado)return;ocupado=true;b.disabled=true;const r=await rpc('club_leave',{p_token:eu.token});ocupado=false;b.disabled=false;if(!r?.ok&&r?.erro!=='sessao')return diz(fraseDoErro(r));esquece();vai('inicio');tudo();toast('Conta apagada. Obrigada por ter vindo!')},
-async votar(v){const r=await rpc('club_vote',{p_token:eu.token,p_option:v});if(!r?.ok)return toast(fraseDoErro(r));guarda(eu.token,r.conta);pinta()},
+async votar(v){const t=eu.token,r=await rpc('club_vote',{p_token:t,p_option:v});if(!aindaEh(t))return;if(!r?.ok)return toast(fraseDoErro(r));guarda(t,r.conta);pinta()},
 convidou(){track('clube_convidou')},
 usar(v){if(d.fechado)return toast('A Nuv tá de férias. Os prêmios voltam junto com ela.');if(!d.menu().some(x=>x.disp))return toast('Hoje acabou tudo! Seu prêmio espera até amanhã.');
   sab={id:v,q:{}};if(d.view()!=='clube')return abre('sabor');direto=false;vai('sabor')},
