@@ -2728,16 +2728,18 @@ const SEMANA=[
 // Brinde com data: enquanto vale, toma o lugar da promoção do dia. A cada "cada" dindins, vai 1 do sabor "id" de presente.
 // Contam os dindins avulsos e os dos pacotes que o cliente monta. Ele não precisa colocar o brinde no pedido.
 // Acabou o brinde antes da hora? Mude o "ate" pra ontem, e a promoção de cada dia volta sozinha.
-const BRINDE={de:'2026-12-24',ate:'2026-12-27',id:'chocotone',cada:4,regra:'O dindin mais caro do cardápio vai de presente a cada 4 que você levar.'};
+const BRINDE={de:'2026-12-24',ate:'2026-12-28',id:'chocotone',cada:4,regra:'O dindin mais caro do cardápio vai de presente a cada 4 que você levar.'};
 // Kits com data: aparecem de "de" até "ate" (inclusive). escolha: o cliente monta os sabores.
 const KITS=[
   {id:'caixa-natal',nome:'Caixa de Natal Nuv',desc:'6 dindins numa caixinha de Natal: 2 Pavê da Vovó, 2 Chocotone e 2 Ninho c/ Nutella. Entrega dia 23 ou 24.',preco:48,antes:54,ate:'2026-12-23',poucas:true},
   {id:'confra',nome:'Pacote Confraternização',desc:'20 dindins pra firma, clínica, academia ou ceia de família grande. Os sabores a gente combina no WhatsApp.',preco:110,ate:'2026-12-23'},
-  {id:'vale-25',nome:'Vale-Dindin R$ 25',desc:'Vale 4 dindins à escolha, pra usar em janeiro. Vai como cartãozinho ou arte no WhatsApp.',preco:25,ate:'2026-12-27'},
-  {id:'vale-50',nome:'Vale-Dindin R$ 50',desc:'Vale 8 dindins à escolha, pra usar em janeiro.',preco:50,ate:'2026-12-27'},
-  {id:'ferias',nome:'Pacote Férias',desc:'10 dindins à sua escolha, entre os sabores de até R$ 7. Os últimos antes de janeiro!',preco:60,de:'2026-12-26',ate:'2026-12-27',escolha:{qtd:10,ate:7}}
+  {id:'vale-25',nome:'Vale-Dindin R$ 25',desc:'Vale 4 dindins à escolha, pra usar em janeiro. Vai como cartãozinho ou arte no WhatsApp.',preco:25,ate:'2026-12-28'},
+  {id:'vale-50',nome:'Vale-Dindin R$ 50',desc:'Vale 8 dindins à escolha, pra usar em janeiro.',preco:50,ate:'2026-12-28'},
+  {id:'ferias',nome:'Pacote Férias',desc:'10 dindins à sua escolha, entre os sabores de até R$ 7. Os últimos antes de janeiro!',preco:60,de:'2026-12-26',ate:'2026-12-28',escolha:{qtd:10,ate:7}}
 ];
-const FERIAS={de:'2026-12-28',ate:'2026-12-31',texto:'A Nuv está de férias e volta em janeiro.'};
+const FERIAS={de:'2026-12-29',ate:'2026-12-31',texto:'A Nuv está de férias e volta em janeiro.'};
+// Sabor que acabou no freezer: aparece como esgotado só neste dia, e volta sozinho no dia seguinte.
+const ACABOU={dia:'2026-12-28',ids:['pudim','maracuja','ovomaltine']};
 const CUPONS={};   // ex.: {'BEMVINDO':{tipo:'%',valor:10,nome:'10% de boas-vindas'}}
 const PAINEL={url:'https://c--947c90fb-b473-4fb7-b349-78e440fd830b-prod.lovable.cloud',chave:'sb_publishable_PaRUpezEtTflFsZPE_HLGQ_dGnkTIIv'};   // painel interno: nome, preço e se tem estoque
 
@@ -2855,7 +2857,7 @@ function track(event,flavor){const k=event+(flavor||'');if(enviados.has(k)||!PAI
   try{fetch(PAINEL.url.replace(/\/$/,'')+'/rest/v1/rpc/track_site_event',{method:'POST',keepalive:true,headers:{apikey:PAINEL.chave,Authorization:'Bearer '+PAINEL.chave,'Content-Type':'application/json'},body:JSON.stringify({p_session:VISITA,p_event:event,p_flavor:flavor||null})}).catch(()=>{})}catch(e){}}
 
 /* ---------- estado do pedido ---------- */
-let menu=ITENS.filter(f=>{const c=CATS.find(k=>k.id===f.cat);return!c.tema||c.tema===TEMA}).map(f=>({...f,disp:true}));
+let menu=ITENS.filter(f=>{const c=CATS.find(k=>k.id===f.cat);return!c.tema||c.tema===TEMA}).map(f=>({...f,disp:!(ACABOU.dia===hoje&&ACABOU.ids.includes(f.id))}));
 const saved=store.get('nuv.pedido',null);
 // guarda por 3 dias o pedido que parou no meio; o que já foi pro WhatsApp não volta pro carrinho
 const cart=saved&&Date.now()-saved.t<72*3600e3&&saved.i&&!saved.enviado?{i:saved.i,k:saved.k||[]}:{i:{},k:[]};
