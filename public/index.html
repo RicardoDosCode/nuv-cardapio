@@ -2737,9 +2737,10 @@ const KITS=[
   {id:'vale-50',nome:'Vale-Dindin R$ 50',desc:'Vale 8 dindins à escolha, pra usar em janeiro.',preco:50,ate:'2026-12-28'},
   {id:'ferias',nome:'Pacote Férias',desc:'10 dindins à sua escolha, entre os sabores de até R$ 7. Os últimos antes de janeiro!',preco:60,de:'2026-12-26',ate:'2026-12-28',escolha:{qtd:10,ate:7}}
 ];
-const FERIAS={de:'2026-12-29',ate:'2026-12-31',texto:'A Nuv está de férias e volta em janeiro.'};
+// Férias: "ate" é o último dia fechado. O site volta a aceitar pedido sozinho no dia seguinte, e o aviso mostra essa data.
+const FERIAS={de:'2026-12-29',ate:'2027-01-02',texto:'A Nuv está de férias e volta no domingo, 3 de janeiro.'};
 // Sabor que acabou no freezer: aparece como esgotado de "de" até "ate" (inclusive), e volta sozinho no dia seguinte.
-const ACABOU={de:'2026-12-27',ate:'2026-12-28',ids:['pudim','maracuja','ovomaltine']};
+const ACABOU={de:'2027-01-03',ate:'2027-01-03',ids:['morango','ninho-nutella']};
 const CUPONS={};   // ex.: {'BEMVINDO':{tipo:'%',valor:10,nome:'10% de boas-vindas'}}
 const PAINEL={url:'https://c--947c90fb-b473-4fb7-b349-78e440fd830b-prod.lovable.cloud',chave:'sb_publishable_PaRUpezEtTflFsZPE_HLGQ_dGnkTIIv'};   // painel interno: nome, preço e se tem estoque
 
@@ -2877,7 +2878,8 @@ const rs=t=>esc(t).replace(/R\$ /g,'R$\u00a0');   // o valor não se separa do R
 // Redesenhar troca os botões; o foco volta pro botão equivalente, pra quem usa teclado ou leitor de tela.
 function trocar(el,html,sel){const tinha=el.contains(document.activeElement);el.innerHTML=html;if(tinha)(el.querySelector(sel)||el.querySelector('button'))?.focus({preventScroll:true})}
 function renderTicket(){const el=$('#ticket');el.classList.toggle('off',fechado||promoSemSabor());
-  if(fechado){el.innerHTML=`<div class="l"><h2>A Nuv tá de férias no fim de ano</h2><p>${esc(FERIAS.texto)} Dá uma olhada nos sabores pra já ir escolhendo!</p></div><div class="r">Volta em<b>jan</b></div>`;return}
+  if(fechado){const volta=new Date(FERIAS.ate+'T12:00:00');volta.setDate(volta.getDate()+1);
+    el.innerHTML=`<div class="l"><h2>A Nuv tá de férias no fim de ano</h2><p>${esc(FERIAS.texto)} Dá uma olhada nos sabores pra já ir escolhendo!</p></div><div class="r">Volta dia<b>${volta.getDate()}/${volta.getMonth()+1}</b></div>`;return}
   if(comBrinde&&promoSemSabor()){el.innerHTML=`<div class="l"><h2>O ${esc(brindeTxt(1).slice(2))} de presente acabou</h2><p>Os outros sabores continuam no freezer, esperando você.</p></div><div class="r">Por hoje<b style="font-size:23px">acabou</b></div>`;return}
   if(promoSemSabor()){const am=new Date(HOJE);am.setDate(am.getDate()+1);const a=ymd(am),fer=FERIAS&&a>=FERIAS.de&&a<=FERIAS.ate;
     el.innerHTML=`<div class="l"><h2>${esc(PROMO.nome)}</h2><p>${esc(ITENS.find(f=>f.id===PROMO.precisa[0])?.nome||'O sabor de hoje')} acabou, e a promoção de hoje foi junto.${fer?'':` Amanhã tem ${esc(SEMANA[am.getDay()].nome)}!`}</p></div><div class="r">Por hoje<b style="font-size:23px">acabou</b></div>`;return}
